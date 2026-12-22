@@ -5,22 +5,27 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import dev.muffar.moneyfikasi.data.db.dao.CategoryDao
 import dev.muffar.moneyfikasi.data.db.dao.LoanDao
+import dev.muffar.moneyfikasi.data.db.dao.RecurringTransactionDao
 import dev.muffar.moneyfikasi.data.db.dao.TransactionDao
 import dev.muffar.moneyfikasi.data.db.dao.WalletDao
 import dev.muffar.moneyfikasi.data.db.entity.CategoryEntity
 import dev.muffar.moneyfikasi.data.db.entity.LoanEntity
+import dev.muffar.moneyfikasi.data.db.entity.RecurringTransactionEntity
 import dev.muffar.moneyfikasi.data.db.entity.TransactionEntity
 import dev.muffar.moneyfikasi.data.db.entity.WalletEntity
 
 @Database(
-    version = 2,
+    version = 3,
     entities = [
         CategoryEntity::class,
         TransactionEntity::class,
         WalletEntity::class,
-        LoanEntity::class
+        LoanEntity::class,
+        RecurringTransactionEntity::class
     ],
     exportSchema = true
 )
@@ -31,6 +36,7 @@ abstract class MoneyfikasiDatabase : RoomDatabase() {
     abstract fun transactionDao(): TransactionDao
     abstract fun walletDao(): WalletDao
     abstract fun loanDao(): LoanDao
+    abstract fun recurringTransactionDao(): RecurringTransactionDao
 
     companion object {
         const val DATABASE_NAME = "moneyfikasi"
@@ -46,8 +52,36 @@ abstract class MoneyfikasiDatabase : RoomDatabase() {
                     DATABASE_NAME
                 )
                 .createFromAsset("moneyfikasi.db")
-                .fallbackToDestructiveMigration()
+                .addMigrations(MIGRATION_2_3)
+                .fallbackToDestructiveMigrationFrom(1)
                 .build()
         }
+    }
+}
+
+/** Adds the recurring_transactions table. The SQL is copied from schemas/.../3.json. */
+val MIGRATION_2_3 = object : Migration(2, 3) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `recurring_transactions` (" +
+                    "`id` TEXT NOT NULL, `name` TEXT NOT NULL, `type` TEXT NOT NULL, " +
+                    "`amount` REAL NOT NULL, `wallet_id` TEXT NOT NULL, " +
+                    "`category_id` TEXT NOT NULL, `day_of_month` INTEGER NOT NULL, " +
+                    "`next_date` INTEGER NOT NULL, `total_payments` INTEGER, " +
+                    "`paid_count` INTEGER NOT NULL, `is_active` INTEGER NOT NULL, " +
+                    "`note` TEXT, PRIMARY KEY(`id`), " +
+                    "FOREIGN KEY(`wallet_id`) REFERENCES `wallets`(`id`) " +
+                    "ON UPDATE NO ACTION ON DELETE CASCADE , " +
+                    "FOREIGN KEY(`category_id`) REFERENCES `categories`(`id`) " +
+                    "ON UPDATE NO ACTION ON DELETE CASCADE )"
+        )
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_recurring_transactions_wallet_id` " +
+                    "ON `recurring_transactions` (`wallet_id`)"
+        )
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_recurring_transactions_category_id` " +
+                    "ON `recurring_transactions` (`category_id`)"
+        )
     }
 }

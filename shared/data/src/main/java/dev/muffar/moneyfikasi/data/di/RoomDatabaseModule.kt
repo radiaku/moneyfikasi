@@ -35,5 +35,9 @@ object RoomDatabaseModule {
 
     @Provides
     @Singleton
+    fun provideRecurringTransactionDao(db: MoneyfikasiDatabase) = db.recurringTransactionDao()
+
+    @Provides
+    @Singleton
     fun provideLoanDao(db: MoneyfikasiDatabase) = db.loanDao()
 }

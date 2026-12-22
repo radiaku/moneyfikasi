@@ -5,6 +5,7 @@ import dev.muffar.moneyfikasi.domain.model.CategoryType
 import dev.muffar.moneyfikasi.domain.model.LoanType
 import dev.muffar.moneyfikasi.domain.model.TransactionType
 import org.threeten.bp.Instant
+import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalDateTime
 import org.threeten.bp.ZoneId
 import java.util.UUID
@@ -24,6 +25,12 @@ class RoomTypeConverters {
     @TypeConverter
     fun parseDate(date: Long): LocalDateTime =
         LocalDateTime.ofInstant(Instant.ofEpochMilli(date), ZoneId.systemDefault())
+
+    @TypeConverter
+    fun saveLocalDate(date: LocalDate): Long = date.toEpochDay()
+
+    @TypeConverter
+    fun parseLocalDate(date: Long): LocalDate = LocalDate.ofEpochDay(date)
 
     @TypeConverter
     fun saveCategoryType(type: CategoryType): String = type.name

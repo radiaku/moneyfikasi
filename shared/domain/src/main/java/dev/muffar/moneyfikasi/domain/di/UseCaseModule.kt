@@ -7,6 +7,7 @@ import dagger.hilt.components.SingletonComponent
 import dev.muffar.moneyfikasi.domain.repository.BackupRestoreRepository
 import dev.muffar.moneyfikasi.domain.repository.CategoryRepository
 import dev.muffar.moneyfikasi.domain.repository.PreferencesRepository
+import dev.muffar.moneyfikasi.domain.repository.RecurringTransactionRepository
 import dev.muffar.moneyfikasi.domain.repository.TransactionRepository
 import dev.muffar.moneyfikasi.domain.repository.WalletRepository
 import dev.muffar.moneyfikasi.domain.usecase.backup_restore.BackupData
@@ -23,6 +24,13 @@ import dev.muffar.moneyfikasi.domain.usecase.category.UpdateCategory
 import dev.muffar.moneyfikasi.domain.usecase.preferences.IsBalanceVisible
 import dev.muffar.moneyfikasi.domain.usecase.preferences.PreferencesUseCases
 import dev.muffar.moneyfikasi.domain.usecase.preferences.SetBalanceVisibility
+import dev.muffar.moneyfikasi.domain.usecase.recurring.AddDueRecurringTransactions
+import dev.muffar.moneyfikasi.domain.usecase.recurring.DeleteRecurringTransaction
+import dev.muffar.moneyfikasi.domain.usecase.recurring.GetRecurringTransactionById
+import dev.muffar.moneyfikasi.domain.usecase.recurring.GetRecurringTransactions
+import dev.muffar.moneyfikasi.domain.usecase.recurring.RecurringTransactionUseCases
+import dev.muffar.moneyfikasi.domain.usecase.recurring.SaveRecurringTransaction
+import dev.muffar.moneyfikasi.domain.usecase.recurring.SetRecurringTransactionActive
 import dev.muffar.moneyfikasi.domain.usecase.transaction.DeleteAllTransactions
 import dev.muffar.moneyfikasi.domain.usecase.transaction.DeleteTransaction
 import dev.muffar.moneyfikasi.domain.usecase.transaction.GetAllTransactions
@@ -83,6 +91,18 @@ object UseCaseModule {
         getAllTransactions = GetAllTransactions(transactionRepository),
         getTransactions = GetTransactions(transactionRepository),
         saveTransactionImage = SaveTransactionImage()
+    )
+
+    @Provides
+    fun provideRecurringTransactionUseCases(
+        recurringTransactionRepository: RecurringTransactionRepository,
+    ) = RecurringTransactionUseCases(
+        getRecurringTransactions = GetRecurringTransactions(recurringTransactionRepository),
+        getRecurringTransactionById = GetRecurringTransactionById(recurringTransactionRepository),
+        saveRecurringTransaction = SaveRecurringTransaction(recurringTransactionRepository),
+        deleteRecurringTransaction = DeleteRecurringTransaction(recurringTransactionRepository),
+        setRecurringTransactionActive = SetRecurringTransactionActive(recurringTransactionRepository),
+        addDueRecurringTransactions = AddDueRecurringTransactions(recurringTransactionRepository),
     )
 
     @Provides
