@@ -1,6 +1,5 @@
 package dev.muffar.moneyfikasi.data.transaction
 
-import dev.muffar.moneyfikasi.data.transaction.TransactionDao
 import dev.muffar.moneyfikasi.data.wallet.toEntity
 import dev.muffar.moneyfikasi.domain.transaction.Transaction
 import dev.muffar.moneyfikasi.domain.transaction.TransactionRepository

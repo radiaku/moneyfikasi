@@ -1,8 +1,5 @@
 package dev.muffar.moneyfikasi.domain.transaction
 
-import dev.muffar.moneyfikasi.domain.transaction.Transaction
-import dev.muffar.moneyfikasi.domain.transaction.TransactionRepository
-
 class SaveAllTransactions(
     private val transactionRepository: TransactionRepository,
 ) {

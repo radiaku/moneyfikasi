@@ -1,6 +1,5 @@
 package dev.muffar.moneyfikasi.data.category
 
-import dev.muffar.moneyfikasi.data.category.CategoryDao
 import dev.muffar.moneyfikasi.domain.category.Category
 import dev.muffar.moneyfikasi.domain.category.CategoryRepository
 import kotlinx.coroutines.flow.Flow

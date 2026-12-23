@@ -1,8 +1,6 @@
 package dev.muffar.moneyfikasi.data.recurring
 
 import dev.muffar.moneyfikasi.data.category.toModel
-import dev.muffar.moneyfikasi.data.recurring.RecurringTransactionEntity
-import dev.muffar.moneyfikasi.data.recurring.RecurringTransactionWithWalletAndCategory
 import dev.muffar.moneyfikasi.data.wallet.toModel
 import dev.muffar.moneyfikasi.domain.recurring.RecurringTransaction
 

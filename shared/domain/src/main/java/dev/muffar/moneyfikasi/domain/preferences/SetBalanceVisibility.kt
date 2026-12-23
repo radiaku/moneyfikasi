@@ -1,7 +1,5 @@
 package dev.muffar.moneyfikasi.domain.preferences
 
-import dev.muffar.moneyfikasi.domain.preferences.PreferencesRepository
-
 class SetBalanceVisibility(
     private val preferencesRepository: PreferencesRepository
 ) {

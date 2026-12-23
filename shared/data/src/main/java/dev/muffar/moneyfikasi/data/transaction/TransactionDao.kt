@@ -4,8 +4,6 @@ import androidx.room.Dao
 import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Upsert
-import dev.muffar.moneyfikasi.data.transaction.TransactionEntity
-import dev.muffar.moneyfikasi.data.transaction.TransactionWithWalletAndCategory
 import dev.muffar.moneyfikasi.data.wallet.WalletEntity
 import kotlinx.coroutines.flow.Flow
 import java.util.UUID

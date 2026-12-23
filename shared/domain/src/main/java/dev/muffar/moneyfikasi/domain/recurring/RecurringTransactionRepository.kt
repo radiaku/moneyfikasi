@@ -1,6 +1,5 @@
 package dev.muffar.moneyfikasi.domain.recurring
 
-import dev.muffar.moneyfikasi.domain.recurring.RecurringTransaction
 import dev.muffar.moneyfikasi.domain.transaction.Transaction
 import kotlinx.coroutines.flow.Flow
 import org.threeten.bp.LocalDate

@@ -3,7 +3,6 @@ package dev.muffar.moneyfikasi.data.loan
 import androidx.room.Dao
 import androidx.room.Query
 import androidx.room.Upsert
-import dev.muffar.moneyfikasi.data.loan.LoanEntity
 import java.util.UUID
 
 @Dao

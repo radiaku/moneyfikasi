@@ -1,6 +1,5 @@
 package dev.muffar.moneyfikasi.data.wallet
 
-import dev.muffar.moneyfikasi.data.wallet.WalletDao
 import dev.muffar.moneyfikasi.domain.wallet.Wallet
 import dev.muffar.moneyfikasi.domain.wallet.WalletRepository
 import kotlinx.coroutines.flow.Flow

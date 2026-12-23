@@ -1,7 +1,5 @@
 package dev.muffar.moneyfikasi.domain.transaction
 
-import dev.muffar.moneyfikasi.domain.transaction.Transaction
-import dev.muffar.moneyfikasi.domain.transaction.TransactionRepository
 import java.util.UUID
 
 class GetTransactionById(

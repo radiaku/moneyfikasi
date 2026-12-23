@@ -1,9 +1,5 @@
 package dev.muffar.moneyfikasi.domain.wallet
 
-import dev.muffar.moneyfikasi.domain.wallet.InvalidWalletException
-import dev.muffar.moneyfikasi.domain.wallet.Wallet
-import dev.muffar.moneyfikasi.domain.wallet.WalletRepository
-
 class SaveWallet(
     private val walletRepository: WalletRepository
 ){

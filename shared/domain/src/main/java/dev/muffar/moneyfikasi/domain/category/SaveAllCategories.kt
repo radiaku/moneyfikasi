@@ -1,8 +1,5 @@
 package dev.muffar.moneyfikasi.domain.category
 
-import dev.muffar.moneyfikasi.domain.category.Category
-import dev.muffar.moneyfikasi.domain.category.CategoryRepository
-
 class SaveAllCategories(
     private val categoryRepository: CategoryRepository,
 ) {

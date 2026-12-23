@@ -1,6 +1,5 @@
 package dev.muffar.moneyfikasi.domain.wallet
 
-import dev.muffar.moneyfikasi.domain.wallet.WalletRepository
 import java.util.UUID
 
 class DeleteWallet(

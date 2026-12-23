@@ -1,8 +1,6 @@
 package dev.muffar.moneyfikasi.data.transaction
 
 import dev.muffar.moneyfikasi.data.category.toModel
-import dev.muffar.moneyfikasi.data.transaction.TransactionEntity
-import dev.muffar.moneyfikasi.data.transaction.TransactionWithWalletAndCategory
 import dev.muffar.moneyfikasi.data.wallet.toModel
 import dev.muffar.moneyfikasi.domain.transaction.Transaction
 

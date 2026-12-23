@@ -1,6 +1,5 @@
 package dev.muffar.moneyfikasi.domain.transaction
 
-import dev.muffar.moneyfikasi.domain.transaction.Transaction
 import dev.muffar.moneyfikasi.domain.wallet.Wallet
 import kotlinx.coroutines.flow.Flow
 import java.util.UUID

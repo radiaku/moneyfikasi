@@ -1,6 +1,5 @@
 package dev.muffar.moneyfikasi.data.recurring
 
-import dev.muffar.moneyfikasi.data.recurring.RecurringTransactionDao
 import dev.muffar.moneyfikasi.data.transaction.toEntity
 import dev.muffar.moneyfikasi.domain.recurring.RecurringTransaction
 import dev.muffar.moneyfikasi.domain.recurring.RecurringTransactionRepository

@@ -5,8 +5,6 @@ import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Upsert
-import dev.muffar.moneyfikasi.data.recurring.RecurringTransactionEntity
-import dev.muffar.moneyfikasi.data.recurring.RecurringTransactionWithWalletAndCategory
 import dev.muffar.moneyfikasi.data.transaction.TransactionEntity
 import kotlinx.coroutines.flow.Flow
 import org.threeten.bp.LocalDate
