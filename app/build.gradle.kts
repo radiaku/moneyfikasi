@@ -5,6 +5,10 @@ plugins {
     alias(libs.plugins.daggerHilt)
 }
 
+// Release signing comes from the environment, which the tag release workflow fills from GitHub
+// secrets (.github/workflows/release.yml). Without it, release builds stay unsigned, as before.
+val releaseKeystoreFile: String? = System.getenv("RELEASE_KEYSTORE_FILE")
+
 android {
     namespace = "dev.muffar.moneyfikasi"
     compileSdk = 34
@@ -13,8 +17,9 @@ android {
         applicationId = "dev.muffar.moneyfikasi"
         minSdk = 24
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        // The release workflow passes these from the tag (v1.2.3 -> 1.2.3 and 10203).
+        versionCode = (findProperty("appVersionCode") as String?)?.toInt() ?: 1
+        versionName = (findProperty("appVersionName") as String?) ?: "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -22,8 +27,22 @@ android {
         }
     }
 
+    signingConfigs {
+        if (releaseKeystoreFile != null) {
+            create("release") {
+                storeFile = file(releaseKeystoreFile)
+                storePassword = System.getenv("RELEASE_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("RELEASE_KEY_ALIAS")
+                keyPassword = System.getenv("RELEASE_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            if (releaseKeystoreFile != null) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
