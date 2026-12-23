@@ -8,6 +8,7 @@ import androidx.compose.ui.unit.dp
 import dev.muffar.moneyfikasi.common_ui.component.GroupTransactionHeader
 import dev.muffar.moneyfikasi.common_ui.component.ScheduledTransactionItem
 import dev.muffar.moneyfikasi.common_ui.component.TransactionItem
+import dev.muffar.moneyfikasi.common_ui.component.TransferItem
 import dev.muffar.moneyfikasi.common_ui.component.transactionDay
 import dev.muffar.moneyfikasi.transaction.list.TransactionListItem
 import java.util.UUID
@@ -22,6 +23,7 @@ fun TransactionsList(
     scheduledExpense: Double,
     items: List<List<TransactionListItem>>,
     onItemClick: (UUID) -> Unit,
+    onTransferItemClick: (UUID) -> Unit,
     onScheduledItemClick: (UUID) -> Unit,
 ) {
     LazyColumn(
@@ -59,6 +61,11 @@ fun TransactionsList(
                     is TransactionListItem.Recorded -> TransactionItem(
                         transaction = item.transaction,
                         onClick = onItemClick
+                    )
+
+                    is TransactionListItem.Transferred -> TransferItem(
+                        transfer = item.transfer,
+                        onClick = onTransferItemClick
                     )
 
                     is TransactionListItem.Scheduled -> ScheduledTransactionItem(

@@ -25,11 +25,13 @@ The screenshots are from the original version, so they don't show recurring tran
 - **Recurring transactions.** Set up a salary or a loan installment once, and the app records it
   every month. A loan stops after its last payment and shows its progress on the way, such as
   "4 of 12 paid". You can pause, resume or delete an item at any time.
+- **Transfers.** Move money from one wallet to another in one entry, with an optional admin fee. Only the
+  fee counts as an expense.
 - **Scheduled payments.** Upcoming payments appear in the transactions list, marked "Scheduled". They count
   in the period's income and expense totals, with the scheduled part shown separately. Wallet
   balances change only when a payment is really recorded.
-- **One add form.** A single add button opens one form with Income and Expense tabs. Tick "Repeat
-  every month" to make the transaction recurring.
+- **One add form.** A single add button opens one form with Income, Expense and Transfer tabs. Tick "Repeat
+  every month" to make an income or expense recurring.
 - **Signed releases.** Pushing a version tag builds, checks and publishes a signed APK.
 
 ### From the original app

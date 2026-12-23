@@ -12,14 +12,18 @@ import dev.muffar.moneyfikasi.domain.recurring.RecurringTransactionUseCases
 import dev.muffar.moneyfikasi.domain.recurring.ScheduledPayment
 import dev.muffar.moneyfikasi.domain.transaction.Transaction
 import dev.muffar.moneyfikasi.domain.transaction.TransactionUseCases
+import dev.muffar.moneyfikasi.domain.transfer.Transfer
+import dev.muffar.moneyfikasi.domain.transfer.TransferUseCases
 import dev.muffar.moneyfikasi.domain.wallet.WalletUseCases
 import dev.muffar.moneyfikasi.domain.transaction.TransactionDateFilter
 import dev.muffar.moneyfikasi.utils.format
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -36,6 +40,7 @@ class TransactionsViewModel @Inject constructor(
     private val walletUseCases: WalletUseCases,
     private val preferenceUseCases: PreferencesUseCases,
     private val recurringUseCases: RecurringTransactionUseCases,
+    private val transferUseCases: TransferUseCases,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(TransactionsState())
@@ -82,10 +87,11 @@ class TransactionsViewModel @Inject constructor(
                     LocalDate.now(),
                     categories,
                     wallets
-                )
-            ) { transactions, scheduled -> transactions to scheduled }
+                ),
+                loadTransfers(current)
+            ) { transactions, scheduled, transfers -> Triple(transactions, scheduled, transfers) }
                 .onStart { _state.update { it.copy(isLoading = true) } }
-                .collectLatest { (transactions, scheduled) ->
+                .collectLatest { (transactions, scheduled, transfers) ->
                     val recordedIncome = transactions.filter { it.type == TransactionType.INCOME }
                         .sumOf { it.amount }
                     val recordedExpense = transactions.filter { it.type == TransactionType.EXPENSE }
@@ -102,7 +108,7 @@ class TransactionsViewModel @Inject constructor(
                         state.copy(
                             transactions = transactions,
                             scheduledPayments = scheduled,
-                            itemsByDate = groupByDate(transactions, scheduled),
+                            itemsByDate = groupByDate(transactions, transfers, scheduled),
                             isLoading = false,
                             overviewIncome = overviewIncome,
                             overviewExpense = overviewExpense,
@@ -115,20 +121,37 @@ class TransactionsViewModel @Inject constructor(
         }
     }
 
+    /** A transfer has no category, so filtering by category hides them all. */
+    private fun loadTransfers(state: TransactionsState): Flow<List<Transfer>> {
+        if (state.isCategoriesFiltered) return flowOf(emptyList())
+        return transferUseCases.getTransfers(
+            state.startDateRange,
+            state.endDateRange,
+            state.selectedWallets
+        )
+    }
+
     private fun Long.toLocalDate(): LocalDate =
         Instant.ofEpochMilli(this).atZone(ZoneId.systemDefault()).toLocalDate()
 
-    /** Newest day first; within a day the recorded rows come before the scheduled ones. */
+    /**
+     * Newest day first. Within a day, what already happened comes first, newest on top, and then
+     * the scheduled payments. A transfer comes before its fee, which has the same time.
+     */
     private fun groupByDate(
         transactions: List<Transaction>,
+        transfers: List<Transfer>,
         scheduled: List<ScheduledPayment>,
     ): Map<String, List<TransactionListItem>> {
-        val items = transactions.map { TransactionListItem.Recorded(it) } +
+        val items = transfers.map { TransactionListItem.Transferred(it) } +
+            transactions.map { TransactionListItem.Recorded(it) } +
             scheduled.map { TransactionListItem.Scheduled(it) }
+        val rowOrder = compareBy<TransactionListItem> { it is TransactionListItem.Scheduled }
+            .thenByDescending { it.date }
         return items
             .groupBy { it.date.format("yyyy-MM-dd") }
             .toSortedMap(compareByDescending { it })
-            .mapValues { (_, day) -> day.sortedBy { it is TransactionListItem.Scheduled } }
+            .mapValues { (_, day) -> day.sortedWith(rowOrder) }
     }
 
     private fun loadCategories() {

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -26,27 +27,26 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import dev.muffar.moneyfikasi.common_ui.theme.color.MainColor
-import dev.muffar.moneyfikasi.domain.category.Category
 import dev.muffar.moneyfikasi.domain.transaction.TransactionType
 import dev.muffar.moneyfikasi.domain.wallet.Wallet
+import dev.muffar.moneyfikasi.utils.format
 import dev.muffar.moneyfikasi.utils.formatThousand
+import org.threeten.bp.LocalDateTime
 
 /**
- * The layout every transaction row shares: category and note on the left, amount, wallet and
- * [timing] on the right. A blank [note] takes no space.
+ * The layout every row of a transactions list shares: title and note on the left, amount and
+ * [details] (the wallet and when) on the right. A blank [note] takes no space.
  */
 @Composable
 internal fun TransactionRow(
     modifier: Modifier = Modifier,
-    category: Category,
-    wallet: Wallet,
+    title: String,
     note: String?,
-    type: TransactionType,
-    amount: Double,
+    amount: String,
     amountColor: Color,
     onClick: () -> Unit,
     icon: @Composable () -> Unit,
-    timing: @Composable () -> Unit,
+    details: @Composable RowScope.() -> Unit,
 ) {
     Row(
         modifier = modifier
@@ -63,7 +63,7 @@ internal fun TransactionRow(
             verticalArrangement = Arrangement.Center
         ) {
             Text(
-                text = category.name,
+                text = title,
                 style = MaterialTheme.typography.titleMedium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -80,9 +80,8 @@ internal fun TransactionRow(
             }
         }
         Column(horizontalAlignment = Alignment.End) {
-            val sign = if (type == TransactionType.EXPENSE) "-" else "+"
             Text(
-                text = "$sign${amount.toLong().formatThousand()}",
+                text = amount,
                 style = MaterialTheme.typography.titleMedium,
                 color = amountColor,
                 maxLines = 1,
@@ -93,25 +92,53 @@ internal fun TransactionRow(
                 // Keeps a long wallet name from squeezing the note.
                 modifier = Modifier.widthIn(max = 170.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(8.dp)
-                        .background(Color(wallet.color), CircleShape)
-                )
-                Text(
-                    text = wallet.name,
-                    modifier = Modifier.weight(1f, fill = false),
-                    style = transactionRowDetailStyle,
-                    color = transactionRowDetailColor,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                timing()
-            }
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                content = details
+            )
         }
     }
+}
+
+/** A wallet's name after a dot in its colour. A long name is cut off. */
+@Composable
+internal fun WalletName(
+    modifier: Modifier = Modifier,
+    wallet: Wallet,
+) {
+    Row(
+        modifier = modifier,
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(8.dp)
+                .background(Color(wallet.color), CircleShape)
+        )
+        Text(
+            text = wallet.name,
+            modifier = Modifier.weight(1f, fill = false),
+            style = transactionRowDetailStyle,
+            color = transactionRowDetailColor,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+    }
+}
+
+@Composable
+internal fun TransactionTime(date: LocalDateTime) {
+    Text(
+        text = date.format("H:mm"),
+        style = transactionRowDetailStyle,
+        color = transactionRowDetailColor,
+        maxLines = 1
+    )
+}
+
+internal fun signedAmount(type: TransactionType, amount: Double): String {
+    val sign = if (type == TransactionType.EXPENSE) "-" else "+"
+    return "$sign${amount.toLong().formatThousand()}"
 }
 
 internal val transactionRowDetailStyle: TextStyle

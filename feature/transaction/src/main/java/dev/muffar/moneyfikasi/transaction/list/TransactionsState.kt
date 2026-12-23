@@ -35,4 +35,6 @@ data class TransactionsState(
     val totalBalance: Double = 0.0,
     val isBalanceVisible: Boolean = true,
     val isFilterBadgeVisible: Boolean = false
-)
+) {
+    val isCategoriesFiltered: Boolean get() = categories.size != selectedCategories.size
+}

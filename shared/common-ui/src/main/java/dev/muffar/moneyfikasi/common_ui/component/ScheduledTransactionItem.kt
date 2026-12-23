@@ -39,15 +39,19 @@ fun ScheduledTransactionItem(
     val recurring = payment.recurring
     TransactionRow(
         modifier = modifier,
-        category = recurring.category,
-        wallet = recurring.wallet,
+        title = recurring.category.name,
         note = payment.label,
-        type = recurring.type,
-        amount = recurring.amount,
+        amount = signedAmount(recurring.type, recurring.amount),
         amountColor = transactionRowDetailColor,
         onClick = { onClick(recurring.id) },
         icon = { ScheduledTransactionItemIcon(recurring.category) },
-        timing = { ScheduledLabel() }
+        details = {
+            WalletName(
+                modifier = Modifier.weight(1f, fill = false),
+                wallet = recurring.wallet
+            )
+            ScheduledLabel()
+        }
     )
 }
 

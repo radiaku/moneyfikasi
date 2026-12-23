@@ -22,6 +22,7 @@ import dev.muffar.moneyfikasi.statistic.statisticNavGraph
 import dev.muffar.moneyfikasi.transaction.add_edit.navigation.toAddEditTransactionScreen
 import dev.muffar.moneyfikasi.transaction.detail.navigation.toTransactionDetail
 import dev.muffar.moneyfikasi.transaction.transactionsNavGraph
+import dev.muffar.moneyfikasi.transaction.transfer.navigation.toEditTransferScreen
 import dev.muffar.moneyfikasi.wallet.add_edit.navigation.toAddEditWalletScreen
 import dev.muffar.moneyfikasi.wallet.list.navigation.toWalletsScreen
 import dev.muffar.moneyfikasi.wallet.walletsNavGraph
@@ -47,7 +48,8 @@ fun RootNavigation(
             },
             onNavigateToAddWallet = { navController.toAddEditWalletScreen() },
             onNavigateToAddCategory = { navController.toAddEditCategoryScreen(it) },
-            onNavigateToEditRecurring = { navController.toAddEditRecurringTransactionScreen(it) }
+            onNavigateToEditRecurring = { navController.toAddEditRecurringTransactionScreen(it) },
+            onNavigateToEditTransfer = { navController.toEditTransferScreen(it) }
         )
 
         val dateRange = navController.previousBackStackEntry

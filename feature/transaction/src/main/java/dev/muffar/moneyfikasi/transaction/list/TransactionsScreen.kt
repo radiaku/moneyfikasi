@@ -38,6 +38,7 @@ fun TransactionsScreen(
     modifier: Modifier = Modifier,
     state: TransactionsState,
     onTransactionItemClick: (UUID) -> Unit,
+    onTransferItemClick: (UUID) -> Unit,
     onScheduledItemClick: (UUID) -> Unit,
     onNavigateToAddScreen: (TransactionType) -> Unit,
     onFilterChanged: (TransactionDateFilter) -> Unit,
@@ -50,7 +51,7 @@ fun TransactionsScreen(
     onApplyFilter: () -> Unit,
 ) {
     val filterSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    val isCategoriesFiltered = state.categories.size != state.selectedCategories.size
+    val isCategoriesFiltered = state.isCategoriesFiltered
     val isWalletsFiltered = state.wallets.size != state.selectedWallets.size
     val scope = rememberCoroutineScope()
     val hideFilterSheet = {
@@ -104,6 +105,7 @@ fun TransactionsScreen(
                     scheduledIncome = state.scheduledIncome,
                     scheduledExpense = state.scheduledExpense,
                     onItemClick = onTransactionItemClick,
+                    onTransferItemClick = onTransferItemClick,
                     onScheduledItemClick = onScheduledItemClick
                 )
             } else {

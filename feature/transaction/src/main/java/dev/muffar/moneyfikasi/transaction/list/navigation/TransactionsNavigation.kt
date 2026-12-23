@@ -15,6 +15,7 @@ import java.util.UUID
 
 fun NavGraphBuilder.transactionsNavigation(
     onNavigateToTransactionDetail: (UUID) -> Unit,
+    onNavigateToEditTransfer: (UUID) -> Unit,
     onNavigateToAddScreen: (TransactionType) -> Unit,
     onNavigateToEditRecurring: (UUID) -> Unit,
 ) {
@@ -27,6 +28,7 @@ fun NavGraphBuilder.transactionsNavigation(
             modifier = Modifier,
             state = state,
             onTransactionItemClick = onNavigateToTransactionDetail,
+            onTransferItemClick = onNavigateToEditTransfer,
             onScheduledItemClick = onNavigateToEditRecurring,
             onNavigateToAddScreen = onNavigateToAddScreen,
             onFilterChanged = { event(TransactionsEvent.OnFilterChanged(it)) },
