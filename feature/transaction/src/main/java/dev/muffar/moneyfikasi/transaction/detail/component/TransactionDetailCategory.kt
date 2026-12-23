@@ -22,6 +22,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.muffar.moneyfikasi.common_ui.component.IconByName
+import dev.muffar.moneyfikasi.common_ui.theme.OnUserColor
 import dev.muffar.moneyfikasi.domain.category.Category
 import dev.muffar.moneyfikasi.resource.R
 
@@ -39,7 +40,7 @@ fun TransactionDetailCategory(category: Category?) {
         Text(
             text = stringResource(R.string.category),
             style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.outline,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(modifier = Modifier.width(8.dp))
         Row(
@@ -61,7 +62,7 @@ fun TransactionDetailCategory(category: Category?) {
             ) {
                 IconByName(
                     name = categoryIcon,
-                    tint = Color.White,
+                    tint = OnUserColor,
                     modifier = Modifier
                         .clip(CircleShape)
                         .padding(4.dp)

@@ -53,7 +53,14 @@ fun StatisticScreen(
                 startDateMillis = state.startDateRange,
                 endDateMillis = state.endDateRange,
                 onDateChange = onDateRangeChange,
-                onLocalDateTimeChange = onLocalDateTimeChange
+                onLocalDateTimeChange = onLocalDateTimeChange,
+                onPeriodSelect = { period ->
+                    if (period == TransactionDateFilter.CUSTOM) {
+                        onShowBottomSheet(StatisticSheetType.DATE)
+                    } else {
+                        onFilterChanged(period)
+                    }
+                }
             )
 
             StatisticOverviewSection(
@@ -63,7 +70,7 @@ fun StatisticScreen(
             )
             HorizontalDivider(
                 thickness = 8.dp,
-                color = MaterialTheme.colorScheme.outline.copy(0.08f)
+                color = MaterialTheme.colorScheme.surfaceVariant
             )
             CommonTabs(
                 tabs = state.tabs.map { tab -> tab to false },

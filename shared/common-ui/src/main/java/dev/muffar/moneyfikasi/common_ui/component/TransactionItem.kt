@@ -9,10 +9,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import dev.muffar.moneyfikasi.common_ui.theme.color.MainColor
+import dev.muffar.moneyfikasi.common_ui.theme.OnUserColor
+import dev.muffar.moneyfikasi.common_ui.theme.moneyColors
 import dev.muffar.moneyfikasi.domain.category.Category
 import dev.muffar.moneyfikasi.domain.transaction.Transaction
-import dev.muffar.moneyfikasi.domain.transaction.TransactionType
 import java.util.UUID
 
 @Composable
@@ -26,7 +26,7 @@ fun TransactionItem(
         title = transaction.category.name,
         note = transaction.note,
         amount = signedAmount(transaction.type, transaction.amount),
-        amountColor = if (transaction.type == TransactionType.EXPENSE) MainColor.Red.dark else MainColor.Green.dark,
+        amountColor = MaterialTheme.moneyColors.of(transaction.type),
         onClick = { onClick(transaction.id) },
         icon = { TransactionItemIcon(transaction.category) },
         details = {
@@ -49,7 +49,7 @@ private fun TransactionItemIcon(category: Category) {
     ) {
         IconByName(
             name = category.icon,
-            tint = Color.White,
+            tint = OnUserColor,
             modifier = Modifier.size(26.dp)
         )
     }

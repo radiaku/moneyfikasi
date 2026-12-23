@@ -21,7 +21,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.muffar.moneyfikasi.common_ui.component.IconByName
-import dev.muffar.moneyfikasi.common_ui.theme.color.MainColor
+import dev.muffar.moneyfikasi.common_ui.theme.OnUserColor
 import dev.muffar.moneyfikasi.domain.wallet.Wallet
 import dev.muffar.moneyfikasi.utils.formatThousand
 
@@ -33,7 +33,7 @@ fun WalletItem(
     Card(
         colors = CardDefaults.cardColors(
             containerColor = Color(wallet.color),
-            contentColor = MaterialTheme.colorScheme.onPrimary,
+            contentColor = OnUserColor,
         ),
         onClick = onClick,
     ) {
@@ -48,7 +48,7 @@ fun WalletItem(
             ) {
                 IconByName(
                     name = wallet.icon,
-                    tint = MainColor.White,
+                    tint = OnUserColor,
                     modifier = Modifier.size(32.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))

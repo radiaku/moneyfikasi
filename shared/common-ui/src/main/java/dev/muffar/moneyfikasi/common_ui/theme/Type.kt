@@ -9,11 +9,11 @@ import androidx.compose.ui.unit.sp
 import dev.muffar.moneyfikasi.resource.R
 
 val LexendFontFamily = FontFamily(
-    Font(R.font.lexend_light, FontWeight.Normal),
-    Font(R.font.lexend_regular, FontWeight.Medium),
-    Font(R.font.lexend_medium, FontWeight.SemiBold),
-    Font(R.font.lexend_semibold, FontWeight.Bold),
-    Font(R.font.lexend_bold, FontWeight.ExtraBold),
+    Font(R.font.lexend_light, FontWeight.Light),
+    Font(R.font.lexend_regular, FontWeight.Normal),
+    Font(R.font.lexend_medium, FontWeight.Medium),
+    Font(R.font.lexend_semibold, FontWeight.SemiBold),
+    Font(R.font.lexend_bold, FontWeight.Bold),
 )
 
 val Typography = Typography(
@@ -40,35 +40,35 @@ val Typography = Typography(
     ),
     headlineLarge = TextStyle(
         fontFamily = LexendFontFamily,
-        fontWeight = FontWeight.Bold,
+        fontWeight = FontWeight.SemiBold,
         lineHeight = 40.sp,
         fontSize = 32.sp,
         letterSpacing = 0.sp
     ),
     headlineMedium = TextStyle(
         fontFamily = LexendFontFamily,
-        fontWeight = FontWeight.Bold,
+        fontWeight = FontWeight.SemiBold,
         lineHeight = 36.sp,
         fontSize = 28.sp,
         letterSpacing = 0.sp
     ),
     headlineSmall = TextStyle(
         fontFamily = LexendFontFamily,
-        fontWeight = FontWeight.Bold,
+        fontWeight = FontWeight.SemiBold,
         lineHeight = 32.sp,
         fontSize = 24.sp,
         letterSpacing = 0.sp
     ),
     titleLarge = TextStyle(
         fontFamily = LexendFontFamily,
-        fontWeight = FontWeight.SemiBold,
+        fontWeight = FontWeight.Medium,
         lineHeight = 28.sp,
         fontSize = 22.sp,
         letterSpacing = 0.sp
     ),
     titleMedium = TextStyle(
         fontFamily = LexendFontFamily,
-        fontWeight = FontWeight.SemiBold,
+        fontWeight = FontWeight.Medium,
         lineHeight = 24.sp,
         fontSize = 16.sp,
         letterSpacing = 0.15.sp
@@ -76,7 +76,7 @@ val Typography = Typography(
     ),
     titleSmall = TextStyle(
         fontFamily = LexendFontFamily,
-        fontWeight = FontWeight.SemiBold,
+        fontWeight = FontWeight.Medium,
         lineHeight = 20.sp,
         fontSize = 14.sp,
         letterSpacing = 0.1.sp

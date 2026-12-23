@@ -30,6 +30,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.muffar.moneyfikasi.common_ui.theme.OnUserColor
 import dev.muffar.moneyfikasi.domain.wallet.Wallet
 import dev.muffar.moneyfikasi.resource.R
 import dev.muffar.moneyfikasi.utils.formatThousand
@@ -95,7 +96,7 @@ fun WalletPicker(
                         ) {
                             IconByName(
                                 name = wallet.icon,
-                                tint = MaterialTheme.colorScheme.background
+                                tint = OnUserColor
                             )
                         }
                         Spacer(modifier = Modifier.width(8.dp))

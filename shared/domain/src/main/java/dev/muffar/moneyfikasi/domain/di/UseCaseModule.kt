@@ -4,6 +4,10 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import dev.muffar.moneyfikasi.domain.appearance.AppearanceRepository
+import dev.muffar.moneyfikasi.domain.appearance.AppearanceUseCases
+import dev.muffar.moneyfikasi.domain.appearance.GetThemeMode
+import dev.muffar.moneyfikasi.domain.appearance.SetThemeMode
 import dev.muffar.moneyfikasi.domain.backup.BackupRestoreRepository
 import dev.muffar.moneyfikasi.domain.category.CategoryRepository
 import dev.muffar.moneyfikasi.domain.preferences.PreferencesRepository
@@ -129,6 +133,14 @@ object UseCaseModule {
     ) = BackupRestoreUseCases(
         backupData = BackupData(backupRestoreRepository),
         restoreData = RestoreData(backupRestoreRepository),
+    )
+
+    @Provides
+    fun provideAppearanceUseCases(
+        appearanceRepository: AppearanceRepository,
+    ) = AppearanceUseCases(
+        getThemeMode = GetThemeMode(appearanceRepository),
+        setThemeMode = SetThemeMode(appearanceRepository),
     )
 
     @Provides

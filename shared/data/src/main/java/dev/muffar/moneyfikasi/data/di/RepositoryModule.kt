@@ -1,11 +1,14 @@
 package dev.muffar.moneyfikasi.data.di
 
 import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import dev.muffar.moneyfikasi.data.appearance.AppearanceRepositoryImpl
 import dev.muffar.moneyfikasi.data.db.MoneyfikasiDatabase
 import dev.muffar.moneyfikasi.data.category.CategoryDao
 import dev.muffar.moneyfikasi.data.recurring.RecurringTransactionDao
@@ -20,6 +23,7 @@ import dev.muffar.moneyfikasi.data.preferences.PreferencesRepositoryImpl
 import dev.muffar.moneyfikasi.data.recurring.RecurringTransactionRepositoryImpl
 import dev.muffar.moneyfikasi.data.transaction.TransactionRepositoryImpl
 import dev.muffar.moneyfikasi.data.wallet.WalletRepositoryImpl
+import dev.muffar.moneyfikasi.domain.appearance.AppearanceRepository
 import dev.muffar.moneyfikasi.domain.backup.BackupRestoreRepository
 import dev.muffar.moneyfikasi.domain.category.CategoryRepository
 import dev.muffar.moneyfikasi.domain.preferences.PreferencesRepository
@@ -72,6 +76,12 @@ object RepositoryModule {
         db: MoneyfikasiDatabase,
     ): BackupRestoreRepository {
         return BackupRestoreRepositoryImpl(context, db)
+    }
+
+    @Provides
+    @Singleton
+    fun provideAppearanceRepository(dataStore: DataStore<Preferences>): AppearanceRepository {
+        return AppearanceRepositoryImpl(dataStore)
     }
 
     @Provides

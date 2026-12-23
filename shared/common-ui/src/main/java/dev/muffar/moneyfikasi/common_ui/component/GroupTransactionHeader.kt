@@ -16,7 +16,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import dev.muffar.moneyfikasi.common_ui.theme.color.MainColor
 import dev.muffar.moneyfikasi.domain.transaction.Transaction
 import dev.muffar.moneyfikasi.domain.transaction.TransactionType
 import dev.muffar.moneyfikasi.resource.R
@@ -51,7 +50,7 @@ fun GroupTransactionHeader(
         // Opaque, because the header stays on top of the rows while the day scrolls.
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .background(MaterialTheme.colorScheme.background)
             .heightIn(min = 40.dp)
             .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -59,20 +58,20 @@ fun GroupTransactionHeader(
     ) {
         Text(
             text = name,
-            style = style.copy(fontWeight = FontWeight.Bold)
+            style = style.copy(fontWeight = FontWeight.SemiBold)
         )
         Text(
             text = date.format(title.datePattern),
             modifier = Modifier.weight(1f),
-            style = style.copy(fontWeight = FontWeight.Medium),
-            color = MainColor.DarkGray,
+            style = style.copy(fontWeight = FontWeight.Normal),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
         Text(
             text = formattedBalance,
             style = style,
-            color = MainColor.DarkGray,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1
         )
     }

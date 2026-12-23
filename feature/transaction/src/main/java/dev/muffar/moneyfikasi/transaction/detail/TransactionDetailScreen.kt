@@ -32,6 +32,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import dev.muffar.moneyfikasi.common_ui.component.CommonAlertDialog
+import dev.muffar.moneyfikasi.common_ui.theme.MoneyfikasiTheme
 import dev.muffar.moneyfikasi.domain.transaction.TransactionType
 import dev.muffar.moneyfikasi.resource.R
 import dev.muffar.moneyfikasi.transaction.detail.component.TransactionDetailAmount
@@ -103,54 +104,57 @@ fun TransactionDetailScreen(
             }
         }
     ) {
-        Card(
-            modifier = modifier
-                .padding(16.dp)
-                .padding(it)
-                .capturable(captureController),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.background
-            ),
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(0.5f)),
-        ) {
-            Column(
+        // Always light: this card is what gets saved as an image and shared.
+        MoneyfikasiTheme(darkTheme = false) {
+            Card(
                 modifier = modifier
                     .padding(16.dp)
-                    .fillMaxWidth()
+                    .padding(it)
+                    .capturable(captureController),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surface
+                ),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
             ) {
-                TransactionDetailHeader(state.transaction?.type)
-                Spacer(modifier = Modifier.height(32.dp))
-                TransactionDetailAmount(
-                    amount = state.transaction?.amount,
-                    type = state.transaction?.type
-                )
-                TransactionDetailDivider()
-                TransactionDetailBody(
-                    date = state.transaction?.date,
-                    wallet = state.transaction?.wallet,
-                    category = state.transaction?.category,
-                )
-
-                val note = state.transaction?.note
-                if (!note.isNullOrBlank()) {
-                    TransactionDetailDivider()
-                    TransactionDetailNote(note)
-                }
-
-                if (state.showAlert) {
-                    CommonAlertDialog(
-                        title = stringResource(R.string.delete_transaction),
-                        message = stringResource(R.string.delete_transaction_confirmation),
-                        positiveText = stringResource(R.string.delete),
-                        negativeText = stringResource(R.string.cancel),
-                        onDismiss = { onShowAlert(false) },
-                        onConfirm = {
-                            onDelete()
-                            onShowAlert(false)
-                        }
+                Column(
+                    modifier = modifier
+                        .padding(16.dp)
+                        .fillMaxWidth()
+                ) {
+                    TransactionDetailHeader(state.transaction?.type)
+                    Spacer(modifier = Modifier.height(32.dp))
+                    TransactionDetailAmount(
+                        amount = state.transaction?.amount,
+                        type = state.transaction?.type
                     )
+                    TransactionDetailDivider()
+                    TransactionDetailBody(
+                        date = state.transaction?.date,
+                        wallet = state.transaction?.wallet,
+                        category = state.transaction?.category,
+                    )
+
+                    val note = state.transaction?.note
+                    if (!note.isNullOrBlank()) {
+                        TransactionDetailDivider()
+                        TransactionDetailNote(note)
+                    }
                 }
             }
+        }
+
+        if (state.showAlert) {
+            CommonAlertDialog(
+                title = stringResource(R.string.delete_transaction),
+                message = stringResource(R.string.delete_transaction_confirmation),
+                positiveText = stringResource(R.string.delete),
+                negativeText = stringResource(R.string.cancel),
+                onDismiss = { onShowAlert(false) },
+                onConfirm = {
+                    onDelete()
+                    onShowAlert(false)
+                }
+            )
         }
     }
 }

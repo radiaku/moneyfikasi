@@ -36,7 +36,7 @@ fun TransactionDetailWallet(wallet: Wallet?) {
         Text(
             text = stringResource(R.string.wallet),
             style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.outline
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.width(8.dp))
         Card(
@@ -51,7 +51,7 @@ fun TransactionDetailWallet(wallet: Wallet?) {
                 style = MaterialTheme.typography.labelLarge.copy(
                     fontSize = 18.sp
                 ),
-                color = Color(walletColor),
+                color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(8.dp)

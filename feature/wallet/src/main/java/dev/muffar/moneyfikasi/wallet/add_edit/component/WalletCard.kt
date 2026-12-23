@@ -26,6 +26,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.muffar.moneyfikasi.common_ui.component.IconByName
+import dev.muffar.moneyfikasi.common_ui.theme.OnUserColor
 import dev.muffar.moneyfikasi.resource.R
 
 @Composable
@@ -35,15 +36,16 @@ fun WalletCard(
     icon: String,
     balance: String,
 ) {
-    val contentColor = if (color != 0L) Color.White else Color.DarkGray
+    val hasColor = color != 0L
+    val contentColor = if (hasColor) OnUserColor else MaterialTheme.colorScheme.onSurfaceVariant
     Card(
         colors = CardDefaults.cardColors(
-            containerColor = if (color != 0L) Color(color) else Color.Gray.copy(0.2f),
-            contentColor = Color.White,
+            containerColor = if (hasColor) Color(color) else MaterialTheme.colorScheme.surfaceVariant,
+            contentColor = contentColor,
         ),
         border = BorderStroke(
             width = 1.dp,
-            color = if (color != 0L) Color(color) else Color.Gray.copy(0.8f)
+            color = if (hasColor) Color(color) else MaterialTheme.colorScheme.outline
         ),
     ) {
         Column(

@@ -16,6 +16,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import dev.muffar.moneyfikasi.common_ui.theme.OnUserColor
 import dev.muffar.moneyfikasi.resource.R
 
 @Composable
@@ -45,18 +46,18 @@ fun IconPickerButton(
                 imageVector = Icons.Rounded.QuestionMark,
                 contentDescription = stringResource(R.string.icon),
                 tint = if (color == 0L) {
-                    MaterialTheme.colorScheme.outline.copy(0.8f)
+                    MaterialTheme.colorScheme.onSurfaceVariant
                 } else {
-                    MaterialTheme.colorScheme.background
+                    OnUserColor
                 }
             )
         } else {
             IconByName(
                 name = icon,
                 tint = if (color == 0L) {
-                    MaterialTheme.colorScheme.outline.copy(0.8f)
+                    MaterialTheme.colorScheme.onSurfaceVariant
                 } else {
-                    MaterialTheme.colorScheme.background
+                    OnUserColor
                 }
             )
         }

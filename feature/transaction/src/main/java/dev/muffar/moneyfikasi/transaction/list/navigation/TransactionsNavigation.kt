@@ -6,7 +6,6 @@ import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
-import dev.muffar.moneyfikasi.domain.transaction.TransactionType
 import dev.muffar.moneyfikasi.navigation.Screen
 import dev.muffar.moneyfikasi.transaction.list.TransactionsEvent
 import dev.muffar.moneyfikasi.transaction.list.TransactionsScreen
@@ -16,7 +15,6 @@ import java.util.UUID
 fun NavGraphBuilder.transactionsNavigation(
     onNavigateToTransactionDetail: (UUID) -> Unit,
     onNavigateToEditTransfer: (UUID) -> Unit,
-    onNavigateToAddScreen: (TransactionType) -> Unit,
     onNavigateToEditRecurring: (UUID) -> Unit,
 ) {
     composable(Screen.Transactions.route) {
@@ -30,7 +28,6 @@ fun NavGraphBuilder.transactionsNavigation(
             onTransactionItemClick = onNavigateToTransactionDetail,
             onTransferItemClick = onNavigateToEditTransfer,
             onScheduledItemClick = onNavigateToEditRecurring,
-            onNavigateToAddScreen = onNavigateToAddScreen,
             onFilterChanged = { event(TransactionsEvent.OnFilterChanged(it)) },
             onLocalDateTimeChange = { event(TransactionsEvent.OnLocalDateTimeChange(it)) },
             onDateRangeChange = { start, end ->

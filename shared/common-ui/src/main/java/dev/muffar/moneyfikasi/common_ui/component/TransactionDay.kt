@@ -1,6 +1,7 @@
 package dev.muffar.moneyfikasi.common_ui.component
 
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -26,8 +27,9 @@ fun <T> LazyListScope.transactionDay(
         if (index > 0) {
             HorizontalDivider(
                 // Lines up with the text, past the icon.
-                modifier = Modifier.padding(start = 70.dp, end = 16.dp),
-                color = MaterialTheme.colorScheme.surfaceVariant
+                modifier = Modifier
+                    .background(MaterialTheme.colorScheme.surface)
+                    .padding(start = 70.dp, end = 16.dp)
             )
         }
         row(item)

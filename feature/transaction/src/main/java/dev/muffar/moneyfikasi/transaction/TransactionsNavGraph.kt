@@ -12,7 +12,6 @@ import java.util.UUID
 fun NavGraphBuilder.transactionsNavGraph(
     onNavigateToTransactionDetail: (UUID) -> Unit,
     onNavigateToEditTransaction : (TransactionType, UUID) -> Unit,
-    onNavigateToAddTransaction : (TransactionType) -> Unit,
     onNavigateToAddWallet : () -> Unit,
     onNavigateToAddCategory : (CategoryType) -> Unit,
     onNavigateToEditRecurring: (UUID) -> Unit,
@@ -23,7 +22,6 @@ fun NavGraphBuilder.transactionsNavGraph(
     transactionsNavigation(
         onNavigateToTransactionDetail = onNavigateToTransactionDetail,
         onNavigateToEditTransfer = onNavigateToEditTransfer,
-        onNavigateToAddScreen = onNavigateToAddTransaction,
         onNavigateToEditRecurring = onNavigateToEditRecurring
     )
 

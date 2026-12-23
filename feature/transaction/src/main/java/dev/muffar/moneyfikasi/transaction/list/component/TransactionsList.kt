@@ -28,7 +28,7 @@ fun TransactionsList(
 ) {
     LazyColumn(
         modifier = modifier,
-        contentPadding = PaddingValues(bottom = 54.dp)
+        contentPadding = PaddingValues(bottom = 16.dp)
     ) {
         item {
             TransactionOverviewSection(

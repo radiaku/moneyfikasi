@@ -18,7 +18,7 @@ import dev.muffar.moneyfikasi.common_ui.component.CommonTopAppBar
 import dev.muffar.moneyfikasi.common_ui.component.GroupTransactionHeader
 import dev.muffar.moneyfikasi.common_ui.component.TransactionItem
 import dev.muffar.moneyfikasi.common_ui.component.transactionDay
-import dev.muffar.moneyfikasi.common_ui.theme.color.MainColor
+import dev.muffar.moneyfikasi.common_ui.theme.moneyColors
 import dev.muffar.moneyfikasi.domain.transaction.TransactionType
 import dev.muffar.moneyfikasi.resource.R
 import dev.muffar.moneyfikasi.utils.format
@@ -50,8 +50,11 @@ fun StatisticDetailScreen(
             item {
                 val total = state.transactions.sumOf { i -> i.amount }
                 val prefix = if (state.type == TransactionType.INCOME) "+" else "-"
-                val color =
-                    if (state.type == TransactionType.INCOME) MainColor.Green.dark else MainColor.Red.dark
+                val color = if (state.type == TransactionType.INCOME) {
+                    MaterialTheme.moneyColors.income
+                } else {
+                    MaterialTheme.moneyColors.expense
+                }
 
                 Row(
                     modifier = Modifier

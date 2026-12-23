@@ -29,6 +29,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.muffar.moneyfikasi.common_ui.theme.OnUserColor
 import dev.muffar.moneyfikasi.domain.category.Category
 import dev.muffar.moneyfikasi.resource.R
 
@@ -93,7 +94,7 @@ fun CategoryPicker(
                         ) {
                             IconByName(
                                 name = category.icon,
-                                tint = MaterialTheme.colorScheme.background
+                                tint = OnUserColor
                             )
                         }
                         Spacer(modifier = Modifier.width(8.dp))

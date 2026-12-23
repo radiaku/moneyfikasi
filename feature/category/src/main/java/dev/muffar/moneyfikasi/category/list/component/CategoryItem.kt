@@ -21,7 +21,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import dev.muffar.moneyfikasi.common_ui.component.IconByName
-import dev.muffar.moneyfikasi.common_ui.theme.color.MainColor
+import dev.muffar.moneyfikasi.common_ui.theme.OnUserColor
 import dev.muffar.moneyfikasi.domain.category.Category
 
 @Composable
@@ -49,7 +49,7 @@ fun CategoryItem(
                     .padding(4.dp),
                 contentAlignment = Alignment.Center
             ) {
-                IconByName(name = category.icon, tint = MainColor.White)
+                IconByName(name = category.icon, tint = OnUserColor)
             }
             Spacer(modifier = Modifier.width(16.dp))
             Text(text = category.name, style = MaterialTheme.typography.bodyLarge)

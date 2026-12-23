@@ -13,7 +13,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import dev.muffar.moneyfikasi.resource.R
 
@@ -29,12 +28,12 @@ fun StatisticTopBar(
     ) {
         Text(
             text = stringResource(R.string.statistic_menu),
-            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Medium),
+            style = MaterialTheme.typography.titleLarge,
         )
         IconButton(onClick = onFilterClick) {
             Icon(
                 painter = painterResource(R.drawable.ic_filter),
-                contentDescription = null,
+                contentDescription = stringResource(R.string.filter),
                 modifier = Modifier.size(30.dp)
             )
         }

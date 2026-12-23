@@ -50,7 +50,7 @@ fun SearchScreen(
             if (state.searchQuery.isNullOrEmpty()) {
                 Text(
                     text = stringResource(R.string.type_to_search),
-                    color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 return@Box
             } else {

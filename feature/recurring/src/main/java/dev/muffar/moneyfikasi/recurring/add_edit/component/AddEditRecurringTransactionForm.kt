@@ -74,7 +74,7 @@ fun AddEditRecurringTransactionForm(
                         color = if (selected) {
                             MaterialTheme.colorScheme.primary
                         } else {
-                            MaterialTheme.colorScheme.outline
+                            MaterialTheme.colorScheme.onSurfaceVariant
                         },
                         fontWeight = if (selected) FontWeight.Medium else FontWeight.Normal,
                         modifier = Modifier.padding(vertical = 12.dp)
@@ -162,7 +162,7 @@ fun AddEditRecurringTransactionForm(
         Text(
             text = stringResource(R.string.recurring_repeats_helper, dayOfMonth),
             style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.outline
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(16.dp))
         Row(
@@ -196,7 +196,7 @@ fun AddEditRecurringTransactionForm(
                 Text(
                     text = stringResource(R.string.recurring_already_paid, paidCount),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.outline
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }

@@ -46,7 +46,7 @@ fun SearchBar(
             Text(
                 text = stringResource(R.string.search),
                 style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.3f)
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         },
         textStyle = MaterialTheme.typography.bodyLarge,

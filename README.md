@@ -32,6 +32,7 @@ The screenshots are from the original version, so they don't show recurring tran
   balances change only when a payment is really recorded.
 - **One add form.** A single add button opens one form with Income, Expense and Transfer tabs. Tick "Repeat
   every month" to make an income or expense recurring.
+- **Light and dark theme.** Follow the phone, or pick one in Settings.
 - **Signed releases.** Pushing a version tag builds, checks and publishes a signed APK.
 
 ### From the original app

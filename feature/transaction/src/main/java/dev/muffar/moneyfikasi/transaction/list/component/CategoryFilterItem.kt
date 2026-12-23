@@ -19,6 +19,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import dev.muffar.moneyfikasi.common_ui.component.IconByName
+import dev.muffar.moneyfikasi.common_ui.theme.OnUserColor
 import dev.muffar.moneyfikasi.domain.category.Category
 
 @Composable
@@ -49,7 +50,7 @@ fun CategoryFilterItem(
             ) {
                 IconByName(
                     name = category.icon,
-                    tint = MaterialTheme.colorScheme.background
+                    tint = OnUserColor
                 )
             }
             Spacer(modifier = Modifier.width(8.dp))

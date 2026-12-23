@@ -1,26 +1,11 @@
 package dev.muffar.moneyfikasi.common_ui.component
 
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ChevronLeft
-import androidx.compose.material.icons.rounded.ChevronRight
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
+import dev.muffar.moneyfikasi.domain.transaction.TransactionDateFilter
 import dev.muffar.moneyfikasi.resource.R
 import dev.muffar.moneyfikasi.utils.capitalize
 import dev.muffar.moneyfikasi.utils.shortName
@@ -35,6 +20,7 @@ fun WeeklyCalendarFilter(
     currentDate : LocalDateTime,
     onCurrentDateChange : (LocalDateTime) -> Unit,
     onDateChange: (LocalDateTime) -> Unit,
+    onPeriodSelect: (TransactionDateFilter) -> Unit,
 ) {
 
     val startOfWeek = currentDate.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
@@ -48,46 +34,22 @@ fun WeeklyCalendarFilter(
         onDateChange(currentDate)
     }
 
-    Row(
-        modifier = modifier
-            .padding(horizontal = 8.dp, vertical = 4.dp)
-            .fillMaxWidth()
-            .clip(CircleShape)
-            .border(1.dp, MaterialTheme.colorScheme.outline.copy(0.5f), CircleShape),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        IconButton(
-            onClick = {
-                val newDate = currentDate.minusWeeks(1)
-                onCurrentDateChange(newDate)
-                onDateChange(newDate)
-            }
-        ) {
-            Icon(
-                imageVector = Icons.Rounded.ChevronLeft,
-                contentDescription = stringResource(R.string.previous_week)
-            )
+    PeriodSwitcher(
+        modifier = modifier,
+        text = weekRangeText,
+        period = TransactionDateFilter.WEEKLY,
+        onPeriodSelect = onPeriodSelect,
+        previous = PeriodStep(stringResource(R.string.previous_week)) {
+            val newDate = currentDate.minusWeeks(1)
+            onCurrentDateChange(newDate)
+            onDateChange(newDate)
+        },
+        next = PeriodStep(stringResource(R.string.next_week)) {
+            val newDate = currentDate.plusWeeks(1)
+            onCurrentDateChange(newDate)
+            onDateChange(newDate)
         }
-
-        Text(
-            text = weekRangeText,
-            modifier = Modifier.padding(4.dp)
-        )
-
-        IconButton(
-            onClick = {
-                val newDate = currentDate.plusWeeks(1)
-                onCurrentDateChange(newDate)
-                onDateChange(newDate)
-            }
-        ) {
-            Icon(
-                imageVector = Icons.Rounded.ChevronRight,
-                contentDescription = stringResource(R.string.next_week)
-            )
-        }
-    }
+    )
 }
 
 private fun formatWeekRange(startOfWeek: LocalDateTime, endOfWeek: LocalDateTime): String {

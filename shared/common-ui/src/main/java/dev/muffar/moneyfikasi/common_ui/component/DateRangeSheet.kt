@@ -106,8 +106,8 @@ fun DateRangeSheet(
             }
         },
         colors = DatePickerDefaults.colors(
-            dayInSelectionRangeContainerColor = MaterialTheme.colorScheme.primary.copy(0.4f),
-            dayInSelectionRangeContentColor = MaterialTheme.colorScheme.onPrimary
+            dayInSelectionRangeContainerColor = MaterialTheme.colorScheme.primaryContainer,
+            dayInSelectionRangeContentColor = MaterialTheme.colorScheme.onPrimaryContainer
         )
     )
 }

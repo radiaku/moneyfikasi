@@ -12,6 +12,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextFieldColors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -35,7 +36,6 @@ fun CommonTextInput(
     onClick: () -> Unit = {},
     leadingIcon: @Composable (() -> Unit)? = null,
 ) {
-    val disableTextColor = if (isClickable) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.outline.copy(0.8f)
     Column(
         modifier = modifier
     ) {
@@ -60,19 +60,7 @@ fun CommonTextInput(
                 onValueChange(it.trimStart())
             },
             shape = MaterialTheme.shapes.large,
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = Color.Transparent,
-                unfocusedBorderColor = Color.Transparent,
-                focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(0.8f),
-                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(0.8f),
-                focusedPlaceholderColor = MaterialTheme.colorScheme.outline.copy(0.8f),
-                unfocusedPlaceholderColor = MaterialTheme.colorScheme.outline.copy(0.8f),
-                disabledContainerColor = if (isClickable) MaterialTheme.colorScheme.surfaceVariant.copy(0.8f) else Color.Transparent,
-                disabledTextColor = if (isClickable) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.outline.copy(0.8f),
-                disabledBorderColor = if (isClickable) MaterialTheme.colorScheme.surfaceVariant.copy(0.8f) else MaterialTheme.colorScheme.outline.copy(0.8f),
-                disabledLeadingIconColor = disableTextColor,
-                disabledTrailingIconColor = disableTextColor
-            ),
+            colors = textInputColors(isClickable),
             placeholder = {
                 Text(text = placeholder)
             },
@@ -112,14 +100,7 @@ fun CommonTextInput(
             value = value,
             onValueChange = onValueChange,
             shape = MaterialTheme.shapes.large,
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = Color.Transparent,
-                unfocusedBorderColor = Color.Transparent,
-                focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(0.8f),
-                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(0.8f),
-                focusedPlaceholderColor = MaterialTheme.colorScheme.outline.copy(0.8f),
-                unfocusedPlaceholderColor = MaterialTheme.colorScheme.outline.copy(0.8f)
-            ),
+            colors = textInputColors(),
             placeholder = {
                 Text(text = placeholder)
             },
@@ -129,4 +110,28 @@ fun CommonTextInput(
             keyboardOptions = keyboardOptions,
         )
     }
+}
+
+/**
+ * The border shows which field is being typed in. A clickable field is disabled for typing, but it
+ * looks like the others because it can be used.
+ */
+@Composable
+private fun textInputColors(isClickable: Boolean = false): TextFieldColors {
+    val colors = MaterialTheme.colorScheme
+    val disabledColor = if (isClickable) colors.onSurface else colors.onSurfaceVariant
+    return OutlinedTextFieldDefaults.colors(
+        focusedBorderColor = colors.primary,
+        unfocusedBorderColor = Color.Transparent,
+        disabledBorderColor = if (isClickable) Color.Transparent else colors.outline,
+        focusedContainerColor = colors.surfaceVariant,
+        unfocusedContainerColor = colors.surfaceVariant,
+        disabledContainerColor = if (isClickable) colors.surfaceVariant else Color.Transparent,
+        focusedPlaceholderColor = colors.onSurfaceVariant,
+        unfocusedPlaceholderColor = colors.onSurfaceVariant,
+        disabledPlaceholderColor = colors.onSurfaceVariant,
+        disabledTextColor = disabledColor,
+        disabledLeadingIconColor = disabledColor,
+        disabledTrailingIconColor = disabledColor
+    )
 }

@@ -23,10 +23,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import dev.muffar.moneyfikasi.common_ui.theme.color.MainColor
 import dev.muffar.moneyfikasi.domain.transaction.TransactionType
 import dev.muffar.moneyfikasi.domain.wallet.Wallet
 import dev.muffar.moneyfikasi.utils.format
@@ -51,6 +49,7 @@ internal fun TransactionRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.surface)
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -72,8 +71,8 @@ internal fun TransactionRow(
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
                     text = note,
-                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-                    color = MainColor.DarkGray,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -101,7 +100,7 @@ internal fun TransactionRow(
 
 /** A wallet's name after a dot in its colour. A long name is cut off. */
 @Composable
-internal fun WalletName(
+fun WalletName(
     modifier: Modifier = Modifier,
     wallet: Wallet,
 ) {
@@ -143,9 +142,8 @@ internal fun signedAmount(type: TransactionType, amount: Double): String {
 
 internal val transactionRowDetailStyle: TextStyle
     @Composable @ReadOnlyComposable
-    get() = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium)
+    get() = MaterialTheme.typography.bodySmall
 
-/** Quieter than the note, but still dark enough to read at this size. */
 internal val transactionRowDetailColor: Color
     @Composable @ReadOnlyComposable
-    get() = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f)
+    get() = MaterialTheme.colorScheme.onSurfaceVariant

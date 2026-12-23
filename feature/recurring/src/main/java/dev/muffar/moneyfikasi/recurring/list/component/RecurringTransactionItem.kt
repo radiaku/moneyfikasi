@@ -24,7 +24,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.muffar.moneyfikasi.common_ui.component.IconByName
-import dev.muffar.moneyfikasi.common_ui.theme.color.MainColor
+import dev.muffar.moneyfikasi.common_ui.component.WalletName
+import dev.muffar.moneyfikasi.common_ui.theme.OnUserColor
+import dev.muffar.moneyfikasi.common_ui.theme.moneyColors
 import dev.muffar.moneyfikasi.domain.recurring.RecurringTransaction
 import dev.muffar.moneyfikasi.domain.transaction.TransactionType
 import dev.muffar.moneyfikasi.resource.R
@@ -43,7 +45,7 @@ fun RecurringTransactionItem(
             .fillMaxWidth()
             .clickable { onClick() },
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+            containerColor = MaterialTheme.colorScheme.surface
         ),
     ) {
         Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
@@ -65,7 +67,7 @@ fun RecurringTransactionItem(
                     ) {
                         IconByName(
                             name = recurring.category.icon,
-                            tint = Color.White,
+                            tint = OnUserColor,
                             modifier = Modifier
                                 .padding(8.dp)
                                 .size(26.dp)
@@ -80,13 +82,7 @@ fun RecurringTransactionItem(
                             overflow = TextOverflow.Ellipsis
                         )
                         Spacer(modifier = Modifier.height(2.dp))
-                        Text(
-                            text = recurring.wallet.name,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = Color(recurring.wallet.color),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
+                        WalletName(wallet = recurring.wallet)
                     }
                 }
                 Column(horizontalAlignment = Alignment.End) {
@@ -97,7 +93,7 @@ fun RecurringTransactionItem(
                     Text(
                         text = formattedAmount,
                         style = MaterialTheme.typography.bodyLarge,
-                        color = if (isExpense) MainColor.Red.primary else MainColor.Green.primary,
+                        color = MaterialTheme.moneyColors.of(recurring.type),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -105,7 +101,7 @@ fun RecurringTransactionItem(
                     Text(
                         text = statusText(recurring),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.outline
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }

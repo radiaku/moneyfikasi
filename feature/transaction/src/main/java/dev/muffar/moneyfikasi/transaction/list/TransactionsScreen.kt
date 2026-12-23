@@ -4,22 +4,23 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import dev.muffar.moneyfikasi.common_ui.component.DateRangeSheet
 import dev.muffar.moneyfikasi.common_ui.component.EmptyDataList
 import dev.muffar.moneyfikasi.domain.category.Category
-import dev.muffar.moneyfikasi.domain.transaction.TransactionType
 import dev.muffar.moneyfikasi.domain.wallet.Wallet
 import dev.muffar.moneyfikasi.domain.transaction.TransactionDateFilter
 import dev.muffar.moneyfikasi.resource.R
@@ -40,7 +41,6 @@ fun TransactionsScreen(
     onTransactionItemClick: (UUID) -> Unit,
     onTransferItemClick: (UUID) -> Unit,
     onScheduledItemClick: (UUID) -> Unit,
-    onNavigateToAddScreen: (TransactionType) -> Unit,
     onFilterChanged: (TransactionDateFilter) -> Unit,
     onLocalDateTimeChange: (LocalDateTime) -> Unit,
     onDateRangeChange: (Long, Long) -> Unit,
@@ -53,6 +53,7 @@ fun TransactionsScreen(
     val filterSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val isCategoriesFiltered = state.isCategoriesFiltered
     val isWalletsFiltered = state.wallets.size != state.selectedWallets.size
+    var showDateRangeSheet by rememberSaveable { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val hideFilterSheet = {
         onShowFilterSheet(false)
@@ -62,7 +63,7 @@ fun TransactionsScreen(
     Scaffold(
         topBar = {
             TransactionsTopBar(
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                modifier = Modifier.padding(start = 16.dp, end = 8.dp, top = 8.dp),
                 totalBalance = state.totalBalance,
                 isBalanceVisible = state.isBalanceVisible,
                 onVisibilityClick = onVisibilityClick,
@@ -70,16 +71,7 @@ fun TransactionsScreen(
                 onFilterClick = { onShowFilterSheet(true) }
             )
         },
-        contentWindowInsets = WindowInsets(0.dp),
-        floatingActionButton = {
-            FloatingActionButton(onClick = { onNavigateToAddScreen(TransactionType.EXPENSE) }) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_create),
-                    contentDescription = stringResource(R.string.create_transaction),
-                    modifier = Modifier.size(30.dp)
-                )
-            }
-        }
+        contentWindowInsets = WindowInsets(0.dp)
     ) {
         Column(
             modifier = modifier.padding(it)
@@ -90,7 +82,14 @@ fun TransactionsScreen(
                 startDateMillis = state.startDateRange,
                 endDateMillis = state.endDateRange,
                 onLocalDateTimeChange = onLocalDateTimeChange,
-                onDateChange = onDateRangeChange
+                onDateChange = onDateRangeChange,
+                onPeriodSelect = { period ->
+                    if (period == TransactionDateFilter.CUSTOM) {
+                        showDateRangeSheet = true
+                    } else {
+                        onFilterChanged(period)
+                    }
+                }
             )
 
             if (state.itemsByDate.isNotEmpty()) {
@@ -115,6 +114,24 @@ fun TransactionsScreen(
                     EmptyDataList(
                         painter = painterResource(id = R.drawable.ic_empty_transactions),
                         description = stringResource(id = R.string.no_transactions)
+                    )
+                }
+            }
+
+            if (showDateRangeSheet) {
+                val isCustom = state.filter == TransactionDateFilter.CUSTOM
+                ModalBottomSheet(
+                    onDismissRequest = { showDateRangeSheet = false },
+                    sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+                ) {
+                    DateRangeSheet(
+                        startDateMillis = state.startDateRange.takeIf { isCustom },
+                        endDateMillis = state.endDateRange.takeIf { isCustom },
+                        onDateChange = { start, end ->
+                            onFilterChanged(TransactionDateFilter.CUSTOM)
+                            onDateRangeChange(start, end)
+                        },
+                        onClose = { showDateRangeSheet = false }
                     )
                 }
             }

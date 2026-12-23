@@ -20,7 +20,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.muffar.moneyfikasi.common_ui.component.IconByName
-import dev.muffar.moneyfikasi.common_ui.theme.color.MainColor
+import dev.muffar.moneyfikasi.common_ui.theme.OnUserColor
+import dev.muffar.moneyfikasi.common_ui.theme.moneyColors
 import dev.muffar.moneyfikasi.domain.category.Category
 import dev.muffar.moneyfikasi.domain.category.CategoryType
 import dev.muffar.moneyfikasi.resource.R
@@ -40,7 +41,11 @@ fun StatisticTransactionItem(
     }
 
     val color =
-        if (category.type == CategoryType.INCOME) MainColor.Green.primary else MainColor.Red.primary
+        if (category.type == CategoryType.INCOME) {
+            MaterialTheme.moneyColors.income
+        } else {
+            MaterialTheme.moneyColors.expense
+        }
 
     Row(
         modifier = modifier.fillMaxWidth(),
@@ -60,7 +65,7 @@ fun StatisticTransactionItem(
                     .padding(6.dp),
                 contentAlignment = Alignment.Center
             ) {
-                IconByName(name = category.icon, tint = MainColor.White)
+                IconByName(name = category.icon, tint = OnUserColor)
             }
 
             Spacer(modifier = Modifier.width(8.dp))
@@ -72,7 +77,7 @@ fun StatisticTransactionItem(
                 )
                 Text(
                     text = "${(percentage * 100).format(2)}%",
-                    color = MaterialTheme.colorScheme.outline,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     style = MaterialTheme.typography.bodyMedium
                 )
             }
@@ -88,7 +93,7 @@ fun StatisticTransactionItem(
             )
             Text(
                 text = stringResource(R.string.qty_transactions, quantity),
-                color = MaterialTheme.colorScheme.outline,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.bodyMedium
             )
         }

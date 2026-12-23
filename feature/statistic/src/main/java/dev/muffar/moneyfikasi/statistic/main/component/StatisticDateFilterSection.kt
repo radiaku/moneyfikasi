@@ -28,6 +28,7 @@ fun StatisticDateFilterSection(
     endDateMillis: Long,
     onLocalDateTimeChange : (LocalDateTime) -> Unit,
     onDateChange: (start: Long, end: Long) -> Unit,
+    onPeriodSelect: (TransactionDateFilter) -> Unit,
 ) {
     when (filter) {
         TransactionDateFilter.DAILY -> DailyCalendarFilter(
@@ -36,7 +37,8 @@ fun StatisticDateFilterSection(
             onCurrentDateChange = onLocalDateTimeChange,
             onDateChange = {
                 onDateChange(it.startOfDay(), it.endOfDay())
-            }
+            },
+            onPeriodSelect = onPeriodSelect
         )
 
         TransactionDateFilter.WEEKLY -> WeeklyCalendarFilter(
@@ -45,7 +47,8 @@ fun StatisticDateFilterSection(
             onCurrentDateChange = onLocalDateTimeChange,
             onDateChange = {
                 onDateChange(it.startOfWeek(), it.endOfWeek())
-            }
+            },
+            onPeriodSelect = onPeriodSelect
         )
 
         TransactionDateFilter.MONTHLY -> MonthlyCalendarFilter(
@@ -54,7 +57,8 @@ fun StatisticDateFilterSection(
             onCurrentDateChange = onLocalDateTimeChange,
             onDateChange = {
                 onDateChange(it.startOfMonth(), it.endOfMonth())
-            }
+            },
+            onPeriodSelect = onPeriodSelect
         )
 
         TransactionDateFilter.YEARLY -> YearlyCalendarFilter(
@@ -63,7 +67,8 @@ fun StatisticDateFilterSection(
             onCurrentDateChange = onLocalDateTimeChange,
             onDateChange = {
                 onDateChange(it.startOfYear(), it.endOfYear())
-            }
+            },
+            onPeriodSelect = onPeriodSelect
         )
 
         TransactionDateFilter.ALL -> {
@@ -71,14 +76,16 @@ fun StatisticDateFilterSection(
                 modifier = modifier,
                 onDateChange = {
                     onDateChange(Long.MIN_VALUE, Long.MAX_VALUE)
-                }
+                },
+                onPeriodSelect = onPeriodSelect
             )
         }
 
         TransactionDateFilter.CUSTOM -> CustomCalendarFilter(
             modifier = modifier,
             startDateMillis = startDateMillis,
-            endDateMillis = endDateMillis
+            endDateMillis = endDateMillis,
+            onPeriodSelect = onPeriodSelect
         )
     }
 }

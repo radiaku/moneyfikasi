@@ -12,7 +12,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import dev.muffar.moneyfikasi.common_ui.theme.color.MainColor
+import dev.muffar.moneyfikasi.common_ui.theme.moneyColors
 import dev.muffar.moneyfikasi.resource.R
 import dev.muffar.moneyfikasi.utils.formatThousand
 
@@ -39,12 +39,12 @@ fun StatisticOverviewSection(
             Text(
                 text = stringResource(R.string.income),
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.outline
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Text(
                 text = formattedIncome,
                 style = MaterialTheme.typography.labelLarge,
-                color = MainColor.Green.primary
+                color = MaterialTheme.moneyColors.income
             )
         }
         Row(
@@ -53,17 +53,17 @@ fun StatisticOverviewSection(
             verticalAlignment = Alignment.CenterVertically
         ) {
             val formattedExpense = expense.toLong().formatThousand().let { amount ->
-                if (expense > 0) "+$amount" else amount
+                if (expense > 0) "-$amount" else amount
             }
             Text(
                 text = stringResource(R.string.expense),
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.outline
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Text(
                 text = formattedExpense,
                 style = MaterialTheme.typography.labelLarge,
-                color = MainColor.Red.primary
+                color = MaterialTheme.moneyColors.expense
             )
         }
 
@@ -75,7 +75,7 @@ fun StatisticOverviewSection(
             Text(
                 text = stringResource(R.string.total),
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.outline
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Text(
                 text = total.toLong().formatThousand(),

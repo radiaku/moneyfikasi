@@ -19,11 +19,12 @@ fun CommonAddButton(
 ) {
     FloatingActionButton(
         onClick = onClick,
-        modifier = modifier
+        modifier = modifier,
+        containerColor = MaterialTheme.colorScheme.primary,
+        contentColor = MaterialTheme.colorScheme.onPrimary
     ) {
         Icon(
             painter = painterResource(id = R.drawable.ic_add),
-            tint = MaterialTheme.colorScheme.onPrimary,
             contentDescription = contentDescription,
             modifier = Modifier.size(24.dp)
         )

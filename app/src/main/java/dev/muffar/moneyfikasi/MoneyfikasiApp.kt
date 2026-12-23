@@ -8,8 +8,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
+import dev.muffar.moneyfikasi.domain.transaction.TransactionType
 import dev.muffar.moneyfikasi.navigation.MainBottomNav
 import dev.muffar.moneyfikasi.navigation.Screen
+import dev.muffar.moneyfikasi.transaction.add_edit.navigation.toAddEditTransactionScreen
 
 @Composable
 fun MoneyfikasiApp(
@@ -29,7 +31,12 @@ fun MoneyfikasiApp(
     Scaffold(
         bottomBar = {
             if (isBottomNavVisible) {
-                MainBottomNav(navController = navController)
+                MainBottomNav(
+                    navController = navController,
+                    onAddClick = {
+                        navController.toAddEditTransactionScreen(TransactionType.EXPENSE)
+                    }
+                )
             }
         },
     ) {
