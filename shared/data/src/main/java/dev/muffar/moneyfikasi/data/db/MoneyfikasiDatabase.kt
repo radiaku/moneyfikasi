@@ -7,16 +7,16 @@ import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
-import dev.muffar.moneyfikasi.data.db.dao.CategoryDao
-import dev.muffar.moneyfikasi.data.db.dao.LoanDao
-import dev.muffar.moneyfikasi.data.db.dao.RecurringTransactionDao
-import dev.muffar.moneyfikasi.data.db.dao.TransactionDao
-import dev.muffar.moneyfikasi.data.db.dao.WalletDao
-import dev.muffar.moneyfikasi.data.db.entity.CategoryEntity
-import dev.muffar.moneyfikasi.data.db.entity.LoanEntity
-import dev.muffar.moneyfikasi.data.db.entity.RecurringTransactionEntity
-import dev.muffar.moneyfikasi.data.db.entity.TransactionEntity
-import dev.muffar.moneyfikasi.data.db.entity.WalletEntity
+import dev.muffar.moneyfikasi.data.category.CategoryDao
+import dev.muffar.moneyfikasi.data.loan.LoanDao
+import dev.muffar.moneyfikasi.data.recurring.RecurringTransactionDao
+import dev.muffar.moneyfikasi.data.transaction.TransactionDao
+import dev.muffar.moneyfikasi.data.wallet.WalletDao
+import dev.muffar.moneyfikasi.data.category.CategoryEntity
+import dev.muffar.moneyfikasi.data.loan.LoanEntity
+import dev.muffar.moneyfikasi.data.recurring.RecurringTransactionEntity
+import dev.muffar.moneyfikasi.data.transaction.TransactionEntity
+import dev.muffar.moneyfikasi.data.wallet.WalletEntity
 
 @Database(
     version = 3,

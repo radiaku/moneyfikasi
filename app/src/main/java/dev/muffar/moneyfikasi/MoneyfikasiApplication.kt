@@ -3,7 +3,7 @@ package dev.muffar.moneyfikasi
 import android.app.Application
 import com.jakewharton.threetenabp.AndroidThreeTen
 import dagger.hilt.android.HiltAndroidApp
-import dev.muffar.moneyfikasi.data.worker.RecurringTransactionScheduler
+import dev.muffar.moneyfikasi.data.recurring.RecurringTransactionScheduler
 
 @HiltAndroidApp
 class MoneyfikasiApplication : Application() {
