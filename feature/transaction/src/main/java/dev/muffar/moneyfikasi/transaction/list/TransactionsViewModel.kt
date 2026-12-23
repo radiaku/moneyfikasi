@@ -150,10 +150,15 @@ class TransactionsViewModel @Inject constructor(
         viewModelScope.launch {
             categoryUseCases.getAllCategories()
                 .collectLatest { categories ->
-                    _state.update {
-                        it.copy(
+                    _state.update { state ->
+                        state.copy(
                             categories = categories,
-                            selectedCategories = categories.toSet()
+                            selectedCategories = keepSelection(
+                                selected = state.selectedCategories,
+                                old = state.categories,
+                                new = categories,
+                                id = { it.id }
+                            )
                         )
                     }
                     loadTransactions()
@@ -168,7 +173,12 @@ class TransactionsViewModel @Inject constructor(
                     _state.update { state ->
                         state.copy(
                             wallets = wallets,
-                            selectedWallets = wallets.toSet(),
+                            selectedWallets = keepSelection(
+                                selected = state.selectedWallets,
+                                old = state.wallets,
+                                new = wallets,
+                                id = { it.id }
+                            ),
                             totalBalance = wallets.sumOf { it.balance }
                         )
                     }
