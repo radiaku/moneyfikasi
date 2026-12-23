@@ -116,9 +116,10 @@ and publishes it under Releases. The signing key comes from repository secrets.
 ## Credits
 
 Moneyfikasi was created by **Fatkhu Rohman** ([@fatkhurhmn](https://github.com/fatkhurhmn)), who
-designed and built the original app from April 2024 to July 2025, including its logo and
-screenshots. The original project is at
-[fatkhurhmn/moneyfikasi](https://github.com/fatkhurhmn/moneyfikasi), and its full commit history is
-kept in this repository.
+designed and built the original app, including its logo and screenshots. The original project is
+still being developed at [fatkhurhmn/moneyfikasi](https://github.com/fatkhurhmn/moneyfikasi).
+
+This repository started from the original as it was in July 2025 and keeps its commit history up to
+then. Later work on the original isn't included here.
 
 Since December 2026, this version has been developed by [@radiaku](https://github.com/radiaku).
