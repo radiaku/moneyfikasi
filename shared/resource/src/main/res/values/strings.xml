@@ -23,6 +23,7 @@
     <string name="enter_wallet_balance">Enter wallet balance</string>
     <string name="select_icon">Select Icon</string>
     <string name="select_color">Select Color</string>
+    <string name="scheduled">Scheduled</string>
     <string name="save">Save</string>
     <string name="save_to_gallery">Save to Gallery</string>
     <string name="create">Create</string>

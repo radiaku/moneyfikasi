@@ -9,8 +9,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import dev.muffar.moneyfikasi.common_ui.component.GroupTransactionHeader
+import dev.muffar.moneyfikasi.common_ui.component.ScheduledTransactionItem
 import dev.muffar.moneyfikasi.common_ui.component.TransactionItem
-import dev.muffar.moneyfikasi.domain.transaction.Transaction
+import dev.muffar.moneyfikasi.transaction.list.TransactionListItem
 import java.util.UUID
 
 @Composable
@@ -19,8 +20,9 @@ fun TransactionsList(
     dates: List<String>,
     overviewIncome: Double,
     overviewExpense: Double,
-    transactions: List<List<Transaction>>,
-    onItemClick: (UUID) -> Unit
+    items: List<List<TransactionListItem>>,
+    onItemClick: (UUID) -> Unit,
+    onScheduledItemClick: (UUID) -> Unit,
 ) {
     LazyColumn(
         modifier = modifier,
@@ -34,10 +36,14 @@ fun TransactionsList(
         }
 
         dates.forEachIndexed { index, _ ->
+            val dayItems = items[index]
+            val recorded = dayItems.filterIsInstance<TransactionListItem.Recorded>()
+                .map { it.transaction }
             item {
                 GroupTransactionHeader(
-                    date = transactions[index].first().date,
-                    transactions = transactions[index]
+                    date = dayItems.first().date,
+                    transactions = recorded,
+                    showBalance = recorded.isNotEmpty()
                 )
             }
 
@@ -48,13 +54,20 @@ fun TransactionsList(
             }
 
             items(
-                items = transactions[index],
-                key = { transaction -> transaction.id }
-            ) { transaction ->
-                TransactionItem(
-                    transaction = transaction,
-                    onClick = onItemClick
-                )
+                items = dayItems,
+                key = { it.key }
+            ) { item ->
+                when (item) {
+                    is TransactionListItem.Recorded -> TransactionItem(
+                        transaction = item.transaction,
+                        onClick = onItemClick
+                    )
+
+                    is TransactionListItem.Scheduled -> ScheduledTransactionItem(
+                        payment = item.payment,
+                        onClick = onScheduledItemClick
+                    )
+                }
             }
             item {
                 HorizontalDivider(

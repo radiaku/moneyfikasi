@@ -8,17 +8,25 @@ import dev.muffar.moneyfikasi.domain.transaction.TransactionType
 import dev.muffar.moneyfikasi.domain.wallet.Wallet
 import dev.muffar.moneyfikasi.domain.category.CategoryUseCases
 import dev.muffar.moneyfikasi.domain.preferences.PreferencesUseCases
+import dev.muffar.moneyfikasi.domain.recurring.RecurringTransactionUseCases
+import dev.muffar.moneyfikasi.domain.recurring.ScheduledPayment
+import dev.muffar.moneyfikasi.domain.transaction.Transaction
 import dev.muffar.moneyfikasi.domain.transaction.TransactionUseCases
 import dev.muffar.moneyfikasi.domain.wallet.WalletUseCases
 import dev.muffar.moneyfikasi.domain.transaction.TransactionDateFilter
 import dev.muffar.moneyfikasi.utils.format
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import org.threeten.bp.Instant
+import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalDateTime
+import org.threeten.bp.ZoneId
 import javax.inject.Inject
 
 @HiltViewModel
@@ -26,11 +34,14 @@ class TransactionsViewModel @Inject constructor(
     private val transactionUseCases: TransactionUseCases,
     private val categoryUseCases: CategoryUseCases,
     private val walletUseCases: WalletUseCases,
-    private val preferenceUseCases: PreferencesUseCases
+    private val preferenceUseCases: PreferencesUseCases,
+    private val recurringUseCases: RecurringTransactionUseCases,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(TransactionsState())
     val state = _state.asStateFlow()
+
+    private var loadJob: Job? = null
 
     init {
         loadTransactions()
@@ -54,16 +65,28 @@ class TransactionsViewModel @Inject constructor(
     }
 
     private fun loadTransactions() {
-        viewModelScope.launch {
-            transactionUseCases.getAllTransactions(
-                _state.value.startDateRange,
-                _state.value.endDateRange,
-                _state.value.selectedCategories.toSet(),
-                _state.value.selectedWallets.toSet()
-            )
+        loadJob?.cancel()
+        loadJob = viewModelScope.launch {
+            val current = _state.value
+            val categories = current.selectedCategories.toSet()
+            val wallets = current.selectedWallets.toSet()
+            combine(
+                transactionUseCases.getAllTransactions(
+                    current.startDateRange,
+                    current.endDateRange,
+                    categories,
+                    wallets
+                ),
+                recurringUseCases.getScheduledPayments(
+                    current.startDateRange.toLocalDate(),
+                    current.endDateRange.toLocalDate(),
+                    LocalDate.now(),
+                    categories,
+                    wallets
+                )
+            ) { transactions, scheduled -> transactions to scheduled }
                 .onStart { _state.update { it.copy(isLoading = true) } }
-                .collectLatest { transactions ->
-                    val groupingTransactions = transactions.groupBy { it.date.format("yyyy-MM-dd") }
+                .collectLatest { (transactions, scheduled) ->
                     val overviewIncome = transactions.filter { it.type == TransactionType.INCOME }
                         .sumOf { it.amount }
                     val overviewExpense = transactions.filter { it.type == TransactionType.EXPENSE }
@@ -71,7 +94,8 @@ class TransactionsViewModel @Inject constructor(
                     _state.update { state ->
                         state.copy(
                             transactions = transactions,
-                            transactionsByDate = groupingTransactions,
+                            scheduledPayments = scheduled,
+                            itemsByDate = groupByDate(transactions, scheduled),
                             isLoading = false,
                             overviewIncome = overviewIncome,
                             overviewExpense = overviewExpense,
@@ -80,6 +104,22 @@ class TransactionsViewModel @Inject constructor(
                     }
                 }
         }
+    }
+
+    private fun Long.toLocalDate(): LocalDate =
+        Instant.ofEpochMilli(this).atZone(ZoneId.systemDefault()).toLocalDate()
+
+    /** Newest day first; within a day the recorded rows come before the scheduled ones. */
+    private fun groupByDate(
+        transactions: List<Transaction>,
+        scheduled: List<ScheduledPayment>,
+    ): Map<String, List<TransactionListItem>> {
+        val items = transactions.map { TransactionListItem.Recorded(it) } +
+            scheduled.map { TransactionListItem.Scheduled(it) }
+        return items
+            .groupBy { it.date.format("yyyy-MM-dd") }
+            .toSortedMap(compareByDescending { it })
+            .mapValues { (_, day) -> day.sortedBy { it is TransactionListItem.Scheduled } }
     }
 
     private fun loadCategories() {

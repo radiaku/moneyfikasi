@@ -56,13 +56,35 @@ data class RecurringTransaction(
         return dates
     }
 
+    /** The name shown for payment number [number]: the name, its count of a loan, and the note. */
+    fun paymentLabel(number: Int): String = buildString {
+        append(name)
+        if (totalPayments != null) append(" ($number/$totalPayments)")
+        note?.takeIf { it.isNotBlank() }?.let { append(" - ").append(it) }
+    }
+
+    /**
+     * The payments that fall strictly after [today] and between [from] and [to] (both included),
+     * oldest first. Payments the app has not added yet but are due by [today] are skipped but
+     * still counted, so the numbering stays right.
+     */
+    fun scheduledPayments(from: LocalDate, to: LocalDate, today: LocalDate): List<ScheduledPayment> {
+        if (!isActive) return emptyList()
+        val payments = mutableListOf<ScheduledPayment>()
+        var date = nextDate
+        var paid = paidCount
+        while (!date.isAfter(to) && (totalPayments == null || paid < totalPayments)) {
+            if (date.isAfter(today) && !date.isBefore(from)) {
+                payments += ScheduledPayment(this, date, paid + 1)
+            }
+            paid++
+            date = MonthlySchedule.following(date, dayOfMonth)
+        }
+        return payments
+    }
+
     /** The transaction for payment number [number] (counted from 1), due on [date]. */
     fun paymentOn(date: LocalDate, number: Int): Transaction {
-        val label = buildString {
-            append(name)
-            if (totalPayments != null) append(" ($number/$totalPayments)")
-            note?.takeIf { it.isNotBlank() }?.let { append(" - ").append(it) }
-        }
         return Transaction(
             id = UUID.randomUUID(),
             category = category,
@@ -70,9 +92,19 @@ data class RecurringTransaction(
             type = type,
             amount = amount,
             date = date.atStartOfDay(),
-            note = label,
+            note = paymentLabel(number),
         )
     }
+}
+
+/** A payment of a [recurring] transaction that is due on [date] and has not happened yet. */
+data class ScheduledPayment(
+    val recurring: RecurringTransaction,
+    val date: LocalDate,
+    val number: Int,
+) {
+    val label: String
+        get() = recurring.paymentLabel(number)
 }
 
 class InvalidRecurringTransactionException(override val message: String) : Exception(message)

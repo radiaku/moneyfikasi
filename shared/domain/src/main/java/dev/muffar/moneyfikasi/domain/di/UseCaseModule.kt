@@ -28,6 +28,7 @@ import dev.muffar.moneyfikasi.domain.recurring.AddDueRecurringTransactions
 import dev.muffar.moneyfikasi.domain.recurring.DeleteRecurringTransaction
 import dev.muffar.moneyfikasi.domain.recurring.GetRecurringTransactionById
 import dev.muffar.moneyfikasi.domain.recurring.GetRecurringTransactions
+import dev.muffar.moneyfikasi.domain.recurring.GetScheduledPayments
 import dev.muffar.moneyfikasi.domain.recurring.RecurringTransactionUseCases
 import dev.muffar.moneyfikasi.domain.recurring.SaveRecurringTransaction
 import dev.muffar.moneyfikasi.domain.recurring.SetRecurringTransactionActive
@@ -102,6 +103,7 @@ object UseCaseModule {
         saveRecurringTransaction = SaveRecurringTransaction(recurringTransactionRepository),
         deleteRecurringTransaction = DeleteRecurringTransaction(recurringTransactionRepository),
         setRecurringTransactionActive = SetRecurringTransactionActive(recurringTransactionRepository),
+        getScheduledPayments = GetScheduledPayments(recurringTransactionRepository),
         addDueRecurringTransactions = AddDueRecurringTransactions(recurringTransactionRepository),
     )
 

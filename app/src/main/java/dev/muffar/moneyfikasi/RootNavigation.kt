@@ -45,7 +45,8 @@ fun RootNavigation(
                 navController.toAddEditTransactionScreen(type)
             },
             onNavigateToAddWallet = { navController.toAddEditWalletScreen() },
-            onNavigateToAddCategory = { navController.toAddEditCategoryScreen(it) }
+            onNavigateToAddCategory = { navController.toAddEditCategoryScreen(it) },
+            onNavigateToEditRecurring = { navController.toAddEditRecurringTransactionScreen(it) }
         )
 
         val dateRange = navController.previousBackStackEntry

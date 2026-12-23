@@ -38,6 +38,7 @@ fun TransactionsScreen(
     modifier: Modifier = Modifier,
     state: TransactionsState,
     onTransactionItemClick: (UUID) -> Unit,
+    onScheduledItemClick: (UUID) -> Unit,
     onExpandFabButton: (Boolean) -> Unit,
     onNavigateToAddScreen: (TransactionType) -> Unit,
     onFilterChanged: (TransactionDateFilter) -> Unit,
@@ -100,16 +101,17 @@ fun TransactionsScreen(
                 onDateChange = onDateRangeChange
             )
 
-            if (state.transactionsByDate.isNotEmpty()) {
-                val dates = state.transactionsByDate.keys.toList()
-                val transactions = state.transactionsByDate.values.toList()
+            if (state.itemsByDate.isNotEmpty()) {
+                val dates = state.itemsByDate.keys.toList()
+                val items = state.itemsByDate.values.toList()
 
                 TransactionsList(
                     dates = dates,
-                    transactions = transactions,
+                    items = items,
                     overviewIncome = state.overviewIncome,
                     overviewExpense = state.overviewExpense,
-                    onItemClick = onTransactionItemClick
+                    onItemClick = onTransactionItemClick,
+                    onScheduledItemClick = onScheduledItemClick
                 )
             } else {
                 if (state.isLoading) {

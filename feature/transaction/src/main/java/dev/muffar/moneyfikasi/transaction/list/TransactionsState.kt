@@ -1,20 +1,19 @@
 package dev.muffar.moneyfikasi.transaction.list
 
 import dev.muffar.moneyfikasi.domain.category.Category
+import dev.muffar.moneyfikasi.domain.recurring.ScheduledPayment
 import dev.muffar.moneyfikasi.domain.transaction.Transaction
 import dev.muffar.moneyfikasi.domain.wallet.Wallet
 import dev.muffar.moneyfikasi.domain.transaction.TransactionDateFilter
 import dev.muffar.moneyfikasi.utils.endOfMonth
-import dev.muffar.moneyfikasi.utils.format
 import dev.muffar.moneyfikasi.utils.startOfMonth
 import org.threeten.bp.LocalDateTime
 import org.threeten.bp.LocalTime
 
 data class TransactionsState(
     val transactions: List<Transaction> = emptyList(),
-    val transactionsByDate: Map<String, List<Transaction>> = transactions.groupBy {
-        it.date.format("yyyy-MM-dd")
-    },
+    val scheduledPayments: List<ScheduledPayment> = emptyList(),
+    val itemsByDate: Map<String, List<TransactionListItem>> = emptyMap(),
     val isLoading: Boolean = false,
     val isExpandedFab: Boolean = false,
     val filter: TransactionDateFilter = TransactionDateFilter.MONTHLY,

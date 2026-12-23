@@ -89,7 +89,7 @@ fun TransactionItem(
 }
 
 @Composable
-private fun TransactionItemIcon(category: Category) {
+internal fun TransactionItemIcon(category: Category) {
     Card(
         colors = CardDefaults.cardColors(
             containerColor = Color(category.color),
@@ -106,7 +106,7 @@ private fun TransactionItemIcon(category: Category) {
 }
 
 @Composable
-private fun TransactionItemWallet(wallet: Wallet) {
+internal fun TransactionItemWallet(wallet: Wallet) {
     Card(
         colors = CardDefaults.cardColors(
             containerColor = Color(wallet.color).copy(alpha = 0.1f),
