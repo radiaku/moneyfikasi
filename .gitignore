@@ -15,3 +15,7 @@
 local.properties
 
 *.jks
+
+# Local Claude notes, never committed
+CLAUDE.local.md
+braintree/
