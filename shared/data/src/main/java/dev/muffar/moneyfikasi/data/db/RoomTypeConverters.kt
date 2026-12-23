@@ -12,11 +12,13 @@ import java.util.UUID
 
 class RoomTypeConverters {
 
-    @TypeConverter
-    fun saveUUID(uuid: UUID): String = uuid.toString()
+    // Room also calls a converter for an empty column, so one whose columns can be empty takes null.
 
     @TypeConverter
-    fun parseUUID(uuid: String): UUID = UUID.fromString(uuid)
+    fun saveUUID(uuid: UUID?): String? = uuid?.toString()
+
+    @TypeConverter
+    fun parseUUID(uuid: String?): UUID? = uuid?.let { UUID.fromString(it) }
 
     @TypeConverter
     fun saveDate(date: LocalDateTime): Long =
