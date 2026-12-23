@@ -25,8 +25,12 @@ data class TransactionsState(
     val endDateRange: Long = LocalDateTime.now().endOfMonth(),
     val showFilterSheet: Boolean = false,
     val showDateRangeSheet: Boolean = false,
+    // Overview figures are a projection: recorded transactions plus the scheduled payments in
+    // the range. The scheduled parts are kept apart so the screen can say how much is scheduled.
     val overviewIncome: Double = 0.0,
     val overviewExpense: Double = 0.0,
+    val scheduledIncome: Double = 0.0,
+    val scheduledExpense: Double = 0.0,
     val overviewTotal: Double = 0.0,
     val totalBalance: Double = 0.0,
     val isBalanceVisible: Boolean = true,

@@ -24,7 +24,7 @@ import org.threeten.bp.LocalDateTime
 fun GroupTransactionHeader(
     date: LocalDateTime,
     transactions: List<Transaction>,
-    showBalance: Boolean = true,
+    scheduledBalance: Double = 0.0,
 ) {
     val day = date.format("dd")
     val dayOfWeek = date.format("EEE")
@@ -33,7 +33,7 @@ fun GroupTransactionHeader(
     val balance = transactions.sumOf {
         if (it.type == TransactionType.INCOME) it.amount
         else -it.amount
-    }
+    } + scheduledBalance
 
     Row(
         modifier = Modifier
@@ -64,13 +64,11 @@ fun GroupTransactionHeader(
             }
         }
 
-        if (showBalance) {
-            Text(
-                text = balance.toLong().formatThousand(),
-                style = MaterialTheme.typography.titleMedium.copy(
-                    fontWeight = FontWeight.Medium,
-                )
+        Text(
+            text = balance.toLong().formatThousand(),
+            style = MaterialTheme.typography.titleMedium.copy(
+                fontWeight = FontWeight.Medium,
             )
-        }
+        )
     }
 }

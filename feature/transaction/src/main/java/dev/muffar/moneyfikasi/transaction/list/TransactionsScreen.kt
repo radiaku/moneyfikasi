@@ -101,6 +101,8 @@ fun TransactionsScreen(
                     items = items,
                     overviewIncome = state.overviewIncome,
                     overviewExpense = state.overviewExpense,
+                    scheduledIncome = state.scheduledIncome,
+                    scheduledExpense = state.scheduledExpense,
                     onItemClick = onTransactionItemClick,
                     onScheduledItemClick = onScheduledItemClick
                 )

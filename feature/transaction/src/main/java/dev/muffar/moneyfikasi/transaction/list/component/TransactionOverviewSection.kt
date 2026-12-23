@@ -22,6 +22,8 @@ fun TransactionOverviewSection(
     modifier: Modifier = Modifier,
     income: Double,
     expense: Double,
+    scheduledIncome: Double = 0.0,
+    scheduledExpense: Double = 0.0,
 ) {
     Column(
         modifier = modifier.fillMaxWidth()
@@ -50,6 +52,7 @@ fun TransactionOverviewSection(
                     style = MaterialTheme.typography.titleMedium,
                     color = MainColor.Green.primary
                 )
+                ScheduledPart(scheduledIncome)
             }
 
             Column(
@@ -69,6 +72,7 @@ fun TransactionOverviewSection(
                     style = MaterialTheme.typography.titleMedium,
                     color = MainColor.Red.primary
                 )
+                ScheduledPart(scheduledExpense)
             }
         }
         HorizontalDivider(
@@ -76,4 +80,18 @@ fun TransactionOverviewSection(
             color = MaterialTheme.colorScheme.outline.copy(0.08f)
         )
     }
+}
+
+/** How much of a figure comes from scheduled payments, so the actual amount stays readable. */
+@Composable
+private fun ScheduledPart(amount: Double) {
+    if (amount <= 0.0) return
+    Text(
+        text = stringResource(
+            R.string.overview_includes_scheduled,
+            amount.toLong().formatThousand()
+        ),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.outline
+    )
 }

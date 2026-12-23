@@ -86,10 +86,18 @@ class TransactionsViewModel @Inject constructor(
             ) { transactions, scheduled -> transactions to scheduled }
                 .onStart { _state.update { it.copy(isLoading = true) } }
                 .collectLatest { (transactions, scheduled) ->
-                    val overviewIncome = transactions.filter { it.type == TransactionType.INCOME }
+                    val recordedIncome = transactions.filter { it.type == TransactionType.INCOME }
                         .sumOf { it.amount }
-                    val overviewExpense = transactions.filter { it.type == TransactionType.EXPENSE }
+                    val recordedExpense = transactions.filter { it.type == TransactionType.EXPENSE }
                         .sumOf { it.amount }
+                    val scheduledIncome = scheduled
+                        .filter { it.recurring.type == TransactionType.INCOME }
+                        .sumOf { it.recurring.amount }
+                    val scheduledExpense = scheduled
+                        .filter { it.recurring.type == TransactionType.EXPENSE }
+                        .sumOf { it.recurring.amount }
+                    val overviewIncome = recordedIncome + scheduledIncome
+                    val overviewExpense = recordedExpense + scheduledExpense
                     _state.update { state ->
                         state.copy(
                             transactions = transactions,
@@ -98,6 +106,8 @@ class TransactionsViewModel @Inject constructor(
                             isLoading = false,
                             overviewIncome = overviewIncome,
                             overviewExpense = overviewExpense,
+                            scheduledIncome = scheduledIncome,
+                            scheduledExpense = scheduledExpense,
                             overviewTotal = overviewIncome - overviewExpense
                         )
                     }

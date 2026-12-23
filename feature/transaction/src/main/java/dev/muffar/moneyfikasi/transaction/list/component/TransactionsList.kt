@@ -20,6 +20,8 @@ fun TransactionsList(
     dates: List<String>,
     overviewIncome: Double,
     overviewExpense: Double,
+    scheduledIncome: Double,
+    scheduledExpense: Double,
     items: List<List<TransactionListItem>>,
     onItemClick: (UUID) -> Unit,
     onScheduledItemClick: (UUID) -> Unit,
@@ -32,6 +34,8 @@ fun TransactionsList(
             TransactionOverviewSection(
                 income = overviewIncome,
                 expense = overviewExpense,
+                scheduledIncome = scheduledIncome,
+                scheduledExpense = scheduledExpense,
             )
         }
 
@@ -39,11 +43,14 @@ fun TransactionsList(
             val dayItems = items[index]
             val recorded = dayItems.filterIsInstance<TransactionListItem.Recorded>()
                 .map { it.transaction }
+            // The day total is a projection too: scheduled payments count.
+            val scheduledBalance = dayItems.filterIsInstance<TransactionListItem.Scheduled>()
+                .sumOf { it.payment.recurring.balanceChange }
             item {
                 GroupTransactionHeader(
                     date = dayItems.first().date,
                     transactions = recorded,
-                    showBalance = recorded.isNotEmpty()
+                    scheduledBalance = scheduledBalance
                 )
             }
 
