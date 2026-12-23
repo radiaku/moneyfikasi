@@ -5,8 +5,10 @@ import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Upsert
 import dev.muffar.moneyfikasi.data.wallet.WalletEntity
+import dev.muffar.moneyfikasi.domain.transaction.TransactionType
 import kotlinx.coroutines.flow.Flow
 import java.util.UUID
+import org.threeten.bp.LocalDateTime
 
 @Dao
 interface TransactionDao {
@@ -63,6 +65,18 @@ interface TransactionDao {
         categories : Set<UUID>?,
         wallets : Set<UUID>?
     ): Flow<List<TransactionWithWalletAndCategory>>
+
+    @Transaction
+    @Query("SELECT * FROM transactions WHERE type = :type AND date BETWEEN :start AND :end")
+    fun getAllOfType(
+        type: TransactionType,
+        start: LocalDateTime,
+        end: LocalDateTime
+    ): Flow<List<TransactionWithWalletAndCategory>>
+
+    // As a Long, because Room would read "no transactions" as 1970 for a LocalDateTime.
+    @Query("SELECT MIN(date) FROM transactions")
+    fun getFirstDate(): Flow<Long?>
 
     @Transaction
     @Query("SELECT * FROM transactions WHERE note LIKE '%' || :query || '%'")

@@ -31,6 +31,16 @@ class AmountTest {
     }
 
     @Test
+    fun `a short amount keeps one decimal at most`() {
+        Locale.setDefault(Locale.US)
+        val expected = mapOf(
+            0.0 to "0", 400.0 to "400", 1_500.0 to "1.5k", 210_000.0 to "210k", 999_999.0 to "1M",
+            2_562_000.0 to "2.6M", 12_000_000.0 to "12M", 1_250_000_000.0 to "1.2B",
+        )
+        expected.forEach { (amount, shown) -> assertEquals(shown, amount.formatShort()) }
+    }
+
+    @Test
     fun `no digits counts as zero`() {
         listOf("", " ", "-").forEach { assertEquals(0.0, it.toAmount(), 0.0) }
     }

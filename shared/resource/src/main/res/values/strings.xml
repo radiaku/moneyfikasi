@@ -167,4 +167,33 @@
     <string name="bill_due_in_days">Bill due in %1$d days</string>
     <string name="bill_reminder_text">%1$s: %2$s from %3$s</string>
     <string name="bill_reminder_short">%1$s needs %2$s more to cover it.</string>
+
+    <!-- Spending patterns -->
+    <string name="spending_patterns">Spending patterns</string>
+    <string name="spending_this_month">This month so far</string>
+    <string name="spending_more">%1$d%% more than usual (%2$s)</string>
+    <string name="spending_less">%1$d%% less than usual (%2$s)</string>
+    <string name="spending_same">About the same as usual (%1$s)</string>
+    <string name="spending_usually_nothing">You usually spend nothing in these days</string>
+    <string name="spending_usual_one_month">Usual is what you spent in the same days last month.</string>
+    <string name="spending_usual_months">Usual is the average of the same days in the last %1$d months.</string>
+    <string name="spending_needs_full_month">There\'s nothing to compare with yet. This needs one full month before this one.</string>
+    <string name="spending_changed_most">Changed most</string>
+    <string name="spending_changed_most_note">This month so far, compared with usual</string>
+    <string name="spending_no_changes">No category changed.</string>
+    <string name="spending_up">More than usual</string>
+    <string name="spending_down">Less than usual</string>
+    <string name="spending_percent">%1$d%%</string>
+    <string name="spending_usually_none">usually none</string>
+    <string name="spending_by_month">By month</string>
+    <string name="spending_needs_earlier_month">This appears once you have an earlier month to compare with.</string>
+    <string name="spending_month_average">Dashed line: average of the full months, %1$s</string>
+    <string name="spending_month_so_far">The outlined bar is this month so far.</string>
+    <string name="spending_by_weekday">By weekday</string>
+    <string name="spending_weekday_average">Average per day over the last %1$d weeks, without today</string>
+    <string name="spending_needs_weeks">This appears after %1$d weeks of transactions.</string>
+    <string name="spending_categories">Categories to count</string>
+    <string name="spending_categories_note">Untick a category to leave it out, such as a loan.</string>
+    <string name="spending_left_out">Left out: %1$s</string>
+    <string name="spending_nothing">No expenses to show</string>
 </resources>

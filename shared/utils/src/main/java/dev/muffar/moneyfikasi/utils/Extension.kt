@@ -15,6 +15,18 @@ fun Long.formatThousand(): String {
     return decimalFormatter.format(this)
 }
 
+/** Short enough to fit above a bar in a chart: 1.2M, 850k or 400. */
+fun Double.formatShort(): String {
+    fun format(pattern: String, size: Double) = DecimalFormat(pattern).format(this / size)
+    return when {
+        this < 1_000 -> format("0", 1.0)
+        this < 10_000 -> format("0.#", 1_000.0) + "k"
+        this < 999_500 -> format("0", 1_000.0) + "k"
+        this < 999_950_000 -> format("0.#", 1_000_000.0) + "M"
+        else -> format("0.#", 1_000_000_000.0) + "B"
+    }
+}
+
 /**
  * Reads back what [formatThousand] wrote. The separator depends on the phone's region ("500,000" or
  * "500.000"), so only the digits and a leading minus count. No digits means 0.

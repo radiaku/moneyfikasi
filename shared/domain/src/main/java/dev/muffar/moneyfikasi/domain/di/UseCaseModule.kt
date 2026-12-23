@@ -45,6 +45,8 @@ import dev.muffar.moneyfikasi.domain.reminder.GetBillReminders
 import dev.muffar.moneyfikasi.domain.reminder.ResumeBillReminders
 import dev.muffar.moneyfikasi.domain.reminder.SaveBillReminderSettings
 import dev.muffar.moneyfikasi.domain.reminder.SendBillReminders
+import dev.muffar.moneyfikasi.domain.spending.GetSpendingHistory
+import dev.muffar.moneyfikasi.domain.spending.SpendingUseCases
 import dev.muffar.moneyfikasi.domain.transaction.DeleteAllTransactions
 import dev.muffar.moneyfikasi.domain.transaction.DeleteTransaction
 import dev.muffar.moneyfikasi.domain.transaction.GetAllTransactions
@@ -111,6 +113,13 @@ object UseCaseModule {
         getAllTransactions = GetAllTransactions(transactionRepository),
         getTransactions = GetTransactions(transactionRepository),
         saveTransactionImage = SaveTransactionImage()
+    )
+
+    @Provides
+    fun provideSpendingUseCases(
+        transactionRepository: TransactionRepository,
+    ) = SpendingUseCases(
+        getSpendingHistory = GetSpendingHistory(transactionRepository),
     )
 
     @Provides

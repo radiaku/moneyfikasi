@@ -32,6 +32,8 @@ The screenshots are from the original version, so they don't show recurring tran
   balances change only when a payment is really recorded.
 - **Bill reminders.** Get a notification before a bill or installment is due, with a warning when the
   wallet doesn't have enough. Turn it on in Settings.
+- **Spending patterns.** See this month next to your usual spending, what changed most, and your
+  spending by month and by weekday. Open it from Statistic.
 - **One add form.** A single add button opens one form with Income, Expense and Transfer tabs. Tick "Repeat
   every month" to make an income or expense recurring.
 - **Light and dark theme.** Follow the phone, or pick one in Settings.

@@ -76,5 +76,7 @@ sealed class Screen(val route: String) {
         const val CATEGORY = "category"
     }
 
+    data object SpendingPatterns : Screen("spending_patterns")
+
     data object BackupRestore : Screen("backup_restore")
 }

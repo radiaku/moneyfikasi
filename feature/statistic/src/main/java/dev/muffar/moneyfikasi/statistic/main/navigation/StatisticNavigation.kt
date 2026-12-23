@@ -13,7 +13,8 @@ import dev.muffar.moneyfikasi.statistic.main.StatisticViewModel
 import java.util.UUID
 
 fun NavGraphBuilder.statisticNavigation(
-    onNavigateToStatisticDetail : (Pair<Long, Long>, UUID) -> Unit
+    onNavigateToStatisticDetail : (Pair<Long, Long>, UUID) -> Unit,
+    onNavigateToSpendingPatterns: () -> Unit,
 ) {
     composable(Screen.Statistic.route) {
         val viewModel = hiltViewModel<StatisticViewModel>()
@@ -29,7 +30,8 @@ fun NavGraphBuilder.statisticNavigation(
                 event(StatisticEvent.OnDateRangeChanged(start, end))
             },
             onShowBottomSheet = { event(StatisticEvent.OnShowBottomSheet(it)) },
-            onItemClick = onNavigateToStatisticDetail
+            onItemClick = onNavigateToStatisticDetail,
+            onSpendingPatternsClick = onNavigateToSpendingPatterns
         )
     }
 }

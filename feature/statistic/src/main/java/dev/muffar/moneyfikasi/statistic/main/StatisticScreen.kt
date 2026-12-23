@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import dev.muffar.moneyfikasi.common_ui.component.CommonTabs
 import dev.muffar.moneyfikasi.domain.transaction.TransactionDateFilter
+import dev.muffar.moneyfikasi.statistic.main.component.SpendingPatternsLink
 import dev.muffar.moneyfikasi.statistic.main.component.StatisticBottomSheet
 import dev.muffar.moneyfikasi.statistic.main.component.StatisticDateFilterSection
 import dev.muffar.moneyfikasi.statistic.main.component.StatisticOverviewSection
@@ -32,6 +33,7 @@ fun StatisticScreen(
     onDateRangeChange: (Long, Long) -> Unit,
     onShowBottomSheet: (StatisticSheetType?) -> Unit,
     onItemClick: (dateRange: Pair<Long, Long>, category: UUID) -> Unit,
+    onSpendingPatternsClick: () -> Unit,
 ) {
     val pagerState = rememberPagerState { state.tabs.size }
 
@@ -68,6 +70,7 @@ fun StatisticScreen(
                 expense = state.overviewExpense,
                 total = state.overviewTotal
             )
+            SpendingPatternsLink(onClick = onSpendingPatternsClick)
             HorizontalDivider(
                 thickness = 8.dp,
                 color = MaterialTheme.colorScheme.surfaceVariant

@@ -20,6 +20,7 @@ import dev.muffar.moneyfikasi.search.navigation.searchNavigation
 import dev.muffar.moneyfikasi.settings.navigation.settingsNavGraph
 import dev.muffar.moneyfikasi.settings.reminder.navigation.toBillRemindersScreen
 import dev.muffar.moneyfikasi.statistic.detail.navigation.toStatisticDetailScreen
+import dev.muffar.moneyfikasi.statistic.spending.navigation.toSpendingPatternsScreen
 import dev.muffar.moneyfikasi.statistic.statisticNavGraph
 import dev.muffar.moneyfikasi.transaction.add_edit.navigation.toAddEditTransactionScreen
 import dev.muffar.moneyfikasi.transaction.detail.navigation.toTransactionDetail
@@ -68,6 +69,7 @@ fun RootNavigation(
                 )
             },
             onNavigateToTransactionDetail = { navController.toTransactionDetail(it) },
+            onNavigateToSpendingPatterns = { navController.toSpendingPatternsScreen() },
             onNavigateBack = { navController.navigateUp() }
         )
 
