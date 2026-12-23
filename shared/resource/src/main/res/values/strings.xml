@@ -55,7 +55,7 @@
     <string name="transfer">Transfer</string>
     <string name="transfer_from">From</string>
     <string name="transfer_to">To</string>
-    <string name="transfer_balance_change">Balance %1$s → %2$s</string>
+    <string name="balance_change">Balance %1$s → %2$s</string>
     <string name="admin_fee">Admin fee</string>
     <string name="fee_category">Fee category</string>
     <string name="delete_transfer">Delete Transfer</string>

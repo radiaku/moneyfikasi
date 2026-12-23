@@ -25,8 +25,8 @@ internal fun dayTitle(date: LocalDate, today: LocalDate): DayTitle {
     return DayTitle(relativeDay, weekday + datePattern(date, today))
 }
 
-/** The date on a row that isn't under a day header. */
-internal fun rowDate(date: LocalDate, today: LocalDate): String =
+/** The date on a row that isn't under a day header. The year shows only when it isn't this one. */
+fun rowDate(date: LocalDate, today: LocalDate): String =
     date.format(DateTimeFormatter.ofPattern(datePattern(date, today)))
 
 private fun datePattern(date: LocalDate, today: LocalDate): String =

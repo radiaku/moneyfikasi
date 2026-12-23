@@ -1,4 +1,4 @@
-package dev.muffar.moneyfikasi.settings.component
+package dev.muffar.moneyfikasi.common_ui.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box

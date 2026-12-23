@@ -30,10 +30,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import dev.muffar.moneyfikasi.common_ui.component.CommonTopAppBar
+import dev.muffar.moneyfikasi.common_ui.component.SegmentedPicker
 import dev.muffar.moneyfikasi.common_ui.component.TimePickerSheet
 import dev.muffar.moneyfikasi.domain.reminder.BillReminderSettings
 import dev.muffar.moneyfikasi.resource.R
-import dev.muffar.moneyfikasi.settings.component.SegmentedPicker
 import org.threeten.bp.LocalTime
 import org.threeten.bp.format.DateTimeFormatter
 
