@@ -1,5 +1,7 @@
 package dev.muffar.moneyfikasi
 
+import android.content.Context
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -20,6 +22,7 @@ import androidx.navigation.compose.rememberNavController
 import dagger.hilt.android.AndroidEntryPoint
 import dev.muffar.moneyfikasi.common_ui.theme.MoneyfikasiTheme
 import dev.muffar.moneyfikasi.domain.appearance.ThemeMode
+import java.util.UUID
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -29,6 +32,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        // Not again after a rotation, which brings back the same intent.
+        if (savedInstanceState == null) openBill(intent)
+        addOnNewIntentListener { openBill(it) }
         setContent {
             // Nothing is drawn until the setting is known, so the app never starts in the wrong theme.
             val themeMode by viewModel.themeMode.collectAsState()
@@ -40,7 +46,12 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier.fillMaxSize(),
                         color = MaterialTheme.colorScheme.background
                     ) {
-                        MoneyfikasiApp(navController = rememberNavController())
+                        val billToOpen by viewModel.billToOpen.collectAsState()
+                        MoneyfikasiApp(
+                            navController = rememberNavController(),
+                            billToOpen = billToOpen,
+                            onBillOpened = viewModel::onBillOpened
+                        )
                     }
                 }
             }
@@ -64,9 +75,22 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private companion object {
+    /** Other apps can start this activity too, so the id may be anything. */
+    private fun openBill(intent: Intent) {
+        val id = intent.getStringExtra(EXTRA_RECURRING_ID) ?: return
+        runCatching { UUID.fromString(id) }.onSuccess { viewModel.openBill(it) }
+    }
+
+    companion object {
+        private const val EXTRA_RECURRING_ID = "recurring_id"
+
         /** Android 7 can't draw dark navigation buttons, so they need something dark behind them. */
-        val SCRIM_WITHOUT_DARK_ICONS = Color.argb(0x80, 0x1b, 0x1b, 0x1b)
+        private val SCRIM_WITHOUT_DARK_ICONS = Color.argb(0x80, 0x1b, 0x1b, 0x1b)
+
+        fun openBillIntent(context: Context, recurringId: UUID): Intent =
+            Intent(context, MainActivity::class.java)
+                .putExtra(EXTRA_RECURRING_ID, recurringId.toString())
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
     }
 }
 

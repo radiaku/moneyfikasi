@@ -42,6 +42,8 @@ sealed class Screen(val route: String) {
         }
     }
 
+    data object BillReminders : Screen("bill_reminders")
+
     data object Transactions : Screen("transactions")
     data object AddEditTransaction :
         Screen("add_edit_transaction/{type}?transaction_id={transaction_id}&repeat={repeat}") {

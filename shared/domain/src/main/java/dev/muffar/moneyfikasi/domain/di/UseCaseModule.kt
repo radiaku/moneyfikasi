@@ -36,6 +36,15 @@ import dev.muffar.moneyfikasi.domain.recurring.GetScheduledPayments
 import dev.muffar.moneyfikasi.domain.recurring.RecurringTransactionUseCases
 import dev.muffar.moneyfikasi.domain.recurring.SaveRecurringTransaction
 import dev.muffar.moneyfikasi.domain.recurring.SetRecurringTransactionActive
+import dev.muffar.moneyfikasi.domain.reminder.BillNotifier
+import dev.muffar.moneyfikasi.domain.reminder.BillReminderRepository
+import dev.muffar.moneyfikasi.domain.reminder.BillReminderScheduler
+import dev.muffar.moneyfikasi.domain.reminder.BillReminderUseCases
+import dev.muffar.moneyfikasi.domain.reminder.GetBillReminderSettings
+import dev.muffar.moneyfikasi.domain.reminder.GetBillReminders
+import dev.muffar.moneyfikasi.domain.reminder.ResumeBillReminders
+import dev.muffar.moneyfikasi.domain.reminder.SaveBillReminderSettings
+import dev.muffar.moneyfikasi.domain.reminder.SendBillReminders
 import dev.muffar.moneyfikasi.domain.transaction.DeleteAllTransactions
 import dev.muffar.moneyfikasi.domain.transaction.DeleteTransaction
 import dev.muffar.moneyfikasi.domain.transaction.GetAllTransactions
@@ -115,6 +124,26 @@ object UseCaseModule {
         setRecurringTransactionActive = SetRecurringTransactionActive(recurringTransactionRepository),
         getScheduledPayments = GetScheduledPayments(recurringTransactionRepository),
         addDueRecurringTransactions = AddDueRecurringTransactions(recurringTransactionRepository),
+    )
+
+    @Provides
+    fun provideBillReminderUseCases(
+        recurringTransactionRepository: RecurringTransactionRepository,
+        billReminderRepository: BillReminderRepository,
+        billReminderScheduler: BillReminderScheduler,
+        billNotifier: BillNotifier,
+    ) = BillReminderUseCases(
+        getBillReminderSettings = GetBillReminderSettings(billReminderRepository),
+        saveBillReminderSettings = SaveBillReminderSettings(
+            billReminderRepository,
+            billReminderScheduler
+        ),
+        resumeBillReminders = ResumeBillReminders(billReminderRepository, billReminderScheduler),
+        sendBillReminders = SendBillReminders(
+            GetBillReminders(recurringTransactionRepository),
+            billReminderRepository,
+            billNotifier
+        ),
     )
 
     @Provides

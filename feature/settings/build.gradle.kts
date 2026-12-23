@@ -41,6 +41,8 @@ dependencies {
     implementation(libs.bundles.compose)
     implementation(libs.hilt.navigation.compose)
 
+    implementation(libs.threetenabp)
+
     implementation(libs.dagger.hilt.android)
     kapt(libs.dagger.hilt.compiler)
 }

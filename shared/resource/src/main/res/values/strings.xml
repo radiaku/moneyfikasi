@@ -152,4 +152,19 @@
     <string name="recurring_resume">Resume</string>
     <string name="recurring_delete_title">Delete recurring transaction</string>
     <string name="recurring_delete_confirmation">Delete this recurring transaction? Payments it already added stay in your transactions.</string>
+
+    <!-- Bill reminders -->
+    <string name="bill_reminders">Bill reminders</string>
+    <string name="bill_reminders_description">A notification before a bill is due</string>
+    <string name="bill_reminders_switch">Remind me</string>
+    <string name="bill_reminders_switch_description">For the expenses in Recurring transactions</string>
+    <string name="bill_reminders_days_before">How many days before</string>
+    <string name="bill_reminders_time">Time</string>
+    <string name="bill_reminders_note">A reminder can come a little late when the phone is saving battery.</string>
+    <string name="bill_reminders_blocked">Your phone is blocking notifications from Moneyfikasi, so reminders can\'t be shown.</string>
+    <string name="open_phone_settings">Open phone settings</string>
+    <string name="bill_due_tomorrow">Bill due tomorrow</string>
+    <string name="bill_due_in_days">Bill due in %1$d days</string>
+    <string name="bill_reminder_text">%1$s: %2$s from %3$s</string>
+    <string name="bill_reminder_short">%1$s needs %2$s more to cover it.</string>
 </resources>

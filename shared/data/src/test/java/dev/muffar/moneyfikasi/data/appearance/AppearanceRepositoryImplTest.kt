@@ -2,11 +2,9 @@ package dev.muffar.moneyfikasi.data.appearance
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.preferencesOf
+import dev.muffar.moneyfikasi.data.InMemoryDataStore
 import dev.muffar.moneyfikasi.domain.appearance.ThemeMode
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -38,16 +36,4 @@ class AppearanceRepositoryImplTest {
 
     private fun themeStoredIn(dataStore: DataStore<Preferences>) =
         runBlocking { AppearanceRepositoryImpl(dataStore).getThemeMode().first() }
-}
-
-private class InMemoryDataStore(
-    initial: Preferences = emptyPreferences(),
-) : DataStore<Preferences> {
-    private val stored = MutableStateFlow(initial)
-
-    override val data: Flow<Preferences> = stored
-
-    override suspend fun updateData(
-        transform: suspend (t: Preferences) -> Preferences,
-    ): Preferences = transform(stored.value).also { stored.value = it }
 }

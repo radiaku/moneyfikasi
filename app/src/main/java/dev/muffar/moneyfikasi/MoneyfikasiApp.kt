@@ -12,10 +12,13 @@ import dev.muffar.moneyfikasi.domain.transaction.TransactionType
 import dev.muffar.moneyfikasi.navigation.MainBottomNav
 import dev.muffar.moneyfikasi.navigation.Screen
 import dev.muffar.moneyfikasi.transaction.add_edit.navigation.toAddEditTransactionScreen
+import java.util.UUID
 
 @Composable
 fun MoneyfikasiApp(
     navController: NavHostController,
+    billToOpen: UUID?,
+    onBillOpened: () -> Unit,
 ) {
     val mainRoute = listOf(
         Screen.Transactions.route,
@@ -44,7 +47,9 @@ fun MoneyfikasiApp(
             modifier = Modifier.padding(it)
         ) {
             RootNavigation(
-                navController = navController
+                navController = navController,
+                billToOpen = billToOpen,
+                onBillOpened = onBillOpened
             )
         }
     }

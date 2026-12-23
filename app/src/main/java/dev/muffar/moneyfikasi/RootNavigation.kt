@@ -2,6 +2,7 @@ package dev.muffar.moneyfikasi
 
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -17,6 +18,7 @@ import dev.muffar.moneyfikasi.recurring.list.navigation.toRecurringTransactionsS
 import dev.muffar.moneyfikasi.recurring.recurringNavGraph
 import dev.muffar.moneyfikasi.search.navigation.searchNavigation
 import dev.muffar.moneyfikasi.settings.navigation.settingsNavGraph
+import dev.muffar.moneyfikasi.settings.reminder.navigation.toBillRemindersScreen
 import dev.muffar.moneyfikasi.statistic.detail.navigation.toStatisticDetailScreen
 import dev.muffar.moneyfikasi.statistic.statisticNavGraph
 import dev.muffar.moneyfikasi.transaction.add_edit.navigation.toAddEditTransactionScreen
@@ -31,6 +33,8 @@ import java.util.UUID
 @Composable
 fun RootNavigation(
     navController: NavHostController,
+    billToOpen: UUID?,
+    onBillOpened: () -> Unit,
 ) {
     NavHost(
         navController = navController,
@@ -79,7 +83,9 @@ fun RootNavigation(
             navigateToWallets = { navController.toWalletsScreen() },
             navigateToCategories = { navController.toCategoriesScreen() },
             navigateToRecurring = { navController.toRecurringTransactionsScreen() },
-            navigateToBackupRestore = { navController.toBackupRestoreScreen() }
+            navigateToBillReminders = { navController.toBillRemindersScreen() },
+            navigateToBackupRestore = { navController.toBackupRestoreScreen() },
+            navigateBack = { navController.navigateUp() }
         )
 
         recurringNavGraph(
@@ -111,5 +117,13 @@ fun RootNavigation(
         backupRestoreNavGraph(
             navigateBack = { navController.navigateUp() }
         )
+    }
+
+    // After NavHost, because the controller can't navigate before it has the graph.
+    LaunchedEffect(billToOpen) {
+        if (billToOpen != null) {
+            navController.toAddEditRecurringTransactionScreen(billToOpen)
+            onBillOpened()
+        }
     }
 }

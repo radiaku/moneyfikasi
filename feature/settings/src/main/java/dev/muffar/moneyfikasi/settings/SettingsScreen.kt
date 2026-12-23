@@ -7,6 +7,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.EventRepeat
+import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -29,6 +30,7 @@ fun SettingsScreen(
     onWalletsClick: () -> Unit,
     onCategoriesClick: () -> Unit,
     onRecurringClick: () -> Unit,
+    onBillRemindersClick: () -> Unit,
     onBackupRestoreClick: () -> Unit,
 ) {
     Scaffold(
@@ -63,6 +65,13 @@ fun SettingsScreen(
                     description = stringResource(R.string.recurring_transactions_description),
                     icon = rememberVectorPainter(Icons.Rounded.EventRepeat),
                     onClick = onRecurringClick
+                )
+                ItemDivider()
+                SettingsItem(
+                    title = stringResource(R.string.bill_reminders),
+                    description = stringResource(R.string.bill_reminders_description),
+                    icon = rememberVectorPainter(Icons.Rounded.Notifications),
+                    onClick = onBillRemindersClick
                 )
             }
             SettingsGroup(title = stringResource(R.string.settings_appearance)) {
