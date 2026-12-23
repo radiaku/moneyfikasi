@@ -41,6 +41,12 @@ import dev.muffar.moneyfikasi.domain.transaction.SaveAllTransactions
 import dev.muffar.moneyfikasi.domain.transaction.SaveTransaction
 import dev.muffar.moneyfikasi.domain.transaction.SaveTransactionImage
 import dev.muffar.moneyfikasi.domain.transaction.TransactionUseCases
+import dev.muffar.moneyfikasi.domain.transfer.DeleteTransfer
+import dev.muffar.moneyfikasi.domain.transfer.GetTransferById
+import dev.muffar.moneyfikasi.domain.transfer.GetTransfers
+import dev.muffar.moneyfikasi.domain.transfer.SaveTransfer
+import dev.muffar.moneyfikasi.domain.transfer.TransferRepository
+import dev.muffar.moneyfikasi.domain.transfer.TransferUseCases
 import dev.muffar.moneyfikasi.domain.wallet.DeleteAllWallets
 import dev.muffar.moneyfikasi.domain.wallet.DeleteWallet
 import dev.muffar.moneyfikasi.domain.wallet.GetAllWallets
@@ -105,6 +111,16 @@ object UseCaseModule {
         setRecurringTransactionActive = SetRecurringTransactionActive(recurringTransactionRepository),
         getScheduledPayments = GetScheduledPayments(recurringTransactionRepository),
         addDueRecurringTransactions = AddDueRecurringTransactions(recurringTransactionRepository),
+    )
+
+    @Provides
+    fun provideTransferUseCases(
+        transferRepository: TransferRepository,
+    ) = TransferUseCases(
+        getTransfers = GetTransfers(transferRepository),
+        getTransferById = GetTransferById(transferRepository),
+        saveTransfer = SaveTransfer(transferRepository),
+        deleteTransfer = DeleteTransfer(transferRepository),
     )
 
     @Provides
