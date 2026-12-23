@@ -1,6 +1,6 @@
 package dev.muffar.moneyfikasi.search
 
-import dev.muffar.moneyfikasi.domain.model.Transaction
+import dev.muffar.moneyfikasi.domain.transaction.Transaction
 import dev.muffar.moneyfikasi.utils.format
 
 data class SearchState(

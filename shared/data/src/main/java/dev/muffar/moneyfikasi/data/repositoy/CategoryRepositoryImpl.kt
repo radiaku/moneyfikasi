@@ -5,8 +5,8 @@ import dev.muffar.moneyfikasi.data.mapper.mapToEntity
 import dev.muffar.moneyfikasi.data.mapper.mapToModel
 import dev.muffar.moneyfikasi.data.mapper.toEntity
 import dev.muffar.moneyfikasi.data.mapper.toModel
-import dev.muffar.moneyfikasi.domain.model.Category
-import dev.muffar.moneyfikasi.domain.repository.CategoryRepository
+import dev.muffar.moneyfikasi.domain.category.Category
+import dev.muffar.moneyfikasi.domain.category.CategoryRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.util.UUID

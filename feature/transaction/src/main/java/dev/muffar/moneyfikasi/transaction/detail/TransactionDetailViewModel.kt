@@ -6,9 +6,9 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import dev.muffar.moneyfikasi.domain.model.Transaction
-import dev.muffar.moneyfikasi.domain.model.TransactionType
-import dev.muffar.moneyfikasi.domain.usecase.transaction.TransactionUseCases
+import dev.muffar.moneyfikasi.domain.transaction.Transaction
+import dev.muffar.moneyfikasi.domain.transaction.TransactionType
+import dev.muffar.moneyfikasi.domain.transaction.TransactionUseCases
 import dev.muffar.moneyfikasi.navigation.Screen
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow

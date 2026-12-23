@@ -1,7 +1,7 @@
 package dev.muffar.moneyfikasi.data.repositoy
 
 import dev.muffar.moneyfikasi.data.preferences.PreferencesManager
-import dev.muffar.moneyfikasi.domain.repository.PreferencesRepository
+import dev.muffar.moneyfikasi.domain.preferences.PreferencesRepository
 import kotlinx.coroutines.flow.Flow
 
 class PreferencesRepositoryImpl(

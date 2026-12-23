@@ -4,9 +4,9 @@ import dev.muffar.moneyfikasi.data.db.dao.TransactionDao
 import dev.muffar.moneyfikasi.data.mapper.mapToModel
 import dev.muffar.moneyfikasi.data.mapper.toEntity
 import dev.muffar.moneyfikasi.data.mapper.toModel
-import dev.muffar.moneyfikasi.domain.model.Transaction
-import dev.muffar.moneyfikasi.domain.model.Wallet
-import dev.muffar.moneyfikasi.domain.repository.TransactionRepository
+import dev.muffar.moneyfikasi.domain.transaction.Transaction
+import dev.muffar.moneyfikasi.domain.wallet.Wallet
+import dev.muffar.moneyfikasi.domain.transaction.TransactionRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.util.UUID

@@ -1,6 +1,6 @@
 package dev.muffar.moneyfikasi.transaction.detail
 
-import dev.muffar.moneyfikasi.domain.model.Transaction
+import dev.muffar.moneyfikasi.domain.transaction.Transaction
 
 data class TransactionDetailState(
     val transaction: Transaction? = null,

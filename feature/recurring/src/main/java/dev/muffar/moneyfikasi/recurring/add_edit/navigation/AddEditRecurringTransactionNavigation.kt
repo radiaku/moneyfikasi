@@ -6,7 +6,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
-import dev.muffar.moneyfikasi.domain.model.CategoryType
+import dev.muffar.moneyfikasi.domain.category.CategoryType
 import dev.muffar.moneyfikasi.navigation.Screen
 import dev.muffar.moneyfikasi.recurring.add_edit.AddEditRecurringTransactionEvent
 import dev.muffar.moneyfikasi.recurring.add_edit.AddEditRecurringTransactionScreen

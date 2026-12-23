@@ -21,8 +21,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.muffar.moneyfikasi.common_ui.component.IconByName
 import dev.muffar.moneyfikasi.common_ui.theme.color.MainColor
-import dev.muffar.moneyfikasi.domain.model.Category
-import dev.muffar.moneyfikasi.domain.model.CategoryType
+import dev.muffar.moneyfikasi.domain.category.Category
+import dev.muffar.moneyfikasi.domain.category.CategoryType
 import dev.muffar.moneyfikasi.resource.R
 import dev.muffar.moneyfikasi.utils.format
 import dev.muffar.moneyfikasi.utils.formatThousand

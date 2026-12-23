@@ -18,12 +18,12 @@ import dev.muffar.moneyfikasi.data.repositoy.PreferencesRepositoryImpl
 import dev.muffar.moneyfikasi.data.repositoy.RecurringTransactionRepositoryImpl
 import dev.muffar.moneyfikasi.data.repositoy.TransactionRepositoryImpl
 import dev.muffar.moneyfikasi.data.repositoy.WalletRepositoryImpl
-import dev.muffar.moneyfikasi.domain.repository.BackupRestoreRepository
-import dev.muffar.moneyfikasi.domain.repository.CategoryRepository
-import dev.muffar.moneyfikasi.domain.repository.PreferencesRepository
-import dev.muffar.moneyfikasi.domain.repository.RecurringTransactionRepository
-import dev.muffar.moneyfikasi.domain.repository.TransactionRepository
-import dev.muffar.moneyfikasi.domain.repository.WalletRepository
+import dev.muffar.moneyfikasi.domain.backup.BackupRestoreRepository
+import dev.muffar.moneyfikasi.domain.category.CategoryRepository
+import dev.muffar.moneyfikasi.domain.preferences.PreferencesRepository
+import dev.muffar.moneyfikasi.domain.recurring.RecurringTransactionRepository
+import dev.muffar.moneyfikasi.domain.transaction.TransactionRepository
+import dev.muffar.moneyfikasi.domain.wallet.WalletRepository
 import javax.inject.Singleton
 
 @Module

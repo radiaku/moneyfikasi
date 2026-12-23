@@ -7,8 +7,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import dev.muffar.moneyfikasi.domain.model.Category
-import dev.muffar.moneyfikasi.domain.model.Wallet
+import dev.muffar.moneyfikasi.domain.category.Category
+import dev.muffar.moneyfikasi.domain.wallet.Wallet
 import org.threeten.bp.LocalDateTime
 
 @Composable

@@ -29,7 +29,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import dev.muffar.moneyfikasi.domain.model.Category
+import dev.muffar.moneyfikasi.domain.category.Category
 import dev.muffar.moneyfikasi.resource.R
 
 @Composable

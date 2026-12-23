@@ -1,7 +1,7 @@
 package dev.muffar.moneyfikasi.navigation
 
-import dev.muffar.moneyfikasi.domain.model.CategoryType
-import dev.muffar.moneyfikasi.domain.model.TransactionType
+import dev.muffar.moneyfikasi.domain.category.CategoryType
+import dev.muffar.moneyfikasi.domain.transaction.TransactionType
 import java.util.UUID
 
 sealed class Screen(val route: String) {

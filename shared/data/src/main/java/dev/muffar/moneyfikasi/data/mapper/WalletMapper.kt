@@ -1,7 +1,7 @@
 package dev.muffar.moneyfikasi.data.mapper
 
 import dev.muffar.moneyfikasi.data.db.entity.WalletEntity
-import dev.muffar.moneyfikasi.domain.model.Wallet
+import dev.muffar.moneyfikasi.domain.wallet.Wallet
 
 fun WalletEntity.toModel(): Wallet {
     return Wallet(

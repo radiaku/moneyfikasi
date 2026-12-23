@@ -1,6 +1,6 @@
 package dev.muffar.moneyfikasi.utils
 
-import dev.muffar.moneyfikasi.domain.model.CategoryType
+import dev.muffar.moneyfikasi.domain.category.CategoryType
 
 enum class CategoryIcon(val iconName: String, val categoryType: CategoryType) {
     APARTMENT("Apartment", CategoryType.EXPENSE),

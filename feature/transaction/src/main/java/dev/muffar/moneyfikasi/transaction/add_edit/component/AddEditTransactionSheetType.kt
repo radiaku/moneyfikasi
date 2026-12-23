@@ -4,8 +4,8 @@ import androidx.compose.runtime.Composable
 import dev.muffar.moneyfikasi.common_ui.component.CategoryPicker
 import dev.muffar.moneyfikasi.common_ui.component.DatePickerSheet
 import dev.muffar.moneyfikasi.common_ui.component.WalletPicker
-import dev.muffar.moneyfikasi.domain.model.Category
-import dev.muffar.moneyfikasi.domain.model.Wallet
+import dev.muffar.moneyfikasi.domain.category.Category
+import dev.muffar.moneyfikasi.domain.wallet.Wallet
 
 @Composable
 fun AddEditTransactionBottomSheet(

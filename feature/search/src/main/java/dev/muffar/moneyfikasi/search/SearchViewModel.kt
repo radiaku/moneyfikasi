@@ -3,7 +3,7 @@ package dev.muffar.moneyfikasi.search
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import dev.muffar.moneyfikasi.domain.usecase.transaction.TransactionUseCases
+import dev.muffar.moneyfikasi.domain.transaction.TransactionUseCases
 import dev.muffar.moneyfikasi.utils.format
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow

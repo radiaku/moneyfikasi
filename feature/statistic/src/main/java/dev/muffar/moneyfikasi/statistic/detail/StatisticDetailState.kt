@@ -1,7 +1,7 @@
 package dev.muffar.moneyfikasi.statistic.detail
 
-import dev.muffar.moneyfikasi.domain.model.Transaction
-import dev.muffar.moneyfikasi.domain.model.TransactionType
+import dev.muffar.moneyfikasi.domain.transaction.Transaction
+import dev.muffar.moneyfikasi.domain.transaction.TransactionType
 
 data class StatisticDetailState(
     val transactions : List<Transaction> = emptyList(),

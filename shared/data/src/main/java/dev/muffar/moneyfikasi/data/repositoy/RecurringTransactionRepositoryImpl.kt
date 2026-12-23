@@ -4,9 +4,9 @@ import dev.muffar.moneyfikasi.data.db.dao.RecurringTransactionDao
 import dev.muffar.moneyfikasi.data.mapper.mapToModel
 import dev.muffar.moneyfikasi.data.mapper.toEntity
 import dev.muffar.moneyfikasi.data.mapper.toModel
-import dev.muffar.moneyfikasi.domain.model.RecurringTransaction
-import dev.muffar.moneyfikasi.domain.model.Transaction
-import dev.muffar.moneyfikasi.domain.repository.RecurringTransactionRepository
+import dev.muffar.moneyfikasi.domain.recurring.RecurringTransaction
+import dev.muffar.moneyfikasi.domain.transaction.Transaction
+import dev.muffar.moneyfikasi.domain.recurring.RecurringTransactionRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import org.threeten.bp.LocalDate

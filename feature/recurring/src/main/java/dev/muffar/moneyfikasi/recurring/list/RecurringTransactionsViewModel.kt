@@ -3,8 +3,8 @@ package dev.muffar.moneyfikasi.recurring.list
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import dev.muffar.moneyfikasi.domain.model.RecurringTransaction
-import dev.muffar.moneyfikasi.domain.usecase.recurring.RecurringTransactionUseCases
+import dev.muffar.moneyfikasi.domain.recurring.RecurringTransaction
+import dev.muffar.moneyfikasi.domain.recurring.RecurringTransactionUseCases
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest

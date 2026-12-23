@@ -8,7 +8,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import dev.muffar.moneyfikasi.category.list.CategoriesScreen
 import dev.muffar.moneyfikasi.category.list.CategoriesViewModel
-import dev.muffar.moneyfikasi.domain.model.CategoryType
+import dev.muffar.moneyfikasi.domain.category.CategoryType
 import dev.muffar.moneyfikasi.navigation.Screen
 import java.util.UUID
 

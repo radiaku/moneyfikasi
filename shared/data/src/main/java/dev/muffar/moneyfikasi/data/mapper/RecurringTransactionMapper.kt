@@ -2,7 +2,7 @@ package dev.muffar.moneyfikasi.data.mapper
 
 import dev.muffar.moneyfikasi.data.db.entity.RecurringTransactionEntity
 import dev.muffar.moneyfikasi.data.db.entity.RecurringTransactionWithWalletAndCategory
-import dev.muffar.moneyfikasi.domain.model.RecurringTransaction
+import dev.muffar.moneyfikasi.domain.recurring.RecurringTransaction
 
 fun RecurringTransactionWithWalletAndCategory.toModel(): RecurringTransaction {
     return RecurringTransaction(

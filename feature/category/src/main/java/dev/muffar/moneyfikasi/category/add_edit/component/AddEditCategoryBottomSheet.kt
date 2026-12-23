@@ -3,7 +3,7 @@ package dev.muffar.moneyfikasi.category.add_edit.component
 import androidx.compose.runtime.Composable
 import dev.muffar.moneyfikasi.common_ui.component.ColorPicker
 import dev.muffar.moneyfikasi.common_ui.component.IconPicker
-import dev.muffar.moneyfikasi.domain.model.CategoryType
+import dev.muffar.moneyfikasi.domain.category.CategoryType
 import dev.muffar.moneyfikasi.utils.CategoryIcon
 
 @Composable

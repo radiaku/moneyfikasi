@@ -2,7 +2,7 @@ package dev.muffar.moneyfikasi.data.mapper
 
 import dev.muffar.moneyfikasi.data.db.entity.TransactionEntity
 import dev.muffar.moneyfikasi.data.db.entity.TransactionWithWalletAndCategory
-import dev.muffar.moneyfikasi.domain.model.Transaction
+import dev.muffar.moneyfikasi.domain.transaction.Transaction
 
 fun TransactionWithWalletAndCategory.toModel(): Transaction {
     return Transaction(

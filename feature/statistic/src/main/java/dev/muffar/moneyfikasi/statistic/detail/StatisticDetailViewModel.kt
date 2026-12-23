@@ -3,10 +3,10 @@ package dev.muffar.moneyfikasi.statistic.detail
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import dev.muffar.moneyfikasi.domain.model.TransactionType
-import dev.muffar.moneyfikasi.domain.usecase.category.CategoryUseCases
-import dev.muffar.moneyfikasi.domain.usecase.transaction.TransactionUseCases
-import dev.muffar.moneyfikasi.domain.usecase.wallet.WalletUseCases
+import dev.muffar.moneyfikasi.domain.transaction.TransactionType
+import dev.muffar.moneyfikasi.domain.category.CategoryUseCases
+import dev.muffar.moneyfikasi.domain.transaction.TransactionUseCases
+import dev.muffar.moneyfikasi.domain.wallet.WalletUseCases
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest

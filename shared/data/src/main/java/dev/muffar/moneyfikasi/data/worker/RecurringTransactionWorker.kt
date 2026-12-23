@@ -7,7 +7,7 @@ import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
-import dev.muffar.moneyfikasi.domain.usecase.recurring.RecurringTransactionUseCases
+import dev.muffar.moneyfikasi.domain.recurring.RecurringTransactionUseCases
 import org.threeten.bp.LocalDate
 import kotlin.coroutines.cancellation.CancellationException
 

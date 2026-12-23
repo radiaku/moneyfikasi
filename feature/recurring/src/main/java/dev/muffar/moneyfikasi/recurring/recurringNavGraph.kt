@@ -1,7 +1,7 @@
 package dev.muffar.moneyfikasi.recurring
 
 import androidx.navigation.NavGraphBuilder
-import dev.muffar.moneyfikasi.domain.model.CategoryType
+import dev.muffar.moneyfikasi.domain.category.CategoryType
 import dev.muffar.moneyfikasi.recurring.add_edit.navigation.addEditRecurringTransactionNavigation
 import dev.muffar.moneyfikasi.recurring.list.navigation.recurringTransactionsNavigation
 import java.util.UUID

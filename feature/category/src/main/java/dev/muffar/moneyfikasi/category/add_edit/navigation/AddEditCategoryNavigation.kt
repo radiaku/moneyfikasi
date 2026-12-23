@@ -10,7 +10,7 @@ import androidx.navigation.compose.composable
 import dev.muffar.moneyfikasi.category.add_edit.AddEditCategoryEvent
 import dev.muffar.moneyfikasi.category.add_edit.AddEditCategoryScreen
 import dev.muffar.moneyfikasi.category.add_edit.AddEditCategoryViewModel
-import dev.muffar.moneyfikasi.domain.model.CategoryType
+import dev.muffar.moneyfikasi.domain.category.CategoryType
 import dev.muffar.moneyfikasi.navigation.Screen
 import java.util.UUID
 

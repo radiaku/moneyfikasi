@@ -11,7 +11,7 @@ import dev.muffar.moneyfikasi.category.list.component.CategoriesContent
 import dev.muffar.moneyfikasi.common_ui.component.CommonAddButton
 import dev.muffar.moneyfikasi.common_ui.component.CommonTabs
 import dev.muffar.moneyfikasi.common_ui.component.CommonTopAppBar
-import dev.muffar.moneyfikasi.domain.model.CategoryType
+import dev.muffar.moneyfikasi.domain.category.CategoryType
 import dev.muffar.moneyfikasi.resource.R
 import java.util.UUID
 

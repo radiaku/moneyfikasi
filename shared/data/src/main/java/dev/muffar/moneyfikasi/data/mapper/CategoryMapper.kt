@@ -1,7 +1,7 @@
 package dev.muffar.moneyfikasi.data.mapper
 
 import dev.muffar.moneyfikasi.data.db.entity.CategoryEntity
-import dev.muffar.moneyfikasi.domain.model.Category
+import dev.muffar.moneyfikasi.domain.category.Category
 
 fun CategoryEntity.toModel(): Category {
     return Category(

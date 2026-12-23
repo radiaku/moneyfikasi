@@ -1,8 +1,8 @@
 package dev.muffar.moneyfikasi.transaction.add_edit
 
-import dev.muffar.moneyfikasi.domain.model.Category
-import dev.muffar.moneyfikasi.domain.model.TransactionType
-import dev.muffar.moneyfikasi.domain.model.Wallet
+import dev.muffar.moneyfikasi.domain.category.Category
+import dev.muffar.moneyfikasi.domain.transaction.TransactionType
+import dev.muffar.moneyfikasi.domain.wallet.Wallet
 import dev.muffar.moneyfikasi.transaction.add_edit.component.AddEditTransactionSheetType
 
 sealed class AddEditTransactionEvent {

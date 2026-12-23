@@ -1,9 +1,9 @@
 package dev.muffar.moneyfikasi.data.db
 
 import androidx.room.TypeConverter
-import dev.muffar.moneyfikasi.domain.model.CategoryType
-import dev.muffar.moneyfikasi.domain.model.LoanType
-import dev.muffar.moneyfikasi.domain.model.TransactionType
+import dev.muffar.moneyfikasi.domain.category.CategoryType
+import dev.muffar.moneyfikasi.domain.loan.LoanType
+import dev.muffar.moneyfikasi.domain.transaction.TransactionType
 import org.threeten.bp.Instant
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalDateTime
