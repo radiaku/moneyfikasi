@@ -50,7 +50,7 @@ fun TransactionOverviewSection(
                 Text(
                     text = formattedIncome,
                     style = MaterialTheme.typography.titleMedium,
-                    color = MainColor.Green.primary
+                    color = MainColor.Green.dark
                 )
                 ScheduledPart(scheduledIncome)
             }
@@ -70,7 +70,7 @@ fun TransactionOverviewSection(
                 Text(
                     text = formattedExpense,
                     style = MaterialTheme.typography.titleMedium,
-                    color = MainColor.Red.primary
+                    color = MainColor.Red.dark
                 )
                 ScheduledPart(scheduledExpense)
             }

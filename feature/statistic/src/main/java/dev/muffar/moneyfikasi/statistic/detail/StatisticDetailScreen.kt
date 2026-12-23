@@ -52,7 +52,7 @@ fun StatisticDetailScreen(
                 val total = state.transactions.sumOf { i -> i.amount }
                 val prefix = if (state.type == TransactionType.INCOME) "+" else "-"
                 val color =
-                    if (state.type == TransactionType.INCOME) MainColor.Green.primary else MainColor.Red.primary
+                    if (state.type == TransactionType.INCOME) MainColor.Green.dark else MainColor.Red.dark
 
                 Row(
                     modifier = Modifier

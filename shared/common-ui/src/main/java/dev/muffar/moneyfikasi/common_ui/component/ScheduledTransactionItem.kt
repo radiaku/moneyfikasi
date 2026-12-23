@@ -1,15 +1,9 @@
 package dev.muffar.moneyfikasi.common_ui.component
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.EventRepeat
 import androidx.compose.material3.Icon
@@ -18,19 +12,24 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import dev.muffar.moneyfikasi.common_ui.theme.color.MainColor
+import dev.muffar.moneyfikasi.domain.category.Category
 import dev.muffar.moneyfikasi.domain.recurring.ScheduledPayment
-import dev.muffar.moneyfikasi.domain.transaction.TransactionType
 import dev.muffar.moneyfikasi.resource.R
-import dev.muffar.moneyfikasi.utils.formatThousand
 import java.util.UUID
 
-/** A recurring payment that has not happened yet, shown greyed out. Clicking opens the recurring item. */
+/**
+ * A recurring payment that has not happened yet: a dashed icon, a grey amount and "Scheduled" in
+ * place of the time. Clicking opens the recurring item.
+ */
 @Composable
 fun ScheduledTransactionItem(
     modifier: Modifier = Modifier,
@@ -38,67 +37,68 @@ fun ScheduledTransactionItem(
     onClick: (UUID) -> Unit,
 ) {
     val recurring = payment.recurring
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .alpha(0.5f)
-            .clickable { onClick(recurring.id) }
-            .padding(horizontal = 16.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
+    TransactionRow(
+        modifier = modifier,
+        category = recurring.category,
+        wallet = recurring.wallet,
+        note = payment.label,
+        type = recurring.type,
+        amount = recurring.amount,
+        amountColor = transactionRowDetailColor,
+        onClick = { onClick(recurring.id) },
+        icon = { ScheduledTransactionItemIcon(recurring.category) },
+        timing = { ScheduledLabel() }
+    )
+}
+
+@Composable
+private fun ScheduledTransactionItemIcon(category: Category) {
+    val color = Color(category.color)
+    Box(
+        modifier = Modifier
+            .size(42.dp)
+            .drawBehind {
+                val stroke = 1.5.dp.toPx()
+                drawRoundRect(
+                    color = color,
+                    topLeft = Offset(stroke / 2, stroke / 2),
+                    size = Size(size.width - stroke, size.height - stroke),
+                    cornerRadius = CornerRadius(12.dp.toPx()),
+                    style = Stroke(
+                        width = stroke,
+                        pathEffect = PathEffect.dashPathEffect(
+                            floatArrayOf(4.dp.toPx(), 3.dp.toPx())
+                        )
+                    )
+                )
+            },
+        contentAlignment = Alignment.Center
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier
-                .weight(1f)
-                .padding(end = 16.dp)
-        ) {
-            TransactionItemIcon(recurring.category)
-            Spacer(modifier = Modifier.width(8.dp))
-            Column {
-                Text(
-                    text = recurring.category.name,
-                    style = MaterialTheme.typography.titleMedium.copy(fontSize = 14.sp),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Spacer(modifier = Modifier.height(2.dp))
-                TransactionItemWallet(recurring.wallet)
-                Spacer(modifier = Modifier.height(2.dp))
-                Text(
-                    text = payment.label,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.outline,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-        }
-        Column(horizontalAlignment = Alignment.End) {
-            val expense = recurring.type == TransactionType.EXPENSE
-            val amount = recurring.amount.toLong().formatThousand()
-            Text(
-                text = if (expense) "-$amount" else "+$amount",
-                style = MaterialTheme.typography.bodyLarge,
-                color = if (expense) MainColor.Red.primary else MainColor.Green.primary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            Spacer(modifier = Modifier.height(2.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    imageVector = Icons.Default.EventRepeat,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.outline,
-                    modifier = Modifier.size(14.dp)
-                )
-                Spacer(modifier = Modifier.width(2.dp))
-                Text(
-                    text = stringResource(R.string.scheduled),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.outline
-                )
-            }
-        }
+        IconByName(
+            name = category.icon,
+            tint = color,
+            modifier = Modifier.size(24.dp)
+        )
+    }
+}
+
+@Composable
+private fun ScheduledLabel() {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+        Icon(
+            imageVector = Icons.Default.EventRepeat,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(14.dp)
+        )
+        Text(
+            text = stringResource(R.string.scheduled),
+            style = transactionRowDetailStyle,
+            color = MaterialTheme.colorScheme.primary,
+            maxLines = 1
+        )
     }
 }
