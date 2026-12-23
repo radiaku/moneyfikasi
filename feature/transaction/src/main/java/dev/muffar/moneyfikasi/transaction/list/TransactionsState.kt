@@ -15,7 +15,6 @@ data class TransactionsState(
     val scheduledPayments: List<ScheduledPayment> = emptyList(),
     val itemsByDate: Map<String, List<TransactionListItem>> = emptyMap(),
     val isLoading: Boolean = false,
-    val isExpandedFab: Boolean = false,
     val filter: TransactionDateFilter = TransactionDateFilter.MONTHLY,
     val categories: List<Category> = emptyList(),
     val wallets: List<Wallet> = emptyList(),

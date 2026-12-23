@@ -6,7 +6,12 @@ import dev.muffar.moneyfikasi.domain.wallet.Wallet
 import dev.muffar.moneyfikasi.transaction.add_edit.component.AddEditTransactionSheetType
 
 sealed class AddEditTransactionEvent {
-    data class OnInitType(val type: TransactionType) : AddEditTransactionEvent()
+    data class OnTypeChange(val type: TransactionType) : AddEditTransactionEvent()
+    data class OnRecurringChange(val isRecurring: Boolean) : AddEditTransactionEvent()
+    data class OnNameChange(val name: String) : AddEditTransactionEvent()
+    data class OnHasEndChange(val hasEnd: Boolean) : AddEditTransactionEvent()
+    data class OnTotalPaymentsChange(val totalPayments: String) : AddEditTransactionEvent()
+    data class OnFirstPaymentDateSelect(val millis: Long) : AddEditTransactionEvent()
     data class OnAmountChange(val amount: String) : AddEditTransactionEvent()
     data class OnCategorySelect(val category: Category) : AddEditTransactionEvent()
     data class OnWalletSelect(val wallet: Wallet) : AddEditTransactionEvent()

@@ -1,23 +1,23 @@
 package dev.muffar.moneyfikasi.transaction.list
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import dev.muffar.moneyfikasi.common_ui.component.EmptyDataList
-import dev.muffar.moneyfikasi.common_ui.component.ExpandableFloatingActionButton
 import dev.muffar.moneyfikasi.domain.category.Category
 import dev.muffar.moneyfikasi.domain.transaction.TransactionType
 import dev.muffar.moneyfikasi.domain.wallet.Wallet
@@ -39,7 +39,6 @@ fun TransactionsScreen(
     state: TransactionsState,
     onTransactionItemClick: (UUID) -> Unit,
     onScheduledItemClick: (UUID) -> Unit,
-    onExpandFabButton: (Boolean) -> Unit,
     onNavigateToAddScreen: (TransactionType) -> Unit,
     onFilterChanged: (TransactionDateFilter) -> Unit,
     onLocalDateTimeChange: (LocalDateTime) -> Unit,
@@ -60,13 +59,6 @@ fun TransactionsScreen(
     }
 
     Scaffold(
-        modifier = Modifier.pointerInput(Unit) {
-            detectTapGestures(
-                onTap = {
-                    onExpandFabButton(false)
-                }
-            )
-        },
         topBar = {
             TransactionsTopBar(
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
@@ -79,14 +71,13 @@ fun TransactionsScreen(
         },
         contentWindowInsets = WindowInsets(0.dp),
         floatingActionButton = {
-            ExpandableFloatingActionButton(
-                isExpanded = state.isExpandedFab,
-                onClick = { onExpandFabButton(!state.isExpandedFab) },
-                onTransactionClick = {
-                    onNavigateToAddScreen(it)
-                    onExpandFabButton(false)
-                }
-            )
+            FloatingActionButton(onClick = { onNavigateToAddScreen(TransactionType.EXPENSE) }) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_create),
+                    contentDescription = stringResource(R.string.create_transaction),
+                    modifier = Modifier.size(30.dp)
+                )
+            }
         }
     ) {
         Column(

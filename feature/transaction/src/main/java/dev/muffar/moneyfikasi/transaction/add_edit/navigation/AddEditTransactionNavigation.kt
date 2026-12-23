@@ -1,6 +1,5 @@
 package dev.muffar.moneyfikasi.transaction.add_edit.navigation
 
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -27,18 +26,16 @@ fun NavGraphBuilder.addEditTransactionNavigation(
         val event = viewModel::onEvent
         val eventFlow = viewModel.eventFlow
 
-        val type = it.arguments?.getString(Screen.AddEditTransaction.TYPE)?.let { value ->
-            TransactionType.fromString(value)
-        }
-
-        LaunchedEffect(Unit) {
-            event(AddEditTransactionEvent.OnInitType(type ?: TransactionType.EXPENSE))
-        }
-
         AddEditTransactionScreen(
             modifier = Modifier,
             state = state,
             eventFlow = eventFlow,
+            onTypeChange = { type -> event(AddEditTransactionEvent.OnTypeChange(type)) },
+            onRecurringChange = { event(AddEditTransactionEvent.OnRecurringChange(it)) },
+            onNameChange = { event(AddEditTransactionEvent.OnNameChange(it)) },
+            onHasEndChange = { event(AddEditTransactionEvent.OnHasEndChange(it)) },
+            onTotalPaymentsChange = { event(AddEditTransactionEvent.OnTotalPaymentsChange(it)) },
+            onFirstPaymentDateSelect = { event(AddEditTransactionEvent.OnFirstPaymentDateSelect(it)) },
             onAmountChange = { amount ->
                 event(AddEditTransactionEvent.OnAmountChange(amount))
             },
@@ -68,6 +65,10 @@ fun NavGraphBuilder.addEditTransactionNavigation(
     }
 }
 
-fun NavController.toAddEditTransactionScreen(type: TransactionType, id: UUID? = null) {
-    navigate(Screen.AddEditTransaction.routeWithArg(type, id))
+fun NavController.toAddEditTransactionScreen(
+    type: TransactionType,
+    id: UUID? = null,
+    repeat: Boolean = false,
+) {
+    navigate(Screen.AddEditTransaction.routeWithArg(type, id, repeat))
 }

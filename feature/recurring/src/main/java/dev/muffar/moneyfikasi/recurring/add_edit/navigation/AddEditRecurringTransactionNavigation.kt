@@ -49,6 +49,6 @@ fun NavGraphBuilder.addEditRecurringTransactionNavigation(
     }
 }
 
-fun NavController.toAddEditRecurringTransactionScreen(id: UUID? = null) {
+fun NavController.toAddEditRecurringTransactionScreen(id: UUID) {
     navigate(Screen.AddEditRecurringTransaction.routeWithArg(id))
 }

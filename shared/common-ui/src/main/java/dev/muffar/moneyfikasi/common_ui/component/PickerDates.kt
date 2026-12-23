@@ -1,4 +1,4 @@
-package dev.muffar.moneyfikasi.recurring.add_edit
+package dev.muffar.moneyfikasi.common_ui.component
 
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.SelectableDates

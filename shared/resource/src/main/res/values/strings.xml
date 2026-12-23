@@ -114,6 +114,8 @@
     <string name="recurring_progress">%1$d of %2$d paid · %3$s left</string>
     <string name="recurring_name_placeholder">e.g. Salary, Motorbike loan</string>
     <string name="recurring_next_payment_date">Next payment date</string>
+    <string name="recurring_first_payment_date">First payment date</string>
+    <string name="recurring_repeat_every_month">Repeat every month</string>
     <string name="recurring_repeats_helper">Repeats every month on day %1$d. In shorter months it falls on the last day.</string>
     <string name="recurring_stops_after_payments">Stops after a number of payments</string>
     <string name="recurring_number_of_payments">Number of payments</string>

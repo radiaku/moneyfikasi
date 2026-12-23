@@ -44,12 +44,13 @@ sealed class Screen(val route: String) {
 
     data object Transactions : Screen("transactions")
     data object AddEditTransaction :
-        Screen("add_edit_transaction/{type}?transaction_id={transaction_id}") {
+        Screen("add_edit_transaction/{type}?transaction_id={transaction_id}&repeat={repeat}") {
         const val TYPE = "type"
         const val TRANSACTION_ID = "transaction_id"
-        fun routeWithArg(type: TransactionType, id: UUID? = null): String {
+        const val REPEAT = "repeat"
+        fun routeWithArg(type: TransactionType, id: UUID? = null, repeat: Boolean = false): String {
             val transactionId = id?.toString() ?: ""
-            return "add_edit_transaction/$type?$TRANSACTION_ID=$transactionId"
+            return "add_edit_transaction/$type?$TRANSACTION_ID=$transactionId&$REPEAT=$repeat"
         }
     }
 

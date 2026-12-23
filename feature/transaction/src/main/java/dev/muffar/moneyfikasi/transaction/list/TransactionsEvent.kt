@@ -6,7 +6,6 @@ import dev.muffar.moneyfikasi.domain.transaction.TransactionDateFilter
 import org.threeten.bp.LocalDateTime
 
 sealed class TransactionsEvent {
-    data class OnExpandFabButton(val isExpanded: Boolean) : TransactionsEvent()
     data class OnFilterChanged(val filter: TransactionDateFilter) : TransactionsEvent()
     data class OnDateRangeChanged(val start: Long, val end: Long) : TransactionsEvent()
     data class OnShowFilterSheet(val show: Boolean) : TransactionsEvent()
