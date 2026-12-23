@@ -8,6 +8,9 @@ import androidx.room.TypeConverters
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import dev.muffar.moneyfikasi.data.category.CategoryDao
+import dev.muffar.moneyfikasi.data.debt.DebtDao
+import dev.muffar.moneyfikasi.data.debt.DebtEntity
+import dev.muffar.moneyfikasi.data.debt.DebtPaymentEntity
 import dev.muffar.moneyfikasi.data.loan.LoanDao
 import dev.muffar.moneyfikasi.data.recurring.RecurringTransactionDao
 import dev.muffar.moneyfikasi.data.transaction.TransactionDao
@@ -21,14 +24,16 @@ import dev.muffar.moneyfikasi.data.transaction.TransactionEntity
 import dev.muffar.moneyfikasi.data.wallet.WalletEntity
 
 @Database(
-    version = 4,
+    version = 5,
     entities = [
         CategoryEntity::class,
         TransactionEntity::class,
         WalletEntity::class,
         LoanEntity::class,
         RecurringTransactionEntity::class,
-        TransferEntity::class
+        TransferEntity::class,
+        DebtEntity::class,
+        DebtPaymentEntity::class
     ],
     exportSchema = true
 )
@@ -41,6 +46,7 @@ abstract class MoneyfikasiDatabase : RoomDatabase() {
     abstract fun loanDao(): LoanDao
     abstract fun recurringTransactionDao(): RecurringTransactionDao
     abstract fun transferDao(): TransferDao
+    abstract fun debtDao(): DebtDao
 
     companion object {
         const val DATABASE_NAME = "moneyfikasi"
@@ -56,7 +62,7 @@ abstract class MoneyfikasiDatabase : RoomDatabase() {
                     DATABASE_NAME
                 )
                 .createFromAsset("moneyfikasi.db")
-                .addMigrations(MIGRATION_2_3, MIGRATION_3_4)
+                .addMigrations(MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
                 .fallbackToDestructiveMigrationFrom(1)
                 .build()
         }
@@ -117,6 +123,40 @@ val MIGRATION_3_4 = object : Migration(3, 4) {
         db.execSQL(
             "CREATE INDEX IF NOT EXISTS `index_transfers_fee_transaction_id` " +
                     "ON `transfers` (`fee_transaction_id`)"
+        )
+    }
+}
+
+/** Adds the debts and debt_payments tables. The SQL has to match schemas/.../5.json. */
+val MIGRATION_4_5 = object : Migration(4, 5) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `debts` (" +
+                    "`id` TEXT NOT NULL, `direction` TEXT NOT NULL, `person` TEXT NOT NULL, " +
+                    "`amount` REAL NOT NULL, `date` INTEGER NOT NULL, `due_date` INTEGER, " +
+                    "`wallet_id` TEXT, `note` TEXT, PRIMARY KEY(`id`), " +
+                    "FOREIGN KEY(`wallet_id`) REFERENCES `wallets`(`id`) " +
+                    "ON UPDATE NO ACTION ON DELETE SET NULL )"
+        )
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_debts_wallet_id` ON `debts` (`wallet_id`)"
+        )
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `debt_payments` (" +
+                    "`id` TEXT NOT NULL, `debt_id` TEXT NOT NULL, `amount` REAL NOT NULL, " +
+                    "`date` INTEGER NOT NULL, `wallet_id` TEXT, `note` TEXT, PRIMARY KEY(`id`), " +
+                    "FOREIGN KEY(`debt_id`) REFERENCES `debts`(`id`) " +
+                    "ON UPDATE NO ACTION ON DELETE CASCADE , " +
+                    "FOREIGN KEY(`wallet_id`) REFERENCES `wallets`(`id`) " +
+                    "ON UPDATE NO ACTION ON DELETE SET NULL )"
+        )
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_debt_payments_debt_id` " +
+                    "ON `debt_payments` (`debt_id`)"
+        )
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_debt_payments_wallet_id` " +
+                    "ON `debt_payments` (`wallet_id`)"
         )
     }
 }

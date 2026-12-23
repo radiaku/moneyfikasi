@@ -11,6 +11,7 @@ import dagger.hilt.components.SingletonComponent
 import dev.muffar.moneyfikasi.data.appearance.AppearanceRepositoryImpl
 import dev.muffar.moneyfikasi.data.db.MoneyfikasiDatabase
 import dev.muffar.moneyfikasi.data.category.CategoryDao
+import dev.muffar.moneyfikasi.data.debt.DebtDao
 import dev.muffar.moneyfikasi.data.recurring.RecurringTransactionDao
 import dev.muffar.moneyfikasi.data.transaction.TransactionDao
 import dev.muffar.moneyfikasi.data.transfer.TransferDao
@@ -19,6 +20,7 @@ import dev.muffar.moneyfikasi.data.wallet.WalletDao
 import dev.muffar.moneyfikasi.data.preferences.PreferencesManager
 import dev.muffar.moneyfikasi.data.backup.BackupRestoreRepositoryImpl
 import dev.muffar.moneyfikasi.data.category.CategoryRepositoryImpl
+import dev.muffar.moneyfikasi.data.debt.DebtRepositoryImpl
 import dev.muffar.moneyfikasi.data.preferences.PreferencesRepositoryImpl
 import dev.muffar.moneyfikasi.data.recurring.RecurringTransactionRepositoryImpl
 import dev.muffar.moneyfikasi.data.transaction.TransactionRepositoryImpl
@@ -26,6 +28,7 @@ import dev.muffar.moneyfikasi.data.wallet.WalletRepositoryImpl
 import dev.muffar.moneyfikasi.domain.appearance.AppearanceRepository
 import dev.muffar.moneyfikasi.domain.backup.BackupRestoreRepository
 import dev.muffar.moneyfikasi.domain.category.CategoryRepository
+import dev.muffar.moneyfikasi.domain.debt.DebtRepository
 import dev.muffar.moneyfikasi.domain.preferences.PreferencesRepository
 import dev.muffar.moneyfikasi.domain.recurring.RecurringTransactionRepository
 import dev.muffar.moneyfikasi.domain.transaction.TransactionRepository
@@ -67,6 +70,12 @@ object RepositoryModule {
     @Singleton
     fun provideTransferRepository(transferDao: TransferDao): TransferRepository {
         return TransferRepositoryImpl(transferDao)
+    }
+
+    @Provides
+    @Singleton
+    fun provideDebtRepository(debtDao: DebtDao): DebtRepository {
+        return DebtRepositoryImpl(debtDao)
     }
 
     @Provides

@@ -2,6 +2,7 @@ package dev.muffar.moneyfikasi.data.db
 
 import androidx.room.TypeConverter
 import dev.muffar.moneyfikasi.domain.category.CategoryType
+import dev.muffar.moneyfikasi.domain.debt.DebtDirection
 import dev.muffar.moneyfikasi.domain.loan.LoanType
 import dev.muffar.moneyfikasi.domain.transaction.TransactionType
 import org.threeten.bp.Instant
@@ -29,16 +30,22 @@ class RoomTypeConverters {
         LocalDateTime.ofInstant(Instant.ofEpochMilli(date), ZoneId.systemDefault())
 
     @TypeConverter
-    fun saveLocalDate(date: LocalDate): Long = date.toEpochDay()
+    fun saveLocalDate(date: LocalDate?): Long? = date?.toEpochDay()
 
     @TypeConverter
-    fun parseLocalDate(date: Long): LocalDate = LocalDate.ofEpochDay(date)
+    fun parseLocalDate(date: Long?): LocalDate? = date?.let { LocalDate.ofEpochDay(it) }
 
     @TypeConverter
     fun saveCategoryType(type: CategoryType): String = type.name
 
     @TypeConverter
     fun parseCategoryType(type: String): CategoryType = CategoryType.valueOf(type)
+
+    @TypeConverter
+    fun saveDebtDirection(direction: DebtDirection): String = direction.name
+
+    @TypeConverter
+    fun parseDebtDirection(direction: String): DebtDirection = DebtDirection.valueOf(direction)
 
     @TypeConverter
     fun saveLoanType(type: LoanType): String = type.name

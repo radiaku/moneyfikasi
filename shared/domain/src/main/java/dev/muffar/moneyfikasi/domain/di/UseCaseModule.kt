@@ -25,6 +25,15 @@ import dev.muffar.moneyfikasi.domain.category.GetCategoryById
 import dev.muffar.moneyfikasi.domain.category.SaveAllCategories
 import dev.muffar.moneyfikasi.domain.category.SaveCategory
 import dev.muffar.moneyfikasi.domain.category.UpdateCategory
+import dev.muffar.moneyfikasi.domain.debt.DebtRepository
+import dev.muffar.moneyfikasi.domain.debt.DebtUseCases
+import dev.muffar.moneyfikasi.domain.debt.DeleteDebt
+import dev.muffar.moneyfikasi.domain.debt.DeleteDebtPayment
+import dev.muffar.moneyfikasi.domain.debt.GetDebt
+import dev.muffar.moneyfikasi.domain.debt.GetDebtMovements
+import dev.muffar.moneyfikasi.domain.debt.GetDebts
+import dev.muffar.moneyfikasi.domain.debt.SaveDebt
+import dev.muffar.moneyfikasi.domain.debt.SaveDebtPayment
 import dev.muffar.moneyfikasi.domain.preferences.IsBalanceVisible
 import dev.muffar.moneyfikasi.domain.preferences.PreferencesUseCases
 import dev.muffar.moneyfikasi.domain.preferences.SetBalanceVisibility
@@ -163,6 +172,19 @@ object UseCaseModule {
         getTransferById = GetTransferById(transferRepository),
         saveTransfer = SaveTransfer(transferRepository),
         deleteTransfer = DeleteTransfer(transferRepository),
+    )
+
+    @Provides
+    fun provideDebtUseCases(
+        debtRepository: DebtRepository,
+    ) = DebtUseCases(
+        getDebts = GetDebts(debtRepository),
+        getDebt = GetDebt(debtRepository),
+        getDebtMovements = GetDebtMovements(debtRepository),
+        saveDebt = SaveDebt(debtRepository),
+        deleteDebt = DeleteDebt(debtRepository),
+        saveDebtPayment = SaveDebtPayment(debtRepository),
+        deleteDebtPayment = DeleteDebtPayment(debtRepository),
     )
 
     @Provides

@@ -101,6 +101,41 @@ class MigrationTest {
         db.query("SELECT amount FROM transfers").use { assertEquals(1, it.count) }
     }
 
+    @Test
+    fun migrate4To5_keepsOldRowsAndAddsDebtTables() {
+        helper.createDatabase(TEST_DB, 4).apply {
+            execSQL(
+                "INSERT INTO wallets (id, name, icon, color, balance, is_active) " +
+                        "VALUES ('w1', 'BCA', 'icon', 1, 500.0, 1), ('w2', 'Gopay', 'icon', 1, 20.0, 1)"
+            )
+            execSQL(
+                "INSERT INTO transfers (id, from_wallet_id, to_wallet_id, amount, date, note, " +
+                        "fee_transaction_id) VALUES ('x1', 'w1', 'w2', 50.0, 1700000000000, NULL, NULL)"
+            )
+            close()
+        }
+
+        val db = helper.runMigrationsAndValidate(TEST_DB, 5, true, MIGRATION_4_5)
+
+        db.query("SELECT SUM(balance) FROM wallets").use {
+            it.moveToFirst()
+            assertEquals(520.0, it.getDouble(0), 0.0)
+        }
+        db.query("SELECT amount FROM transfers WHERE id = 'x1'").use { assertEquals(1, it.count) }
+
+        db.execSQL(
+            "INSERT INTO debts (id, direction, person, amount, date, due_date, wallet_id, note) " +
+                    "VALUES ('d1', 'LENT', 'Budi', 750.0, 1700000000000, NULL, 'w1', NULL)"
+        )
+        db.execSQL(
+            "INSERT INTO debt_payments (id, debt_id, amount, date, wallet_id, note) " +
+                    "VALUES ('p1', 'd1', 250.0, 1700000000000, NULL, NULL)"
+        )
+        db.query("SELECT amount FROM debt_payments WHERE debt_id = 'd1'").use {
+            assertEquals(1, it.count)
+        }
+    }
+
     private companion object {
         const val TEST_DB = "migration-test"
     }
