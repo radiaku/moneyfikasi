@@ -47,6 +47,8 @@ dependencies {
 
     implementation(libs.threetenabp)
 
+    testImplementation(libs.junit)
+
     implementation(libs.capturable)
 }
 

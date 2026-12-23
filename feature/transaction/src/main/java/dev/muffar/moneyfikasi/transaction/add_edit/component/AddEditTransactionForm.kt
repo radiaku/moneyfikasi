@@ -17,8 +17,6 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
-import androidx.compose.material3.Tab
-import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -38,7 +36,7 @@ import dev.muffar.moneyfikasi.domain.wallet.Wallet
 import dev.muffar.moneyfikasi.resource.R
 import dev.muffar.moneyfikasi.utils.filterAmount
 
-private val selectableTypes = listOf(TransactionType.INCOME, TransactionType.EXPENSE)
+private val recordedTypes = listOf(TransactionType.INCOME, TransactionType.EXPENSE)
 
 @Composable
 fun AddEditTransactionForm(
@@ -69,31 +67,14 @@ fun AddEditTransactionForm(
     onTimeClick: () -> Unit,
 ) {
     Column(modifier = modifier) {
-        TabRow(selectedTabIndex = selectableTypes.indexOf(type), divider = {}) {
-            selectableTypes.forEach { item ->
-                val selected = item == type
-                // The type of an existing transaction is locked: the wallet balance math on
-                // save assumes it did not change.
-                Tab(
-                    selected = selected,
-                    enabled = !isEdit,
-                    onClick = { onTypeChange(item) }
-                ) {
-                    Text(
-                        text = stringResource(
-                            if (item == TransactionType.INCOME) R.string.income else R.string.expense
-                        ),
-                        color = if (selected) {
-                            MaterialTheme.colorScheme.primary
-                        } else {
-                            MaterialTheme.colorScheme.outline
-                        },
-                        fontWeight = if (selected) FontWeight.Medium else FontWeight.Normal,
-                        modifier = Modifier.padding(vertical = 12.dp)
-                    )
-                }
-            }
-        }
+        // The type of an existing transaction is locked: the wallet balance math on save assumes it
+        // did not change. It can't become a transfer either.
+        TransactionTypeTabs(
+            types = if (isEdit) recordedTypes else recordedTypes + TransactionType.TRANSFER,
+            selected = type,
+            enabled = !isEdit,
+            onSelect = onTypeChange
+        )
         Spacer(modifier = Modifier.height(8.dp))
         if (!isEdit) {
             Row(verticalAlignment = Alignment.CenterVertically) {

@@ -54,6 +54,13 @@ sealed class Screen(val route: String) {
         }
     }
 
+    data object EditTransfer : Screen("edit_transfer/{transfer_id}") {
+        const val TRANSFER_ID = "transfer_id"
+        fun routeWithArg(id: UUID): String {
+            return "edit_transfer/$id"
+        }
+    }
+
     data object TransactionDetail : Screen("transaction_detail/{transaction_id}") {
         const val TRANSACTION_ID = "transaction_id"
         fun routeWithArg(id: UUID): String {

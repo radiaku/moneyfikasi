@@ -6,6 +6,7 @@ import dev.muffar.moneyfikasi.domain.transaction.TransactionType
 import dev.muffar.moneyfikasi.transaction.add_edit.navigation.addEditTransactionNavigation
 import dev.muffar.moneyfikasi.transaction.detail.navigation.transactionDetailNavigation
 import dev.muffar.moneyfikasi.transaction.list.navigation.transactionsNavigation
+import dev.muffar.moneyfikasi.transaction.transfer.navigation.editTransferNavigation
 import java.util.UUID
 
 fun NavGraphBuilder.transactionsNavGraph(
@@ -25,6 +26,12 @@ fun NavGraphBuilder.transactionsNavGraph(
     )
 
     addEditTransactionNavigation(
+        onNavigateBack = onNavigateBack,
+        onNavigateToAddWallet = onNavigateToAddWallet,
+        onNavigateToAddCategory = onNavigateToAddCategory
+    )
+
+    editTransferNavigation(
         onNavigateBack = onNavigateBack,
         onNavigateToAddWallet = onNavigateToAddWallet,
         onNavigateToAddCategory = onNavigateToAddCategory
