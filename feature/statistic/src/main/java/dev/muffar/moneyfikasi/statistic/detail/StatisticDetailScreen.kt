@@ -1,6 +1,7 @@
 package dev.muffar.moneyfikasi.statistic.detail
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -16,12 +17,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.muffar.moneyfikasi.common_ui.component.CommonTopAppBar
 import dev.muffar.moneyfikasi.common_ui.component.GroupTransactionHeader
+import dev.muffar.moneyfikasi.common_ui.component.ScheduledTransactionItem
 import dev.muffar.moneyfikasi.common_ui.component.TransactionItem
 import dev.muffar.moneyfikasi.common_ui.component.transactionDay
 import dev.muffar.moneyfikasi.common_ui.theme.moneyColors
-import dev.muffar.moneyfikasi.domain.transaction.TransactionType
+import dev.muffar.moneyfikasi.domain.category.CategoryType
 import dev.muffar.moneyfikasi.resource.R
-import dev.muffar.moneyfikasi.utils.format
 import dev.muffar.moneyfikasi.utils.formatThousand
 import java.util.UUID
 
@@ -30,12 +31,9 @@ fun StatisticDetailScreen(
     modifier: Modifier = Modifier,
     state: StatisticDetailState,
     onClick: (UUID) -> Unit,
+    onScheduledClick: (UUID) -> Unit,
     onBackClick: () -> Unit,
 ) {
-    val transactionsByDate = state.transactions.groupBy { it.date.format("yyyy-MM-dd") }
-    val dates = transactionsByDate.keys.toList()
-    val transactions = transactionsByDate.values.toList()
-
     Scaffold(
         topBar = {
             CommonTopAppBar(
@@ -48,9 +46,8 @@ fun StatisticDetailScreen(
             modifier = modifier.padding(it)
         ) {
             item {
-                val total = state.transactions.sumOf { i -> i.amount }
-                val prefix = if (state.type == TransactionType.INCOME) "+" else "-"
-                val color = if (state.type == TransactionType.INCOME) {
+                val prefix = if (state.type == CategoryType.INCOME) "+" else "-"
+                val color = if (state.type == CategoryType.INCOME) {
                     MaterialTheme.moneyColors.income
                 } else {
                     MaterialTheme.moneyColors.expense
@@ -60,33 +57,56 @@ fun StatisticDetailScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
+                    verticalAlignment = Alignment.Top,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
                         text = stringResource(R.string.total),
                         style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp),
                     )
-                    Text(
-                        text = "$prefix${total.toLong().formatThousand()}",
-                        style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp),
-                        color = color
-                    )
+                    Column(horizontalAlignment = Alignment.End) {
+                        Text(
+                            text = "$prefix${state.total.toLong().formatThousand()}",
+                            style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp),
+                            color = color
+                        )
+                        if (state.scheduled > 0.0) {
+                            Text(
+                                text = stringResource(
+                                    R.string.overview_includes_scheduled,
+                                    state.scheduled.toLong().formatThousand()
+                                ),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
                 }
             }
 
-            dates.forEachIndexed { index, _ ->
+            state.days.forEach { day ->
                 transactionDay(
-                    items = transactions[index],
-                    key = { it.id },
+                    items = day.rows,
+                    key = { row -> row.key },
                     header = {
                         GroupTransactionHeader(
-                            date = transactions[index].first().date,
-                            transactions = transactions[index]
+                            date = day.date.atStartOfDay(),
+                            transactions = day.transactions,
+                            scheduledBalance = day.scheduledBalance
                         )
                     }
-                ) { transaction ->
-                    TransactionItem(transaction = transaction, onClick = onClick)
+                ) { row ->
+                    when (row) {
+                        is StatisticRow.Recorded -> TransactionItem(
+                            transaction = row.transaction,
+                            onClick = onClick
+                        )
+
+                        is StatisticRow.Scheduled -> ScheduledTransactionItem(
+                            payment = row.payment,
+                            onClick = onScheduledClick
+                        )
+                    }
                 }
             }
         }

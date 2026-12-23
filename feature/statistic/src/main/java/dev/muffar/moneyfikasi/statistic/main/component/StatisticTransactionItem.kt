@@ -22,21 +22,20 @@ import androidx.compose.ui.unit.sp
 import dev.muffar.moneyfikasi.common_ui.component.IconByName
 import dev.muffar.moneyfikasi.common_ui.theme.OnUserColor
 import dev.muffar.moneyfikasi.common_ui.theme.moneyColors
-import dev.muffar.moneyfikasi.domain.category.Category
 import dev.muffar.moneyfikasi.domain.category.CategoryType
 import dev.muffar.moneyfikasi.resource.R
+import dev.muffar.moneyfikasi.statistic.main.CategoryTotal
 import dev.muffar.moneyfikasi.utils.format
 import dev.muffar.moneyfikasi.utils.formatThousand
 
 @Composable
 fun StatisticTransactionItem(
     modifier: Modifier = Modifier,
-    category: Category,
-    amount: Double,
+    total: CategoryTotal,
     percentage: Double,
-    quantity: Int,
 ) {
-    val formattedAmount = amount.toLong().formatThousand().let {
+    val category = total.category
+    val formattedAmount = total.amount.toLong().formatThousand().let {
         if (category.type == CategoryType.INCOME) "+$it" else "-$it"
     }
 
@@ -92,10 +91,21 @@ fun StatisticTransactionItem(
                 style = MaterialTheme.typography.bodyLarge
             )
             Text(
-                text = stringResource(R.string.qty_transactions, quantity),
+                text = total.quantityText(),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.bodyMedium
             )
         }
     }
+}
+
+/** How many transactions there are and how many are still scheduled, leaving out a zero. */
+@Composable
+private fun CategoryTotal.quantityText(): String {
+    val recorded = stringResource(R.string.qty_transactions, recordedCount)
+    val scheduled = stringResource(R.string.qty_scheduled, scheduledCount)
+    return listOfNotNull(
+        recorded.takeIf { recordedCount > 0 },
+        scheduled.takeIf { scheduledCount > 0 }
+    ).joinToString(" · ")
 }

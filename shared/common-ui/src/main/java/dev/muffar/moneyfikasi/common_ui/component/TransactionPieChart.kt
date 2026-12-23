@@ -13,18 +13,18 @@ import com.github.mikephil.charting.data.PieData
 import com.github.mikephil.charting.data.PieDataSet
 import com.github.mikephil.charting.data.PieEntry
 import com.github.mikephil.charting.formatter.ValueFormatter
-import dev.muffar.moneyfikasi.domain.transaction.Transaction
+import dev.muffar.moneyfikasi.domain.category.Category
 import java.text.DecimalFormat
 
+/** Each category's share of [amounts], in its own colour. */
 @Composable
 fun TransactionPieChart(
     valueColor: Int,
     modifier: Modifier = Modifier,
-    transactions: List<Transaction>,
+    amounts: Map<Category, Double>,
 ) {
-    val transactionByCategory = transactions.groupBy { it.category }
     Crossfade(
-        targetState = transactionByCategory,
+        targetState = amounts,
         label = ""
     ) { pieChartData ->
         AndroidView(
@@ -40,13 +40,7 @@ fun TransactionPieChart(
                 }
             },
             update = { pieChart ->
-                val entries = ArrayList<PieEntry>()
-
-                for (i in pieChartData.entries.indices) {
-                    val item = pieChartData.entries.toList()[i]
-                    val amount = item.value.sumOf { it.amount }
-                    entries.add(PieEntry(amount.toFloat()))
-                }
+                val entries = pieChartData.values.map { PieEntry(it.toFloat()) }
 
                 val ds = PieDataSet(entries, "").apply {
                     colors = pieChartData.map { Color(it.key.color).toArgb() }

@@ -17,6 +17,7 @@ fun NavGraphBuilder.statisticDetailNavigation(
     dateRange: Pair<Long, Long>?,
     categoryId: UUID?,
     onNavigateToDetail: (UUID) -> Unit,
+    onNavigateToEditRecurring: (UUID) -> Unit,
     onNavigateBack: () -> Unit,
 ) {
     composable(Screen.StatisticDetail.route) {
@@ -33,6 +34,7 @@ fun NavGraphBuilder.statisticDetailNavigation(
         StatisticDetailScreen(
             state = state,
             onClick = onNavigateToDetail,
+            onScheduledClick = onNavigateToEditRecurring,
             onBackClick = onNavigateBack
         )
     }

@@ -66,9 +66,8 @@ fun StatisticScreen(
             )
 
             StatisticOverviewSection(
-                income = state.overviewIncome,
-                expense = state.overviewExpense,
-                total = state.overviewTotal
+                income = state.income,
+                expense = state.expense
             )
             SpendingPatternsLink(onClick = onSpendingPatternsClick)
             HorizontalDivider(
@@ -82,7 +81,7 @@ fun StatisticScreen(
                 when (index) {
                     0 -> TransactionStatisticContent(
                         modifier = Modifier,
-                        transactions = state.incomeTransactions,
+                        totals = state.income,
                         onClick = { category ->
                             onItemClick(
                                 state.startDateRange to state.endDateRange,
@@ -93,7 +92,7 @@ fun StatisticScreen(
 
                     1 -> TransactionStatisticContent(
                         modifier = Modifier,
-                        transactions = state.expenseTransactions,
+                        totals = state.expense,
                         onClick = { category ->
                             onItemClick(
                                 state.startDateRange to state.endDateRange,

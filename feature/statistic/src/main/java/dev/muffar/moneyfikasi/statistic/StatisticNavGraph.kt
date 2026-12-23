@@ -11,6 +11,7 @@ fun NavGraphBuilder.statisticNavGraph(
     category: UUID?,
     onNavigateToStatisticDetail: (Pair<Long, Long>, UUID) -> Unit,
     onNavigateToTransactionDetail: (UUID) -> Unit,
+    onNavigateToEditRecurring: (UUID) -> Unit,
     onNavigateToSpendingPatterns: () -> Unit,
     onNavigateBack: () -> Unit,
 ) {
@@ -23,6 +24,7 @@ fun NavGraphBuilder.statisticNavGraph(
         dateRange = dateRange,
         categoryId = category,
         onNavigateToDetail = onNavigateToTransactionDetail,
+        onNavigateToEditRecurring = onNavigateToEditRecurring,
         onNavigateBack = onNavigateBack
     )
 

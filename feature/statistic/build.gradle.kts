@@ -45,6 +45,8 @@ dependencies {
     kapt(libs.dagger.hilt.compiler)
 
     implementation(libs.threetenabp)
+
+    testImplementation(libs.junit)
 }
 
 kapt {

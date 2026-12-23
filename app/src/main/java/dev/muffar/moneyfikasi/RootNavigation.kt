@@ -73,6 +73,7 @@ fun RootNavigation(
                 )
             },
             onNavigateToTransactionDetail = { navController.toTransactionDetail(it) },
+            onNavigateToEditRecurring = { navController.toAddEditRecurringTransactionScreen(it) },
             onNavigateToSpendingPatterns = { navController.toSpendingPatternsScreen() },
             onNavigateBack = { navController.navigateUp() }
         )
