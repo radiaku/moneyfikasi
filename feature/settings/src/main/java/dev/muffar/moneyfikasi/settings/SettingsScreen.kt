@@ -2,9 +2,12 @@ package dev.muffar.moneyfikasi.settings
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.EventRepeat
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -17,6 +20,7 @@ fun SettingsScreen(
     modifier : Modifier = Modifier,
     onWalletsClick : () -> Unit,
     onCategoriesClick : () -> Unit,
+    onRecurringClick : () -> Unit,
     onBackupRestoreClick : () -> Unit
 ) {
     Scaffold(
@@ -38,6 +42,11 @@ fun SettingsScreen(
                 title = stringResource(R.string.categories),
                 icon = painterResource(id = R.drawable.ic_category),
                 onClick = onCategoriesClick
+            )
+            SettingsItem(
+                title = stringResource(R.string.recurring_transactions),
+                icon = rememberVectorPainter(Icons.Rounded.EventRepeat),
+                onClick = onRecurringClick
             )
             SettingsItem(
                 title = stringResource(R.string.backup_restore),

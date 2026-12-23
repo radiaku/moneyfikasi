@@ -32,6 +32,16 @@ sealed class Screen(val route: String) {
         }
     }
 
+    data object RecurringTransactions : Screen("recurring_transactions")
+    data object AddEditRecurringTransaction :
+        Screen("add_edit_recurring_transaction?recurring_id={recurring_id}") {
+        const val RECURRING_ID = "recurring_id"
+        fun routeWithArg(id: UUID? = null): String {
+            val recurringId = id?.toString() ?: ""
+            return "add_edit_recurring_transaction?$RECURRING_ID=$recurringId"
+        }
+    }
+
     data object Transactions : Screen("transactions")
     data object AddEditTransaction :
         Screen("add_edit_transaction/{type}?transaction_id={transaction_id}") {

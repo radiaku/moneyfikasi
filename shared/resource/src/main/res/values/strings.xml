@@ -104,4 +104,22 @@
     <string name="invisible_balance">• • • • • • •</string>
     <string name="apply">Apply</string>
     <string name="wallet_name">Wallet Name</string>
+    <string name="recurring_transactions">Recurring transactions</string>
+    <string name="recurring_transaction">Recurring transaction</string>
+    <string name="no_recurring_transactions">No recurring transactions yet. Add your salary or a loan installment and the app will record it every month.</string>
+    <string name="recurring_next">Next: %1$s</string>
+    <string name="recurring_paused">Paused</string>
+    <string name="recurring_paid_off">Paid off</string>
+    <string name="recurring_progress">%1$d of %2$d paid · %3$s left</string>
+    <string name="recurring_name_placeholder">e.g. Salary, Motorbike loan</string>
+    <string name="recurring_next_payment_date">Next payment date</string>
+    <string name="recurring_repeats_helper">Repeats every month on day %1$d. In shorter months it falls on the last day.</string>
+    <string name="recurring_stops_after_payments">Stops after a number of payments</string>
+    <string name="recurring_number_of_payments">Number of payments</string>
+    <string name="recurring_enter_number_of_payments">Enter number of payments</string>
+    <string name="recurring_already_paid">%1$d already paid</string>
+    <string name="recurring_pause">Pause</string>
+    <string name="recurring_resume">Resume</string>
+    <string name="recurring_delete_title">Delete recurring transaction</string>
+    <string name="recurring_delete_confirmation">Delete this recurring transaction? Payments it already added stay in your transactions.</string>
 </resources>

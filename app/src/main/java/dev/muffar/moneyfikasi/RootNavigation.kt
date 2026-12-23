@@ -11,6 +11,9 @@ import dev.muffar.moneyfikasi.category.add_edit.navigation.toAddEditCategoryScre
 import dev.muffar.moneyfikasi.category.categoriesNavGraph
 import dev.muffar.moneyfikasi.category.list.navigation.toCategoriesScreen
 import dev.muffar.moneyfikasi.navigation.Screen
+import dev.muffar.moneyfikasi.recurring.add_edit.navigation.toAddEditRecurringTransactionScreen
+import dev.muffar.moneyfikasi.recurring.list.navigation.toRecurringTransactionsScreen
+import dev.muffar.moneyfikasi.recurring.recurringNavGraph
 import dev.muffar.moneyfikasi.search.navigation.searchNavigation
 import dev.muffar.moneyfikasi.settings.navigation.settingsNavGraph
 import dev.muffar.moneyfikasi.statistic.detail.navigation.toStatisticDetailScreen
@@ -74,7 +77,16 @@ fun RootNavigation(
         settingsNavGraph(
             navigateToWallets = { navController.toWalletsScreen() },
             navigateToCategories = { navController.toCategoriesScreen() },
+            navigateToRecurring = { navController.toRecurringTransactionsScreen() },
             navigateToBackupRestore = { navController.toBackupRestoreScreen() }
+        )
+
+        recurringNavGraph(
+            navigateToAddRecurring = { navController.toAddEditRecurringTransactionScreen() },
+            navigateToEditRecurring = { navController.toAddEditRecurringTransactionScreen(it) },
+            navigateToAddWallet = { navController.toAddEditWalletScreen() },
+            navigateToAddCategory = { navController.toAddEditCategoryScreen(it) },
+            navigateBack = { navController.navigateUp() }
         )
 
         categoriesNavGraph(
