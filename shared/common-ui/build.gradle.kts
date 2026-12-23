@@ -39,6 +39,8 @@ dependencies {
 
     implementation(libs.threetenabp)
 
+    testImplementation(libs.junit)
+
     debugImplementation(libs.androidx.ui.tooling)
 
     implementation(libs.mp.android.chart)

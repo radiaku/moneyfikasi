@@ -2,15 +2,13 @@ package dev.muffar.moneyfikasi.transaction.list.component
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import dev.muffar.moneyfikasi.common_ui.component.GroupTransactionHeader
 import dev.muffar.moneyfikasi.common_ui.component.ScheduledTransactionItem
 import dev.muffar.moneyfikasi.common_ui.component.TransactionItem
+import dev.muffar.moneyfikasi.common_ui.component.transactionDay
 import dev.muffar.moneyfikasi.transaction.list.TransactionListItem
 import java.util.UUID
 
@@ -46,23 +44,16 @@ fun TransactionsList(
             // The day total is a projection too: scheduled payments count.
             val scheduledBalance = dayItems.filterIsInstance<TransactionListItem.Scheduled>()
                 .sumOf { it.payment.recurring.balanceChange }
-            item {
-                GroupTransactionHeader(
-                    date = dayItems.first().date,
-                    transactions = recorded,
-                    scheduledBalance = scheduledBalance
-                )
-            }
-
-            item {
-                HorizontalDivider(
-                    color = MaterialTheme.colorScheme.outline.copy(0.08f)
-                )
-            }
-
-            items(
+            transactionDay(
                 items = dayItems,
-                key = { it.key }
+                key = { it.key },
+                header = {
+                    GroupTransactionHeader(
+                        date = dayItems.first().date,
+                        transactions = recorded,
+                        scheduledBalance = scheduledBalance
+                    )
+                }
             ) { item ->
                 when (item) {
                     is TransactionListItem.Recorded -> TransactionItem(
@@ -75,12 +66,6 @@ fun TransactionsList(
                         onClick = onScheduledItemClick
                     )
                 }
-            }
-            item {
-                HorizontalDivider(
-                    thickness = 8.dp,
-                    color = MaterialTheme.colorScheme.outline.copy(0.08f)
-                )
             }
         }
     }

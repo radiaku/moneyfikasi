@@ -2,14 +2,12 @@ package dev.muffar.moneyfikasi.search.component
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import dev.muffar.moneyfikasi.common_ui.component.GroupTransactionHeader
 import dev.muffar.moneyfikasi.common_ui.component.TransactionItem
+import dev.muffar.moneyfikasi.common_ui.component.transactionDay
 import dev.muffar.moneyfikasi.domain.transaction.Transaction
 import java.util.UUID
 
@@ -25,32 +23,19 @@ fun TransactionsList(
         contentPadding = PaddingValues(bottom = 54.dp)
     ) {
         dates.forEachIndexed { index, _ ->
-            item {
-                GroupTransactionHeader(
-                    date = transactions[index].first().date,
-                    transactions = transactions[index]
-                )
-            }
-
-            item {
-                HorizontalDivider(
-                    color = MaterialTheme.colorScheme.outline.copy(0.08f)
-                )
-            }
-
-            items(
+            transactionDay(
                 items = transactions[index],
-                key = { transaction -> transaction.id }
+                key = { it.id },
+                header = {
+                    GroupTransactionHeader(
+                        date = transactions[index].first().date,
+                        transactions = transactions[index]
+                    )
+                }
             ) { transaction ->
                 TransactionItem(
                     transaction = transaction,
                     onClick = onItemClick
-                )
-            }
-            item {
-                HorizontalDivider(
-                    thickness = 8.dp,
-                    color = MaterialTheme.colorScheme.outline.copy(0.08f)
                 )
             }
         }
