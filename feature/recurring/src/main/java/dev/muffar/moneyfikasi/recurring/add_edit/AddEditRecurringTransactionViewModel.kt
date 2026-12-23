@@ -15,8 +15,8 @@ import dev.muffar.moneyfikasi.domain.recurring.RecurringTransactionUseCases
 import dev.muffar.moneyfikasi.domain.wallet.WalletUseCases
 import dev.muffar.moneyfikasi.navigation.Screen
 import dev.muffar.moneyfikasi.recurring.add_edit.component.AddEditRecurringSheetType
-import dev.muffar.moneyfikasi.utils.clearThousandFormat
 import dev.muffar.moneyfikasi.utils.formatThousand
+import dev.muffar.moneyfikasi.utils.toAmount
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asSharedFlow
@@ -207,7 +207,7 @@ class AddEditRecurringTransactionViewModel @Inject constructor(
             id = current.id ?: UUID.randomUUID(),
             name = current.name,
             type = current.type,
-            amount = current.amount.clearThousandFormat().toDoubleOrNull() ?: 0.0,
+            amount = current.amount.toAmount(),
             wallet = current.wallet,
             category = current.category,
             dayOfMonth = current.dayOfMonth,

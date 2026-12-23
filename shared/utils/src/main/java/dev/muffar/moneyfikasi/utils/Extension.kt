@@ -15,8 +15,13 @@ fun Long.formatThousand(): String {
     return decimalFormatter.format(this)
 }
 
-fun String.clearThousandFormat(): String {
-    return this.replace(",", "")
+/**
+ * Reads back what [formatThousand] wrote. The separator depends on the phone's region ("500,000" or
+ * "500.000"), so only the digits and a leading minus count. No digits means 0.
+ */
+fun String.toAmount(): Double {
+    val amount = filter { it.isDigit() }.toDoubleOrNull() ?: 0.0
+    return if (startsWith('-')) -amount else amount
 }
 
 fun Long.toFormattedDateTime(pattern: String): String {
@@ -38,7 +43,7 @@ fun String.filterAmount(): String? {
     return if (length < 20) {
         val filtered = filter { it.isDigit() }
         val parsedValue = if (filtered.isNotBlank()) {
-            filtered.clearThousandFormat().toLong().formatThousand()
+            filtered.toLong().formatThousand()
         } else {
             "0"
         }

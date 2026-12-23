@@ -4,6 +4,7 @@ import dev.muffar.moneyfikasi.domain.category.Category
 import dev.muffar.moneyfikasi.domain.transfer.Transfer
 import dev.muffar.moneyfikasi.domain.transfer.TransferDraft
 import dev.muffar.moneyfikasi.domain.wallet.Wallet
+import dev.muffar.moneyfikasi.utils.toAmount
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
 
@@ -45,6 +46,3 @@ data class TransferState(
 }
 
 enum class TransferSheet { FROM, TO, FEE_CATEGORY, DATE, TIME }
-
-/** Reads only the digits, because the thousands separator depends on the phone's language. */
-private fun String.toAmount(): Double = filter { it.isDigit() }.toDoubleOrNull() ?: 0.0

@@ -24,4 +24,6 @@ dependencies {
     implementation(projects.shared.domain)
 
     implementation(libs.threetenabp)
+
+    testImplementation(libs.junit)
 }

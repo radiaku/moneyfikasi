@@ -8,8 +8,8 @@ import dev.muffar.moneyfikasi.domain.wallet.InvalidWalletException
 import dev.muffar.moneyfikasi.domain.wallet.Wallet
 import dev.muffar.moneyfikasi.domain.wallet.WalletUseCases
 import dev.muffar.moneyfikasi.navigation.Screen
-import dev.muffar.moneyfikasi.utils.clearThousandFormat
 import dev.muffar.moneyfikasi.utils.formatThousand
+import dev.muffar.moneyfikasi.utils.toAmount
 import dev.muffar.moneyfikasi.wallet.add_edit.component.AddEditWalletBottomSheet
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -109,7 +109,7 @@ class AddEditWalletViewModel @Inject constructor(
                 val wallet = Wallet(
                     id = state.value.id ?: UUID.randomUUID(),
                     name = state.value.name.trim(),
-                    balance = state.value.balance.clearThousandFormat().toDouble(),
+                    balance = state.value.balance.toAmount(),
                     icon = state.value.icon,
                     color = state.value.color,
                     isActive = state.value.isActive

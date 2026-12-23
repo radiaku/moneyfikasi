@@ -18,8 +18,8 @@ import dev.muffar.moneyfikasi.domain.transaction.TransactionUseCases
 import dev.muffar.moneyfikasi.domain.wallet.WalletUseCases
 import dev.muffar.moneyfikasi.navigation.Screen
 import dev.muffar.moneyfikasi.transaction.add_edit.component.AddEditTransactionSheetType
-import dev.muffar.moneyfikasi.utils.clearThousandFormat
 import dev.muffar.moneyfikasi.utils.formatThousand
+import dev.muffar.moneyfikasi.utils.toAmount
 import dev.muffar.moneyfikasi.utils.toFormattedDateTime
 import dev.muffar.moneyfikasi.utils.toMilliseconds
 import kotlinx.coroutines.Job
@@ -267,7 +267,7 @@ class AddEditTransactionViewModel @Inject constructor(
     private fun createTransactionData(): Transaction {
         return Transaction(
             id = state.value.id ?: UUID.randomUUID(),
-            amount = state.value.amount.clearThousandFormat().toDouble(),
+            amount = state.value.amount.toAmount(),
             note = state.value.note.trim(),
             type = state.value.type,
             category = state.value.category,
@@ -282,7 +282,7 @@ class AddEditTransactionViewModel @Inject constructor(
             id = UUID.randomUUID(),
             name = current.name,
             type = current.type,
-            amount = current.amount.clearThousandFormat().toDoubleOrNull() ?: 0.0,
+            amount = current.amount.toAmount(),
             wallet = current.wallet,
             category = current.category,
             dayOfMonth = current.firstPaymentDate.dayOfMonth,
@@ -298,9 +298,9 @@ class AddEditTransactionViewModel @Inject constructor(
 
     private fun getFormattedAmount(): Double {
         return if (state.value.type == TransactionType.INCOME) {
-            state.value.amount.clearThousandFormat().toDouble()
+            state.value.amount.toAmount()
         } else {
-            -state.value.amount.clearThousandFormat().toDouble()
+            -state.value.amount.toAmount()
         }
     }
 
