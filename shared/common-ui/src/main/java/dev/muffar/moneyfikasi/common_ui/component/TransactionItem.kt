@@ -23,7 +23,7 @@ fun TransactionItem(
 ) {
     TransactionRow(
         modifier = modifier,
-        title = transaction.category.name,
+        name = transaction.category.name,
         note = transaction.note,
         amount = signedAmount(transaction.type, transaction.amount),
         amountColor = MaterialTheme.moneyColors.of(transaction.type),

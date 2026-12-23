@@ -39,7 +39,7 @@ fun ScheduledTransactionItem(
     val recurring = payment.recurring
     TransactionRow(
         modifier = modifier,
-        title = recurring.category.name,
+        name = recurring.category.name,
         note = payment.label,
         amount = signedAmount(recurring.type, recurring.amount),
         amountColor = transactionRowDetailColor,
@@ -80,7 +80,8 @@ private fun ScheduledTransactionItemIcon(category: Category) {
     ) {
         IconByName(
             name = category.icon,
-            tint = color,
+            // The outline carries the category's colour: as an icon, a dark one is lost on dark.
+            tint = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.size(24.dp)
         )
     }

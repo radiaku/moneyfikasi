@@ -22,6 +22,8 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -32,13 +34,20 @@ import dev.muffar.moneyfikasi.utils.formatThousand
 import org.threeten.bp.LocalDateTime
 
 /**
- * The layout every row of a transactions list shares: title and note on the left, amount and
- * [details] (the wallet and when) on the right. A blank [note] takes no space.
+ * The note says what the money was for, and the icon already shows the category. So [name] (the
+ * category, or "Transfer") is only written when there is no note.
+ */
+internal fun rowTitle(name: String, note: String?): String =
+    if (note.isNullOrBlank()) name else note
+
+/**
+ * The layout every row of a transactions list shares: the title (see [rowTitle]) on the left, amount
+ * and [details] (the wallet and when) on the right.
  */
 @Composable
 internal fun TransactionRow(
     modifier: Modifier = Modifier,
-    title: String,
+    name: String,
     note: String?,
     amount: String,
     amountColor: Color,
@@ -46,6 +55,7 @@ internal fun TransactionRow(
     icon: @Composable () -> Unit,
     details: @Composable RowScope.() -> Unit,
 ) {
+    val title = rowTitle(name, note)
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -54,7 +64,14 @@ internal fun TransactionRow(
             .padding(horizontal = 16.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        icon()
+        // A screen reader can't see which category the icon stands for.
+        Box(
+            modifier = Modifier.clearAndSetSemantics {
+                if (title != name) contentDescription = name
+            }
+        ) {
+            icon()
+        }
         Column(
             modifier = Modifier
                 .weight(1f)
@@ -64,19 +81,9 @@ internal fun TransactionRow(
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleMedium,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
-            if (!note.isNullOrBlank()) {
-                Spacer(modifier = Modifier.height(2.dp))
-                Text(
-                    text = note,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
         }
         Column(horizontalAlignment = Alignment.End) {
             Text(

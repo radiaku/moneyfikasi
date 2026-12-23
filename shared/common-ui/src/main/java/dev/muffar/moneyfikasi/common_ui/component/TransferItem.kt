@@ -31,7 +31,7 @@ fun TransferItem(
 ) {
     TransactionRow(
         modifier = modifier,
-        title = stringResource(R.string.transfer),
+        name = stringResource(R.string.transfer),
         note = transfer.note,
         amount = transfer.amount.toLong().formatThousand(),
         amountColor = MaterialTheme.colorScheme.onSurface,
