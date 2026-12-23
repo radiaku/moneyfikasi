@@ -31,6 +31,7 @@ import dev.muffar.moneyfikasi.domain.transaction.TransactionType
 import dev.muffar.moneyfikasi.domain.wallet.Wallet
 import dev.muffar.moneyfikasi.utils.format
 import dev.muffar.moneyfikasi.utils.formatThousand
+import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalDateTime
 
 /**
@@ -133,9 +134,13 @@ fun WalletName(
 }
 
 @Composable
-internal fun TransactionTime(date: LocalDateTime) {
+internal fun TransactionTime(date: LocalDateTime, showDate: Boolean) {
     Text(
-        text = date.format("H:mm"),
+        text = if (showDate) {
+            rowDate(date.toLocalDate(), LocalDate.now())
+        } else {
+            date.format("H:mm")
+        },
         style = transactionRowDetailStyle,
         color = transactionRowDetailColor,
         maxLines = 1

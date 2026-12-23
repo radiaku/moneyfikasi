@@ -13,7 +13,10 @@ import org.threeten.bp.LocalTime
 data class TransactionsState(
     val transactions: List<Transaction> = emptyList(),
     val scheduledPayments: List<ScheduledPayment> = emptyList(),
-    val itemsByDate: Map<String, List<TransactionListItem>> = emptyMap(),
+    val items: List<TransactionListItem> = emptyList(),
+    val order: TransactionOrder = TransactionOrder.NEWEST,
+    /** The [items] in the chosen [order]. */
+    val sections: List<TransactionListSection> = emptyList(),
     val isLoading: Boolean = false,
     val filter: TransactionDateFilter = TransactionDateFilter.MONTHLY,
     val categories: List<Category> = emptyList(),

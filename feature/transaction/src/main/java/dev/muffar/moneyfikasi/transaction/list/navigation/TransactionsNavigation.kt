@@ -36,6 +36,7 @@ fun NavGraphBuilder.transactionsNavigation(
             onShowFilterSheet = { event(TransactionsEvent.OnShowFilterSheet(it)) },
             onFilterCategories = { event(TransactionsEvent.OnFilterCategories(it)) },
             onFilterWallets = { event(TransactionsEvent.OnFilterWallets(it)) },
+            onOrderChange = { event(TransactionsEvent.OnOrderChange(it)) },
             onVisibilityClick = { event(TransactionsEvent.OnVisibilityClicked) },
             onApplyFilter = { event(TransactionsEvent.OnApplyFilter) }
         )

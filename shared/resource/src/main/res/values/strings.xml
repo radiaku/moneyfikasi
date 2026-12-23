@@ -168,6 +168,11 @@
     <string name="bill_reminder_text">%1$s: %2$s from %3$s</string>
     <string name="bill_reminder_short">%1$s needs %2$s more to cover it.</string>
 
+    <!-- The order of the transactions on Home -->
+    <string name="order_newest">Newest</string>
+    <string name="order_oldest">Oldest</string>
+    <string name="order_largest">Largest</string>
+
     <!-- Spending patterns -->
     <string name="spending_patterns">Spending patterns</string>
     <string name="spending_this_month">This month so far</string>

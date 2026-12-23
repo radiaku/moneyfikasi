@@ -38,6 +38,18 @@ class DayTitleTest {
         assertTitle(LocalDate.of(2026, 12, 31), newYear, RelativeDay.YESTERDAY, "Thu, 31 Dec 2026")
     }
 
+    @Test
+    fun `a row shows the year only when it is not the current one`() {
+        val phoneLocale = Locale.getDefault()
+        Locale.setDefault(Locale.ENGLISH)
+        try {
+            assertEquals("5 Dec", rowDate(LocalDate.of(2026, 12, 5), today))
+            assertEquals("5 Dec 2025", rowDate(LocalDate.of(2025, 12, 5), today))
+        } finally {
+            Locale.setDefault(phoneLocale)
+        }
+    }
+
     private fun assertTitle(
         date: LocalDate,
         today: LocalDate,

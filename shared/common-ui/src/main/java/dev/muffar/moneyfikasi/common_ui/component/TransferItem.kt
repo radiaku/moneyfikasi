@@ -27,6 +27,7 @@ import java.util.UUID
 fun TransferItem(
     modifier: Modifier = Modifier,
     transfer: Transfer,
+    showDate: Boolean = false,
     onClick: (UUID) -> Unit,
 ) {
     TransactionRow(
@@ -52,7 +53,7 @@ fun TransferItem(
                 modifier = Modifier.weight(1f, fill = false),
                 wallet = transfer.to
             )
-            TransactionTime(transfer.date)
+            TransactionTime(transfer.date, showDate)
         }
     )
 }

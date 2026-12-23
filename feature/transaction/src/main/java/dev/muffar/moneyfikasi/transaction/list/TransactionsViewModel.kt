@@ -16,7 +16,6 @@ import dev.muffar.moneyfikasi.domain.transfer.Transfer
 import dev.muffar.moneyfikasi.domain.transfer.TransferUseCases
 import dev.muffar.moneyfikasi.domain.wallet.WalletUseCases
 import dev.muffar.moneyfikasi.domain.transaction.TransactionDateFilter
-import dev.muffar.moneyfikasi.utils.format
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -63,6 +62,7 @@ class TransactionsViewModel @Inject constructor(
             is TransactionsEvent.OnShowFilterSheet -> onShowFilterSheet(event.show)
             is TransactionsEvent.OnFilterCategories -> onFilterCategories(event.categories)
             is TransactionsEvent.OnFilterWallets -> onFilterWallets(event.wallets)
+            is TransactionsEvent.OnOrderChange -> onOrderChange(event.order)
             is TransactionsEvent.OnVisibilityClicked -> onVisibilityClicked()
             is TransactionsEvent.OnApplyFilter -> reloadTransactions()
         }
@@ -104,11 +104,13 @@ class TransactionsViewModel @Inject constructor(
                         .sumOf { it.recurring.amount }
                     val overviewIncome = recordedIncome + scheduledIncome
                     val overviewExpense = recordedExpense + scheduledExpense
+                    val items = listItems(transactions, transfers, scheduled)
                     _state.update { state ->
                         state.copy(
                             transactions = transactions,
                             scheduledPayments = scheduled,
-                            itemsByDate = groupByDate(transactions, transfers, scheduled),
+                            items = items,
+                            sections = items.inOrder(state.order),
                             isLoading = false,
                             overviewIncome = overviewIncome,
                             overviewExpense = overviewExpense,
@@ -134,25 +136,15 @@ class TransactionsViewModel @Inject constructor(
     private fun Long.toLocalDate(): LocalDate =
         Instant.ofEpochMilli(this).atZone(ZoneId.systemDefault()).toLocalDate()
 
-    /**
-     * Newest day first. Within a day, what already happened comes first, newest on top, and then
-     * the scheduled payments. A transfer comes before its fee, which has the same time.
-     */
-    private fun groupByDate(
+    /** A transfer goes before its fee, which has the same time. */
+    private fun listItems(
         transactions: List<Transaction>,
         transfers: List<Transfer>,
         scheduled: List<ScheduledPayment>,
-    ): Map<String, List<TransactionListItem>> {
-        val items = transfers.map { TransactionListItem.Transferred(it) } +
+    ): List<TransactionListItem> =
+        transfers.map { TransactionListItem.Transferred(it) } +
             transactions.map { TransactionListItem.Recorded(it) } +
             scheduled.map { TransactionListItem.Scheduled(it) }
-        val rowOrder = compareBy<TransactionListItem> { it is TransactionListItem.Scheduled }
-            .thenByDescending { it.date }
-        return items
-            .groupBy { it.date.format("yyyy-MM-dd") }
-            .toSortedMap(compareByDescending { it })
-            .mapValues { (_, day) -> day.sortedWith(rowOrder) }
-    }
 
     private fun loadCategories() {
         viewModelScope.launch {
@@ -221,6 +213,10 @@ class TransactionsViewModel @Inject constructor(
 
     private fun onFilterWallets(wallets: Set<Wallet>) {
         _state.update { it.copy(selectedWallets = wallets) }
+    }
+
+    private fun onOrderChange(order: TransactionOrder) {
+        _state.update { it.copy(order = order, sections = it.items.inOrder(order)) }
     }
 
     private fun onVisibilityClicked() {

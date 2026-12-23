@@ -25,6 +25,7 @@ import dev.muffar.moneyfikasi.domain.category.Category
 import dev.muffar.moneyfikasi.domain.recurring.ScheduledPayment
 import dev.muffar.moneyfikasi.resource.R
 import java.util.UUID
+import org.threeten.bp.LocalDate
 
 /**
  * A recurring payment that has not happened yet: a dashed icon, a grey amount and "Scheduled" in
@@ -34,6 +35,7 @@ import java.util.UUID
 fun ScheduledTransactionItem(
     modifier: Modifier = Modifier,
     payment: ScheduledPayment,
+    showDate: Boolean = false,
     onClick: (UUID) -> Unit,
 ) {
     val recurring = payment.recurring
@@ -50,7 +52,7 @@ fun ScheduledTransactionItem(
                 modifier = Modifier.weight(1f, fill = false),
                 wallet = recurring.wallet
             )
-            ScheduledLabel()
+            ScheduledLabel(date = if (showDate) payment.date else null)
         }
     )
 }
@@ -87,20 +89,22 @@ private fun ScheduledTransactionItemIcon(category: Category) {
     }
 }
 
+/** Says "Scheduled", or the [date] when there is one. The icon then says it to a screen reader. */
 @Composable
-private fun ScheduledLabel() {
+private fun ScheduledLabel(date: LocalDate?) {
+    val scheduled = stringResource(R.string.scheduled)
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         Icon(
             imageVector = Icons.Default.EventRepeat,
-            contentDescription = null,
+            contentDescription = scheduled.takeIf { date != null },
             tint = MaterialTheme.colorScheme.primary,
             modifier = Modifier.size(14.dp)
         )
         Text(
-            text = stringResource(R.string.scheduled),
+            text = date?.let { rowDate(it, LocalDate.now()) } ?: scheduled,
             style = transactionRowDetailStyle,
             color = MaterialTheme.colorScheme.primary,
             maxLines = 1

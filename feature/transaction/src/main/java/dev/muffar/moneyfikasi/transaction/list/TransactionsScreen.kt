@@ -44,6 +44,7 @@ fun TransactionsScreen(
     onFilterChanged: (TransactionDateFilter) -> Unit,
     onLocalDateTimeChange: (LocalDateTime) -> Unit,
     onDateRangeChange: (Long, Long) -> Unit,
+    onOrderChange: (TransactionOrder) -> Unit,
     onVisibilityClick: () -> Unit,
     onShowFilterSheet: (Boolean) -> Unit,
     onFilterCategories: (Set<Category>) -> Unit,
@@ -92,17 +93,15 @@ fun TransactionsScreen(
                 }
             )
 
-            if (state.itemsByDate.isNotEmpty()) {
-                val dates = state.itemsByDate.keys.toList()
-                val items = state.itemsByDate.values.toList()
-
+            if (state.sections.isNotEmpty()) {
                 TransactionsList(
-                    dates = dates,
-                    items = items,
+                    sections = state.sections,
+                    order = state.order,
                     overviewIncome = state.overviewIncome,
                     overviewExpense = state.overviewExpense,
                     scheduledIncome = state.scheduledIncome,
                     scheduledExpense = state.scheduledExpense,
+                    onOrderChange = onOrderChange,
                     onItemClick = onTransactionItemClick,
                     onTransferItemClick = onTransferItemClick,
                     onScheduledItemClick = onScheduledItemClick

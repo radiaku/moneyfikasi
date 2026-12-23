@@ -20,6 +20,15 @@ fun <T> LazyListScope.transactionDay(
     row: @Composable (T) -> Unit,
 ) {
     stickyHeader { header() }
+    transactionRows(items, key, row)
+}
+
+/** The rows of a transactions list, with a line between them. */
+fun <T> LazyListScope.transactionRows(
+    items: List<T>,
+    key: (T) -> Any,
+    row: @Composable (T) -> Unit,
+) {
     itemsIndexed(
         items = items,
         key = { _, item -> key(item) }

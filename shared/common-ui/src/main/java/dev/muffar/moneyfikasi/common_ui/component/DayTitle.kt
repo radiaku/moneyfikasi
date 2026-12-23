@@ -1,6 +1,7 @@
 package dev.muffar.moneyfikasi.common_ui.component
 
 import org.threeten.bp.LocalDate
+import org.threeten.bp.format.DateTimeFormatter
 
 internal enum class RelativeDay { TODAY, YESTERDAY }
 
@@ -21,6 +22,12 @@ internal fun dayTitle(date: LocalDate, today: LocalDate): DayTitle {
         else -> null
     }
     val weekday = if (relativeDay == null) "" else "EEE, "
-    val year = if (date.year == today.year) "" else " yyyy"
-    return DayTitle(relativeDay, "${weekday}d MMM$year")
+    return DayTitle(relativeDay, weekday + datePattern(date, today))
 }
+
+/** The date on a row that isn't under a day header. */
+internal fun rowDate(date: LocalDate, today: LocalDate): String =
+    date.format(DateTimeFormatter.ofPattern(datePattern(date, today)))
+
+private fun datePattern(date: LocalDate, today: LocalDate): String =
+    if (date.year == today.year) "d MMM" else "d MMM yyyy"
