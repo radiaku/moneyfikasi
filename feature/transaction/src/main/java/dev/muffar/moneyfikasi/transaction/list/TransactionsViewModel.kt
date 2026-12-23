@@ -7,6 +7,8 @@ import dev.muffar.moneyfikasi.domain.category.Category
 import dev.muffar.moneyfikasi.domain.transaction.TransactionType
 import dev.muffar.moneyfikasi.domain.wallet.Wallet
 import dev.muffar.moneyfikasi.domain.category.CategoryUseCases
+import dev.muffar.moneyfikasi.domain.debt.DebtMovement
+import dev.muffar.moneyfikasi.domain.debt.DebtUseCases
 import dev.muffar.moneyfikasi.domain.preferences.PreferencesUseCases
 import dev.muffar.moneyfikasi.domain.recurring.RecurringTransactionUseCases
 import dev.muffar.moneyfikasi.domain.recurring.ScheduledPayment
@@ -40,6 +42,7 @@ class TransactionsViewModel @Inject constructor(
     private val preferenceUseCases: PreferencesUseCases,
     private val recurringUseCases: RecurringTransactionUseCases,
     private val transferUseCases: TransferUseCases,
+    private val debtUseCases: DebtUseCases,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(TransactionsState())
@@ -88,10 +91,17 @@ class TransactionsViewModel @Inject constructor(
                     categories,
                     wallets
                 ),
-                loadTransfers(current)
-            ) { transactions, scheduled, transfers -> Triple(transactions, scheduled, transfers) }
+                loadTransfers(current),
+                loadDebtMovements(current)
+            ) { transactions, scheduled, transfers, debtMovements ->
+                Triple(
+                    transactions,
+                    scheduled,
+                    listItems(transactions, transfers, debtMovements, scheduled)
+                )
+            }
                 .onStart { _state.update { it.copy(isLoading = true) } }
-                .collectLatest { (transactions, scheduled, transfers) ->
+                .collectLatest { (transactions, scheduled, items) ->
                     val recordedIncome = transactions.filter { it.type == TransactionType.INCOME }
                         .sumOf { it.amount }
                     val recordedExpense = transactions.filter { it.type == TransactionType.EXPENSE }
@@ -104,7 +114,6 @@ class TransactionsViewModel @Inject constructor(
                         .sumOf { it.recurring.amount }
                     val overviewIncome = recordedIncome + scheduledIncome
                     val overviewExpense = recordedExpense + scheduledExpense
-                    val items = listItems(transactions, transfers, scheduled)
                     _state.update { state ->
                         state.copy(
                             transactions = transactions,
@@ -133,6 +142,16 @@ class TransactionsViewModel @Inject constructor(
         )
     }
 
+    /** Hidden by a category filter, for the same reason. */
+    private fun loadDebtMovements(state: TransactionsState): Flow<List<DebtMovement>> {
+        if (state.isCategoriesFiltered) return flowOf(emptyList())
+        return debtUseCases.getDebtMovements(
+            state.startDateRange.toLocalDate(),
+            state.endDateRange.toLocalDate(),
+            state.selectedWallets
+        )
+    }
+
     private fun Long.toLocalDate(): LocalDate =
         Instant.ofEpochMilli(this).atZone(ZoneId.systemDefault()).toLocalDate()
 
@@ -140,9 +159,11 @@ class TransactionsViewModel @Inject constructor(
     private fun listItems(
         transactions: List<Transaction>,
         transfers: List<Transfer>,
+        debtMovements: List<DebtMovement>,
         scheduled: List<ScheduledPayment>,
     ): List<TransactionListItem> =
         transfers.map { TransactionListItem.Transferred(it) } +
+            debtMovements.map { TransactionListItem.DebtMoved(it) } +
             transactions.map { TransactionListItem.Recorded(it) } +
             scheduled.map { TransactionListItem.Scheduled(it) }
 

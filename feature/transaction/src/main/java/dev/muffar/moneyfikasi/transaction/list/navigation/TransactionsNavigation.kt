@@ -15,6 +15,7 @@ import java.util.UUID
 fun NavGraphBuilder.transactionsNavigation(
     onNavigateToTransactionDetail: (UUID) -> Unit,
     onNavigateToEditTransfer: (UUID) -> Unit,
+    onNavigateToDebt: (UUID) -> Unit,
     onNavigateToEditRecurring: (UUID) -> Unit,
 ) {
     composable(Screen.Transactions.route) {
@@ -27,6 +28,7 @@ fun NavGraphBuilder.transactionsNavigation(
             state = state,
             onTransactionItemClick = onNavigateToTransactionDetail,
             onTransferItemClick = onNavigateToEditTransfer,
+            onDebtItemClick = onNavigateToDebt,
             onScheduledItemClick = onNavigateToEditRecurring,
             onFilterChanged = { event(TransactionsEvent.OnFilterChanged(it)) },
             onLocalDateTimeChange = { event(TransactionsEvent.OnLocalDateTimeChange(it)) },

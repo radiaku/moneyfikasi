@@ -27,6 +27,9 @@ The screenshots are from the original version, so they don't show recurring tran
   "4 of 12 paid". You can pause, resume or delete an item at any time.
 - **Transfers.** Move money from one wallet to another in one entry, with an optional admin fee. Only the
   fee counts as an expense.
+- **Debts.** Record money you borrowed or lent, with part payments and an optional due date, and see
+  what is left. Wallet balances change, but it never counts as income or an expense. Open it from
+  Settings.
 - **Scheduled payments.** Upcoming payments appear in the transactions list, marked "Scheduled". They count
   in the period's income and expense totals, with the scheduled part shown separately. Wallet
   balances change only when a payment is really recorded.
@@ -76,7 +79,7 @@ phone with Android 7.0 or newer.
 ```
 app/                 application, main activity, root navigation
 feature/             one module per screen area
-  transaction/  recurring/  statistic/  search/
+  transaction/  recurring/  debt/  statistic/  search/
   wallet/  category/  settings/  backup_restore/
 shared/
   domain/            models, rules and use cases, one package per domain

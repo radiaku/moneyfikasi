@@ -1,16 +1,19 @@
 package dev.muffar.moneyfikasi
 
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
 import dev.muffar.moneyfikasi.backup_restore.navigation.backupRestoreNavGraph
 import dev.muffar.moneyfikasi.backup_restore.navigation.toBackupRestoreScreen
 import dev.muffar.moneyfikasi.category.add_edit.navigation.toAddEditCategoryScreen
 import dev.muffar.moneyfikasi.category.categoriesNavGraph
 import dev.muffar.moneyfikasi.category.list.navigation.toCategoriesScreen
+import dev.muffar.moneyfikasi.debt.add_edit.navigation.toAddEditDebtScreen
+import dev.muffar.moneyfikasi.debt.debtNavGraph
+import dev.muffar.moneyfikasi.debt.detail.navigation.toDebtDetailScreen
+import dev.muffar.moneyfikasi.debt.list.navigation.toDebtsScreen
+import dev.muffar.moneyfikasi.debt.payment.navigation.toDebtPaymentScreen
 import dev.muffar.moneyfikasi.navigation.Screen
 import dev.muffar.moneyfikasi.domain.transaction.TransactionType
 import dev.muffar.moneyfikasi.recurring.add_edit.navigation.toAddEditRecurringTransactionScreen
@@ -51,7 +54,8 @@ fun RootNavigation(
             onNavigateToAddWallet = { navController.toAddEditWalletScreen() },
             onNavigateToAddCategory = { navController.toAddEditCategoryScreen(it) },
             onNavigateToEditRecurring = { navController.toAddEditRecurringTransactionScreen(it) },
-            onNavigateToEditTransfer = { navController.toEditTransferScreen(it) }
+            onNavigateToEditTransfer = { navController.toEditTransferScreen(it) },
+            onNavigateToDebt = { navController.toDebtDetailScreen(it) }
         )
 
         val dateRange = navController.previousBackStackEntry
@@ -77,15 +81,12 @@ fun RootNavigation(
             onNavigateToTransactionDetail = { navController.toTransactionDetail(it) },
         )
 
-        composable(Screen.Debt.route) {
-            Text("Debt")
-        }
-
         settingsNavGraph(
             navigateToWallets = { navController.toWalletsScreen() },
             navigateToCategories = { navController.toCategoriesScreen() },
             navigateToRecurring = { navController.toRecurringTransactionsScreen() },
             navigateToBillReminders = { navController.toBillRemindersScreen() },
+            navigateToDebts = { navController.toDebtsScreen() },
             navigateToBackupRestore = { navController.toBackupRestoreScreen() },
             navigateBack = { navController.navigateUp() }
         )
@@ -97,6 +98,17 @@ fun RootNavigation(
             navigateToEditRecurring = { navController.toAddEditRecurringTransactionScreen(it) },
             navigateToAddWallet = { navController.toAddEditWalletScreen() },
             navigateToAddCategory = { navController.toAddEditCategoryScreen(it) },
+            navigateBack = { navController.navigateUp() }
+        )
+
+        debtNavGraph(
+            navigateToDebt = { navController.toDebtDetailScreen(it) },
+            navigateToAddDebt = { navController.toAddEditDebtScreen() },
+            navigateToEditDebt = { navController.toAddEditDebtScreen(it) },
+            navigateToPayment = { debtId, paymentId ->
+                navController.toDebtPaymentScreen(debtId, paymentId)
+            },
+            navigateToAddWallet = { navController.toAddEditWalletScreen() },
             navigateBack = { navController.navigateUp() }
         )
 

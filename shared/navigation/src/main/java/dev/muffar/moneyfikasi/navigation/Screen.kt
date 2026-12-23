@@ -7,8 +7,6 @@ import java.util.UUID
 sealed class Screen(val route: String) {
     data object Main : Screen("main")
 
-    data object Debt : Screen("debt")
-
     data object Search : Screen("search")
     data object Settings : Screen("settings")
 
@@ -43,6 +41,31 @@ sealed class Screen(val route: String) {
     }
 
     data object BillReminders : Screen("bill_reminders")
+
+    data object Debts : Screen("debts")
+    data object DebtDetail : Screen("debt_detail/{debt_id}") {
+        const val DEBT_ID = "debt_id"
+        fun routeWithArg(id: UUID): String {
+            return "debt_detail/$id"
+        }
+    }
+
+    data object AddEditDebt : Screen("add_edit_debt?debt_id={debt_id}") {
+        const val DEBT_ID = "debt_id"
+        fun routeWithArg(id: UUID? = null): String {
+            val debtId = id?.toString() ?: ""
+            return "add_edit_debt?$DEBT_ID=$debtId"
+        }
+    }
+
+    data object DebtPayment : Screen("debt_payment/{debt_id}?payment_id={payment_id}") {
+        const val DEBT_ID = "debt_id"
+        const val PAYMENT_ID = "payment_id"
+        fun routeWithArg(debtId: UUID, id: UUID? = null): String {
+            val paymentId = id?.toString() ?: ""
+            return "debt_payment/$debtId?$PAYMENT_ID=$paymentId"
+        }
+    }
 
     data object Transactions : Screen("transactions")
     data object AddEditTransaction :

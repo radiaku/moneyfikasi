@@ -16,12 +16,14 @@ fun NavGraphBuilder.transactionsNavGraph(
     onNavigateToAddCategory : (CategoryType) -> Unit,
     onNavigateToEditRecurring: (UUID) -> Unit,
     onNavigateToEditTransfer: (UUID) -> Unit,
+    onNavigateToDebt: (UUID) -> Unit,
     onNavigateBack: () -> Unit,
 ) {
 
     transactionsNavigation(
         onNavigateToTransactionDetail = onNavigateToTransactionDetail,
         onNavigateToEditTransfer = onNavigateToEditTransfer,
+        onNavigateToDebt = onNavigateToDebt,
         onNavigateToEditRecurring = onNavigateToEditRecurring
     )
 

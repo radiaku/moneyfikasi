@@ -1,11 +1,12 @@
 package dev.muffar.moneyfikasi.transaction.list
 
+import dev.muffar.moneyfikasi.domain.debt.DebtMovement
 import dev.muffar.moneyfikasi.domain.recurring.ScheduledPayment
 import dev.muffar.moneyfikasi.domain.transaction.Transaction
 import dev.muffar.moneyfikasi.domain.transfer.Transfer
 import org.threeten.bp.LocalDateTime
 
-/** A row of the transactions list: something that happened, a transfer, or a payment still to come. */
+/** A row of the transactions list: something that happened, or a payment still to come. */
 sealed interface TransactionListItem {
     val date: LocalDateTime
     val key: String
@@ -24,6 +25,13 @@ sealed interface TransactionListItem {
         override val date: LocalDateTime get() = transfer.date
         override val key: String get() = "transfer-${transfer.id}"
         override val amount: Double get() = transfer.amount
+    }
+
+    /** Never counted in a total either: what was borrowed or lent has to come back. */
+    data class DebtMoved(val movement: DebtMovement) : TransactionListItem {
+        override val date: LocalDateTime get() = movement.date
+        override val key: String get() = "debt-${movement.id}"
+        override val amount: Double get() = movement.amount
     }
 
     data class Scheduled(val payment: ScheduledPayment) : TransactionListItem {

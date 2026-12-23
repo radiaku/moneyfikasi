@@ -2,7 +2,6 @@
     <string name="app_name">Moneyfikasi</string>
     <string name="home_menu">Home</string>
     <string name="statistic_menu">Statistic</string>
-    <string name="debt_menu">Debt</string>
     <string name="search_menu">Search</string>
     <string name="settings_menu">Settings</string>
     <string name="backup_restore_menu">Backup &amp; Restore</string>
@@ -65,7 +64,7 @@
     <string name="no_wallets">No wallet created yet</string>
     <string name="disable_wallet">Disabled wallets will not be displayed when creating a transaction</string>
     <string name="delete_wallet">Delete Wallet</string>
-    <string name="delete_wallet_confirmation">Are you sure you want to delete this wallet? If you delete this wallet, all records related to this wallet will also be deleted.</string>
+    <string name="delete_wallet_confirmation">Are you sure you want to delete this wallet? If you delete this wallet, all records related to this wallet will also be deleted. Debts are kept.</string>
     <string name="wallet">Wallet</string>
     <string name="create_transaction">Create Transaction</string>
     <string name="amount">Amount</string>
@@ -201,4 +200,44 @@
     <string name="spending_categories_note">Untick a category to leave it out, such as a loan.</string>
     <string name="spending_left_out">Left out: %1$s</string>
     <string name="spending_nothing">No expenses to show</string>
+
+    <!-- Debts: money borrowed (utang) and lent (piutang) -->
+    <string name="debts">Debts</string>
+    <string name="debts_description">Money you owe and money owed to you</string>
+    <string name="no_debts">No debts yet. Add money you borrowed or lent, and record each time some of it is paid back.</string>
+    <string name="debt_borrowed_from">Borrowed from %1$s</string>
+    <string name="debt_lent_to">Lent to %1$s</string>
+    <string name="debt_paid_back">Paid back %1$s</string>
+    <string name="debt_got_back">%1$s paid back</string>
+    <string name="debt_you_owe">You owe</string>
+    <string name="debt_owed_to_you">Owed to you</string>
+    <string name="debt_of">of %1$s</string>
+    <string name="debt_left_of">left of %1$s</string>
+    <string name="debt_settled">Settled</string>
+    <string name="debt_due">Due %1$s</string>
+    <string name="debt_overdue">Overdue since %1$s</string>
+    <string name="debt_add">Add debt</string>
+    <string name="debt_edit">Edit debt</string>
+    <string name="debt_i_borrowed">I borrowed</string>
+    <string name="debt_i_lent">I lent</string>
+    <string name="debt_person_borrowed">Borrowed from</string>
+    <string name="debt_person_lent">Lent to</string>
+    <string name="debt_person_placeholder">Name of the person</string>
+    <string name="debt_monthly_note">Paying a fixed amount every month? Use Recurring transactions instead, so it isn\'t counted twice.</string>
+    <string name="debt_changes_wallet">Change a wallet\'s balance</string>
+    <string name="debt_changes_wallet_note">Turn this off if the balance is already right, such as for an old debt.</string>
+    <string name="debt_due_date">Due date (optional)</string>
+    <string name="debt_remove_due_date">Remove due date</string>
+    <string name="debt_no_wallet">No wallet changed</string>
+    <string name="debt_payment">Payment</string>
+    <string name="debt_payments">Payments</string>
+    <string name="debt_no_payments">Nothing paid back yet</string>
+    <string name="debt_add_payment">Add payment</string>
+    <string name="debt_payment_to">Pay back %1$s</string>
+    <string name="debt_payment_from">Payment from %1$s</string>
+    <string name="debt_pay_all">Everything left: %1$s</string>
+    <string name="debt_delete">Delete debt</string>
+    <string name="debt_delete_confirmation">Delete this debt and its payments? Every wallet goes back to what it had without them.</string>
+    <string name="debt_delete_payment">Delete payment</string>
+    <string name="debt_delete_payment_confirmation">Delete this payment? Its wallet goes back to what it had without it, and the amount is owed again.</string>
 </resources>

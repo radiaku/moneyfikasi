@@ -2,6 +2,8 @@ package dev.muffar.moneyfikasi.transaction.list
 
 import dev.muffar.moneyfikasi.domain.category.Category
 import dev.muffar.moneyfikasi.domain.category.CategoryType
+import dev.muffar.moneyfikasi.domain.debt.DebtMovement
+import dev.muffar.moneyfikasi.domain.debt.DebtMovementKind
 import dev.muffar.moneyfikasi.domain.recurring.RecurringTransaction
 import dev.muffar.moneyfikasi.domain.transaction.Transaction
 import dev.muffar.moneyfikasi.domain.transaction.TransactionType
@@ -35,6 +37,20 @@ class TransactionOrderTest {
             Transfer(UUID.randomUUID(), wallet, wallet, amount, date, name)
         )
 
+    private fun debtMoved(name: String, date: LocalDateTime, amount: Double) =
+        TransactionListItem.DebtMoved(
+            DebtMovement(
+                id = UUID.randomUUID(),
+                debtId = UUID.randomUUID(),
+                kind = DebtMovementKind.LENT,
+                person = "Budi",
+                amount = amount,
+                date = date,
+                wallet = wallet,
+                note = name,
+            )
+        )
+
     private fun scheduled(name: String, day: Int, amount: Double = 10.0): TransactionListItem {
         val date = LocalDate.of(2024, 1, day)
         val recurring = RecurringTransaction(
@@ -56,6 +72,7 @@ class TransactionOrderTest {
         get() = when (this) {
             is TransactionListItem.Recorded -> transaction.note
             is TransactionListItem.Transferred -> transfer.note
+            is TransactionListItem.DebtMoved -> movement.note
             is TransactionListItem.Scheduled -> payment.recurring.name
         }
 
@@ -109,11 +126,15 @@ class TransactionOrderTest {
             recorded("lunch", at(5, 12), 45.0),
             recorded("salary", at(1, 8), 5000.0, TransactionType.INCOME),
             transferred("top up", at(9, 7), 200.0),
+            debtMoved("lent", at(12, 7), 750.0),
             scheduled("loan", 20, 850.0),
         )
         val section = items.inOrder(TransactionOrder.LARGEST).single()
         assertNull(section.day)
-        assertEquals(listOf("salary", "loan", "top up", "lunch"), section.items.map { it.name })
+        assertEquals(
+            listOf("salary", "loan", "lent", "top up", "lunch"),
+            section.items.map { it.name }
+        )
     }
 
     @Test

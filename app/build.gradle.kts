@@ -84,6 +84,7 @@ dependencies {
     implementation(projects.feature.category)
     implementation(projects.feature.wallet)
     implementation(projects.feature.recurring)
+    implementation(projects.feature.debt)
     implementation(projects.feature.statistic)
     implementation(projects.feature.search)
     implementation(projects.feature.backupRestore)

@@ -40,6 +40,7 @@ fun TransactionsScreen(
     state: TransactionsState,
     onTransactionItemClick: (UUID) -> Unit,
     onTransferItemClick: (UUID) -> Unit,
+    onDebtItemClick: (UUID) -> Unit,
     onScheduledItemClick: (UUID) -> Unit,
     onFilterChanged: (TransactionDateFilter) -> Unit,
     onLocalDateTimeChange: (LocalDateTime) -> Unit,
@@ -104,6 +105,7 @@ fun TransactionsScreen(
                     onOrderChange = onOrderChange,
                     onItemClick = onTransactionItemClick,
                     onTransferItemClick = onTransferItemClick,
+                    onDebtItemClick = onDebtItemClick,
                     onScheduledItemClick = onScheduledItemClick
                 )
             } else {

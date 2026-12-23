@@ -5,6 +5,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import dev.muffar.moneyfikasi.common_ui.component.DebtMovementItem
 import dev.muffar.moneyfikasi.common_ui.component.GroupTransactionHeader
 import dev.muffar.moneyfikasi.common_ui.component.ScheduledTransactionItem
 import dev.muffar.moneyfikasi.common_ui.component.TransactionItem
@@ -28,6 +29,7 @@ fun TransactionsList(
     onOrderChange: (TransactionOrder) -> Unit,
     onItemClick: (UUID) -> Unit,
     onTransferItemClick: (UUID) -> Unit,
+    onDebtItemClick: (UUID) -> Unit,
     onScheduledItemClick: (UUID) -> Unit,
 ) {
     LazyColumn(
@@ -54,6 +56,7 @@ fun TransactionsList(
                     showDate = section.day == null,
                     onItemClick = onItemClick,
                     onTransferItemClick = onTransferItemClick,
+                    onDebtItemClick = onDebtItemClick,
                     onScheduledItemClick = onScheduledItemClick
                 )
             }
@@ -89,6 +92,7 @@ private fun TransactionsListRow(
     showDate: Boolean,
     onItemClick: (UUID) -> Unit,
     onTransferItemClick: (UUID) -> Unit,
+    onDebtItemClick: (UUID) -> Unit,
     onScheduledItemClick: (UUID) -> Unit,
 ) {
     when (item) {
@@ -102,6 +106,12 @@ private fun TransactionsListRow(
             transfer = item.transfer,
             showDate = showDate,
             onClick = onTransferItemClick
+        )
+
+        is TransactionListItem.DebtMoved -> DebtMovementItem(
+            movement = item.movement,
+            showDate = showDate,
+            onClick = onDebtItemClick
         )
 
         is TransactionListItem.Scheduled -> ScheduledTransactionItem(

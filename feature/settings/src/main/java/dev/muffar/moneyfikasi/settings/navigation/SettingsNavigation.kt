@@ -15,6 +15,7 @@ fun NavGraphBuilder.settingsNavGraph(
     navigateToCategories: () -> Unit,
     navigateToRecurring: () -> Unit,
     navigateToBillReminders: () -> Unit,
+    navigateToDebts: () -> Unit,
     navigateToBackupRestore: () -> Unit,
     navigateBack: () -> Unit,
 ) {
@@ -29,6 +30,7 @@ fun NavGraphBuilder.settingsNavGraph(
             onCategoriesClick = navigateToCategories,
             onRecurringClick = navigateToRecurring,
             onBillRemindersClick = navigateToBillReminders,
+            onDebtsClick = navigateToDebts,
             onBackupRestoreClick = navigateToBackupRestore
         )
     }
