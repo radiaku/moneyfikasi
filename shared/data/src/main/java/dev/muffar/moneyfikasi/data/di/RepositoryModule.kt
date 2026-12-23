@@ -10,6 +10,8 @@ import dev.muffar.moneyfikasi.data.db.MoneyfikasiDatabase
 import dev.muffar.moneyfikasi.data.category.CategoryDao
 import dev.muffar.moneyfikasi.data.recurring.RecurringTransactionDao
 import dev.muffar.moneyfikasi.data.transaction.TransactionDao
+import dev.muffar.moneyfikasi.data.transfer.TransferDao
+import dev.muffar.moneyfikasi.data.transfer.TransferRepositoryImpl
 import dev.muffar.moneyfikasi.data.wallet.WalletDao
 import dev.muffar.moneyfikasi.data.preferences.PreferencesManager
 import dev.muffar.moneyfikasi.data.backup.BackupRestoreRepositoryImpl
@@ -23,6 +25,7 @@ import dev.muffar.moneyfikasi.domain.category.CategoryRepository
 import dev.muffar.moneyfikasi.domain.preferences.PreferencesRepository
 import dev.muffar.moneyfikasi.domain.recurring.RecurringTransactionRepository
 import dev.muffar.moneyfikasi.domain.transaction.TransactionRepository
+import dev.muffar.moneyfikasi.domain.transfer.TransferRepository
 import dev.muffar.moneyfikasi.domain.wallet.WalletRepository
 import javax.inject.Singleton
 
@@ -54,6 +57,12 @@ object RepositoryModule {
         recurringTransactionDao: RecurringTransactionDao,
     ): RecurringTransactionRepository {
         return RecurringTransactionRepositoryImpl(recurringTransactionDao)
+    }
+
+    @Provides
+    @Singleton
+    fun provideTransferRepository(transferDao: TransferDao): TransferRepository {
+        return TransferRepositoryImpl(transferDao)
     }
 
     @Provides

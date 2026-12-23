@@ -39,5 +39,9 @@ object RoomDatabaseModule {
 
     @Provides
     @Singleton
+    fun provideTransferDao(db: MoneyfikasiDatabase) = db.transferDao()
+
+    @Provides
+    @Singleton
     fun provideLoanDao(db: MoneyfikasiDatabase) = db.loanDao()
 }

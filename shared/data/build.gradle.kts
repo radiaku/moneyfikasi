@@ -42,6 +42,8 @@ dependencies {
 
     implementation(libs.threetenabp)
 
+    testImplementation(libs.junit)
+
     implementation(libs.androidx.datastore)
 
     implementation(libs.androidx.work.runtime.ktx)
