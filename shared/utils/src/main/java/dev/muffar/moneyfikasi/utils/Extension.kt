@@ -1,6 +1,8 @@
 package dev.muffar.moneyfikasi.utils
 
 import org.threeten.bp.DayOfWeek
+import org.threeten.bp.Instant
+import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalDateTime
 import org.threeten.bp.Month
 import org.threeten.bp.ZoneId
@@ -68,6 +70,13 @@ fun String.filterAmount(): String? {
 fun LocalDateTime.toMilliseconds(): Long {
     return atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
 }
+
+/** The day these milliseconds fall on. */
+fun Long.toLocalDate(): LocalDate =
+    Instant.ofEpochMilli(this).atZone(ZoneId.systemDefault()).toLocalDate()
+
+/** The last day of a period that ends at these milliseconds. Null for "All", which has no end. */
+fun Long.toLastDay(): LocalDate? = if (this == Long.MAX_VALUE) null else toLocalDate()
 
 fun String.capitalize(): String {
     return lowercase().replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() }

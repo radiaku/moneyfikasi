@@ -112,4 +112,20 @@ class ScheduledPaymentsTest {
         assertEquals(result.map { it.date }.sorted(), result.map { it.date })
         assertEquals("B", result.first().recurring.name)
     }
+
+    @Test
+    fun useCase_withoutAnEnd_stopsAtTheEndOfThisMonth() {
+        val salary = testRecurring(name = "Salary", dayOfMonth = 25, nextDate = d(2024, 1, 25))
+        val loan = testRecurring(name = "Loan", dayOfMonth = 31, nextDate = d(2024, 1, 31), totalPayments = 4)
+        val repo = FakeRecurringTransactionRepository(listOf(salary, loan))
+        val result = runBlocking {
+            GetScheduledPayments(repo)(
+                d(-1000, 1, 1), null, d(2024, 1, 10), emptySet(), emptySet()
+            ).first()
+        }
+        assertEquals(
+            listOf("Salary" to d(2024, 1, 25), "Loan" to d(2024, 1, 31)),
+            result.map { it.recurring.name to it.date }
+        )
+    }
 }

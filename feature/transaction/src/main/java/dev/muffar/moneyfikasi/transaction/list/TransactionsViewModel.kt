@@ -18,6 +18,8 @@ import dev.muffar.moneyfikasi.domain.transfer.Transfer
 import dev.muffar.moneyfikasi.domain.transfer.TransferUseCases
 import dev.muffar.moneyfikasi.domain.wallet.WalletUseCases
 import dev.muffar.moneyfikasi.domain.transaction.TransactionDateFilter
+import dev.muffar.moneyfikasi.utils.toLastDay
+import dev.muffar.moneyfikasi.utils.toLocalDate
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -28,10 +30,8 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import org.threeten.bp.Instant
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalDateTime
-import org.threeten.bp.ZoneId
 import javax.inject.Inject
 
 @HiltViewModel
@@ -86,7 +86,7 @@ class TransactionsViewModel @Inject constructor(
                 ),
                 recurringUseCases.getScheduledPayments(
                     current.startDateRange.toLocalDate(),
-                    current.endDateRange.toLocalDate(),
+                    current.endDateRange.toLastDay(),
                     LocalDate.now(),
                     categories,
                     wallets
@@ -151,9 +151,6 @@ class TransactionsViewModel @Inject constructor(
             state.selectedWallets
         )
     }
-
-    private fun Long.toLocalDate(): LocalDate =
-        Instant.ofEpochMilli(this).atZone(ZoneId.systemDefault()).toLocalDate()
 
     /** A transfer goes before its fee, which has the same time. */
     private fun listItems(
