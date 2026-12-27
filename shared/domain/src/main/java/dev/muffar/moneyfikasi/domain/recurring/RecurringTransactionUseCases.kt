@@ -8,4 +8,5 @@ data class RecurringTransactionUseCases(
     val setRecurringTransactionActive: SetRecurringTransactionActive,
     val getScheduledPayments: GetScheduledPayments,
     val addDueRecurringTransactions: AddDueRecurringTransactions,
+    val recordScheduledPayment: RecordScheduledPayment,
 )

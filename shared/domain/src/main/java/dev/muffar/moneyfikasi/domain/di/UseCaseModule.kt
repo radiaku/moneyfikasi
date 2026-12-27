@@ -43,6 +43,7 @@ import dev.muffar.moneyfikasi.domain.recurring.GetRecurringTransactionById
 import dev.muffar.moneyfikasi.domain.recurring.GetRecurringTransactions
 import dev.muffar.moneyfikasi.domain.recurring.GetScheduledPayments
 import dev.muffar.moneyfikasi.domain.recurring.RecurringTransactionUseCases
+import dev.muffar.moneyfikasi.domain.recurring.RecordScheduledPayment
 import dev.muffar.moneyfikasi.domain.recurring.SaveRecurringTransaction
 import dev.muffar.moneyfikasi.domain.recurring.SetRecurringTransactionActive
 import dev.muffar.moneyfikasi.domain.reminder.BillNotifier
@@ -142,6 +143,7 @@ object UseCaseModule {
         setRecurringTransactionActive = SetRecurringTransactionActive(recurringTransactionRepository),
         getScheduledPayments = GetScheduledPayments(recurringTransactionRepository),
         addDueRecurringTransactions = AddDueRecurringTransactions(recurringTransactionRepository),
+        recordScheduledPayment = RecordScheduledPayment(recurringTransactionRepository),
     )
 
     @Provides
