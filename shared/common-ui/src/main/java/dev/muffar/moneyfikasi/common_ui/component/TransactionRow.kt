@@ -1,7 +1,8 @@
 package dev.muffar.moneyfikasi.common_ui.component
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -48,6 +49,7 @@ internal fun rowTitle(name: String, note: String?): String =
  * The layout every row of a transactions list shares: the title (see [rowTitle]) on the left, amount
  * and [details] (the wallet and when) on the right.
  */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun TransactionRow(
     modifier: Modifier = Modifier,
@@ -56,6 +58,7 @@ internal fun TransactionRow(
     amount: String,
     amountColor: Color,
     onClick: () -> Unit,
+    onLongClick: (() -> Unit)? = null,
     icon: @Composable () -> Unit,
     details: @Composable RowScope.() -> Unit,
 ) {
@@ -64,7 +67,7 @@ internal fun TransactionRow(
         modifier = modifier
             .fillMaxWidth()
             .background(MaterialTheme.colorScheme.surface)
-            .clickable(onClick = onClick)
+            .combinedClickable(onClick = onClick, onLongClick = onLongClick)
             .padding(horizontal = 16.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {

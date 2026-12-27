@@ -1,9 +1,15 @@
 package dev.muffar.moneyfikasi.transaction.list.component
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import dev.muffar.moneyfikasi.common_ui.component.DebtMovementItem
 import dev.muffar.moneyfikasi.common_ui.component.GroupTransactionHeader
@@ -12,6 +18,8 @@ import dev.muffar.moneyfikasi.common_ui.component.TransactionItem
 import dev.muffar.moneyfikasi.common_ui.component.TransferItem
 import dev.muffar.moneyfikasi.common_ui.component.transactionDay
 import dev.muffar.moneyfikasi.common_ui.component.transactionRows
+import dev.muffar.moneyfikasi.domain.recurring.ScheduledPayment
+import dev.muffar.moneyfikasi.resource.R
 import dev.muffar.moneyfikasi.transaction.list.TransactionListItem
 import dev.muffar.moneyfikasi.transaction.list.TransactionListSection
 import dev.muffar.moneyfikasi.transaction.list.TransactionOrder
@@ -26,11 +34,15 @@ fun TransactionsList(
     overviewExpense: Double,
     scheduledIncome: Double,
     scheduledExpense: Double,
+    scheduledMenuPayment: ScheduledPayment?,
     onOrderChange: (TransactionOrder) -> Unit,
     onItemClick: (UUID) -> Unit,
     onTransferItemClick: (UUID) -> Unit,
     onDebtItemClick: (UUID) -> Unit,
     onScheduledItemClick: (UUID) -> Unit,
+    onScheduledItemLongClick: (ScheduledPayment) -> Unit,
+    onScheduledMenuDismiss: () -> Unit,
+    onRecordScheduledClick: (ScheduledPayment) -> Unit,
 ) {
     LazyColumn(
         modifier = modifier,
@@ -57,7 +69,11 @@ fun TransactionsList(
                     onItemClick = onItemClick,
                     onTransferItemClick = onTransferItemClick,
                     onDebtItemClick = onDebtItemClick,
-                    onScheduledItemClick = onScheduledItemClick
+                    onScheduledItemClick = onScheduledItemClick,
+                    scheduledMenuPayment = scheduledMenuPayment,
+                    onScheduledItemLongClick = onScheduledItemLongClick,
+                    onScheduledMenuDismiss = onScheduledMenuDismiss,
+                    onRecordScheduledClick = onRecordScheduledClick,
                 )
             }
             if (section.day == null) {
@@ -94,6 +110,10 @@ private fun TransactionsListRow(
     onTransferItemClick: (UUID) -> Unit,
     onDebtItemClick: (UUID) -> Unit,
     onScheduledItemClick: (UUID) -> Unit,
+    scheduledMenuPayment: ScheduledPayment?,
+    onScheduledItemLongClick: (ScheduledPayment) -> Unit,
+    onScheduledMenuDismiss: () -> Unit,
+    onRecordScheduledClick: (ScheduledPayment) -> Unit,
 ) {
     when (item) {
         is TransactionListItem.Recorded -> TransactionItem(
@@ -114,10 +134,22 @@ private fun TransactionsListRow(
             onClick = onDebtItemClick
         )
 
-        is TransactionListItem.Scheduled -> ScheduledTransactionItem(
-            payment = item.payment,
-            showDate = showDate,
-            onClick = onScheduledItemClick
-        )
+        is TransactionListItem.Scheduled -> Box(modifier = Modifier.fillMaxWidth()) {
+            ScheduledTransactionItem(
+                payment = item.payment,
+                showDate = showDate,
+                onClick = onScheduledItemClick,
+                onLongClick = { onScheduledItemLongClick(item.payment) }
+            )
+            DropdownMenu(
+                expanded = scheduledMenuPayment == item.payment,
+                onDismissRequest = onScheduledMenuDismiss
+            ) {
+                DropdownMenuItem(
+                    text = { Text(text = stringResource(R.string.record_now)) },
+                    onClick = { onRecordScheduledClick(item.payment) }
+                )
+            }
+        }
     }
 }

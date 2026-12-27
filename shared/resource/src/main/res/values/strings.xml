@@ -42,6 +42,13 @@
     <string name="yesterday">Yesterday</string>
     <string name="scheduled">Scheduled</string>
     <string name="overview_includes_scheduled">incl. %1$s scheduled</string>
+    <string name="record_now">Record now</string>
+    <string name="record">Record</string>
+    <string name="record_scheduled_title">Record %1$s?</string>
+    <string name="record_scheduled_for">Scheduled %1$s</string>
+    <string name="record_scheduled_to_wallet">%1$s to %2$s</string>
+    <string name="record_scheduled_from_wallet">%1$s from %2$s</string>
+    <string name="record_scheduled_actual_date">Actual date</string>
     <string name="save">Save</string>
     <string name="save_to_gallery">Save to Gallery</string>
     <string name="create">Create</string>

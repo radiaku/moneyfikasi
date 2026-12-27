@@ -22,3 +22,11 @@ class FromDateSelectable(today: LocalDate) : SelectableDates {
 
     override fun isSelectableDate(utcTimeMillis: Long): Boolean = utcTimeMillis >= firstMillis
 }
+
+/** Dates up to [today]; later days are greyed out in the picker. */
+@OptIn(ExperimentalMaterial3Api::class)
+class ToDateSelectable(today: LocalDate) : SelectableDates {
+    private val lastMillis = today.toPickerMillis()
+
+    override fun isSelectableDate(utcTimeMillis: Long): Boolean = utcTimeMillis <= lastMillis
+}

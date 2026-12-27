@@ -29,7 +29,7 @@ import org.threeten.bp.LocalDate
 
 /**
  * A recurring payment that has not happened yet: a dashed icon, a grey amount and "Scheduled" in
- * place of the time. Clicking opens the recurring item.
+ * place of the time. Clicking opens the recurring item; long-pressing calls [onLongClick] when set.
  */
 @Composable
 fun ScheduledTransactionItem(
@@ -37,6 +37,7 @@ fun ScheduledTransactionItem(
     payment: ScheduledPayment,
     showDate: Boolean = false,
     onClick: (UUID) -> Unit,
+    onLongClick: (() -> Unit)? = null,
 ) {
     val recurring = payment.recurring
     TransactionRow(
@@ -46,6 +47,7 @@ fun ScheduledTransactionItem(
         amount = signedAmount(recurring.type, recurring.amount),
         amountColor = transactionRowDetailColor,
         onClick = { onClick(recurring.id) },
+        onLongClick = onLongClick,
         icon = { ScheduledTransactionItemIcon(recurring.category) },
         details = {
             WalletName(

@@ -68,6 +68,22 @@ class TransactionsViewModel @Inject constructor(
             is TransactionsEvent.OnOrderChange -> onOrderChange(event.order)
             is TransactionsEvent.OnVisibilityClicked -> onVisibilityClicked()
             is TransactionsEvent.OnApplyFilter -> reloadTransactions()
+            is TransactionsEvent.OnScheduledLongPress -> _state.update {
+                it.copy(scheduledMenuPayment = event.payment)
+            }
+            is TransactionsEvent.OnDismissScheduledMenu -> _state.update {
+                it.copy(scheduledMenuPayment = null)
+            }
+            is TransactionsEvent.OnRecordScheduledNow -> onRecordScheduledNow(event.payment)
+            is TransactionsEvent.OnDismissRecordScheduled -> dismissRecordScheduled()
+            is TransactionsEvent.OnShowRecordingDatePicker -> _state.update {
+                it.copy(showRecordingDatePicker = true)
+            }
+            is TransactionsEvent.OnDismissRecordingDatePicker -> _state.update {
+                it.copy(showRecordingDatePicker = false)
+            }
+            is TransactionsEvent.OnRecordingDateSelect -> onRecordingDateSelect(event.date)
+            is TransactionsEvent.OnConfirmRecordScheduled -> onConfirmRecordScheduled()
         }
     }
 
@@ -255,5 +271,43 @@ class TransactionsViewModel @Inject constructor(
 
     private fun reloadTransactions() {
         loadTransactions()
+    }
+
+    private fun onRecordScheduledNow(payment: ScheduledPayment) {
+        _state.update {
+            it.copy(
+                scheduledMenuPayment = null,
+                recordingScheduledPayment = payment,
+                recordingDate = LocalDate.now(),
+                showRecordingDatePicker = false,
+            )
+        }
+    }
+
+    private fun onRecordingDateSelect(date: LocalDate) {
+        _state.update {
+            if (date.isAfter(LocalDate.now())) {
+                it.copy(showRecordingDatePicker = false)
+            } else {
+                it.copy(recordingDate = date, showRecordingDatePicker = false)
+            }
+        }
+    }
+
+    private fun dismissRecordScheduled() {
+        _state.update {
+            it.copy(recordingScheduledPayment = null, showRecordingDatePicker = false)
+        }
+    }
+
+    /** The use case closes the dialog first; a stale schedule just writes nothing, not twice. */
+    private fun onConfirmRecordScheduled() {
+        val current = _state.value
+        val payment = current.recordingScheduledPayment ?: return
+        val date = current.recordingDate
+        dismissRecordScheduled()
+        viewModelScope.launch {
+            recurringUseCases.recordScheduledPayment(payment, date, LocalDate.now())
+        }
     }
 }

@@ -7,6 +7,7 @@ import dev.muffar.moneyfikasi.domain.wallet.Wallet
 import dev.muffar.moneyfikasi.domain.transaction.TransactionDateFilter
 import dev.muffar.moneyfikasi.utils.endOfMonth
 import dev.muffar.moneyfikasi.utils.startOfMonth
+import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalDateTime
 import org.threeten.bp.LocalTime
 
@@ -28,6 +29,12 @@ data class TransactionsState(
     val endDateRange: Long = LocalDateTime.now().endOfMonth(),
     val showFilterSheet: Boolean = false,
     val showDateRangeSheet: Boolean = false,
+    /** The scheduled row whose long-press menu is open. */
+    val scheduledMenuPayment: ScheduledPayment? = null,
+    /** The scheduled payment being confirmed for recording, and the day it becomes real. */
+    val recordingScheduledPayment: ScheduledPayment? = null,
+    val recordingDate: LocalDate = LocalDate.now(),
+    val showRecordingDatePicker: Boolean = false,
     // Overview figures are a projection: recorded transactions plus the scheduled payments in
     // the range. The scheduled parts are kept apart so the screen can say how much is scheduled.
     val overviewIncome: Double = 0.0,
